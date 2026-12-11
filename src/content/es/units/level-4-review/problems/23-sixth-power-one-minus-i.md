@@ -1,5 +1,5 @@
 ---
-order: 13
+order: 23
 difficulty: medium
 from: complex-numbers/02-complex-plane
 choices: ["$-8$","$8$","$-8i$","$8i$","$64i$"]

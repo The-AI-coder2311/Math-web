@@ -1,5 +1,5 @@
 ---
-order: 19
+order: 33
 difficulty: hard
 from: logarithms/01-what-is-a-log
 choices: ["25","26","27","30","55"]

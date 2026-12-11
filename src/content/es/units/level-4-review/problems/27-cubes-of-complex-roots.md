@@ -1,5 +1,5 @@
 ---
-order: 16
+order: 27
 difficulty: hard
 from: polynomials/03-building-new-polynomials
 choices: ["-10","-2","2","10","26"]

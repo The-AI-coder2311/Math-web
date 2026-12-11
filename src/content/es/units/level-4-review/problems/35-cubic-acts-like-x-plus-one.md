@@ -1,5 +1,5 @@
 ---
-order: 20
+order: 35
 difficulty: hard
 from: polynomials/01-remainder-and-factor
 choices: ["4","6","9","10","16"]

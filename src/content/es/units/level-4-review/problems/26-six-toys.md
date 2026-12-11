@@ -1,5 +1,5 @@
 ---
-order: 15
+order: 26
 difficulty: medium
 from: expected-value/01-expected-value-tools
 choices: ["7","10","12","14","$\\frac{147}{10}$"]

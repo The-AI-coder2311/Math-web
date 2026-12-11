@@ -1,5 +1,5 @@
 ---
-order: 11
+order: 19
 difficulty: medium
 from: trigonometry/02-identities
 choices: ["$\\frac{1}{8}$","$\\frac{\\sqrt{3}}{8}$","$\\frac{1}{2}$","$\\frac{1}{4}$"]

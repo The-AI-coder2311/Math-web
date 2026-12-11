@@ -1,5 +1,5 @@
 ---
-order: 2
+order: 3
 difficulty: easy
 from: logarithms/01-what-is-a-log
 choices: ["-3","$\\frac{1}{3}$","3","25"]

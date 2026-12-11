@@ -1,5 +1,5 @@
 ---
-order: 9
+order: 15
 difficulty: medium
 from: logarithms/02-log-rules
 choices: ["-3","1","2","3"]

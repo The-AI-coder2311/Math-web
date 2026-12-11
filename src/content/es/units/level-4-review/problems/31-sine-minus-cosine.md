@@ -1,5 +1,5 @@
 ---
-order: 18
+order: 31
 difficulty: hard
 from: trigonometry/02-identities
 choices: ["$\\frac{1}{4}$","$\\frac{1}{2}$","$\\frac{3}{4}$","$\\frac{\\sqrt{3}}{2}$"]

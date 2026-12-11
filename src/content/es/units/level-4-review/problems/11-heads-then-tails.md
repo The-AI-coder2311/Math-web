@@ -1,5 +1,5 @@
 ---
-order: 7
+order: 11
 difficulty: medium
 from: expected-value/02-states-and-recursion
 choices: ["2","3","4","6","8"]

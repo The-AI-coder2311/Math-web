@@ -1,5 +1,5 @@
 ---
-order: 5
+order: 9
 difficulty: easy
 from: complex-numbers/01-imaginary-unit
 choices: ["$8 - i$","$4 - i$","$6 - 2i$","$8 + i$","$4 + 7i$"]

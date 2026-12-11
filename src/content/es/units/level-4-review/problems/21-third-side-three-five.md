@@ -1,5 +1,5 @@
 ---
-order: 12
+order: 21
 difficulty: medium
 from: trigonometry/03-law-of-sines-cosines
 choices: ["$4$","$\\sqrt{19}$","$\\sqrt{34}$","$7$"]

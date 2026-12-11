@@ -1,5 +1,5 @@
 ---
-order: 4
+order: 7
 difficulty: easy
 from: trigonometry/01-unit-circle
 choices: ["$-\\frac{\\sqrt{3}}{2}$","$-\\frac{1}{2}$","$\\frac{1}{2}$","$\\frac{\\sqrt{3}}{2}$"]

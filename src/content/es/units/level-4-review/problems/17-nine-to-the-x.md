@@ -1,5 +1,5 @@
 ---
-order: 10
+order: 17
 difficulty: medium
 from: logarithms/03-log-equations
 choices: ["-1","0","$\\frac{1}{2}$","1"]

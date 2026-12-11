@@ -1,5 +1,5 @@
 ---
-order: 14
+order: 25
 difficulty: medium
 from: complex-numbers/03-roots-of-unity
 choices: ["-2","-1","0","1"]

@@ -1,5 +1,5 @@
 ---
-order: 3
+order: 5
 difficulty: easy
 from: polynomials/01-remainder-and-factor
 choices: ["3","7","11","19"]
