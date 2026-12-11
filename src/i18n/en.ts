@@ -28,6 +28,33 @@ export const en = {
     mission:
       'We help students who have never competed get ready for their first math competition, and help their teachers start a team.',
     reassure: 'No experience needed. Really.',
+    startCta: 'Start learning',
+    quizCta: 'Take the placement quiz',
+    quizHint: 'Not sure where to begin? The 10-question quiz suggests a level.',
+    levelsTitle: 'Choose your level',
+    levelsIntro: 'Each level builds on the one before it. Start at Level 1 if you have never been to a math contest.',
+    levelFor: {
+      1: 'Complete beginners',
+      2: 'After Level 1',
+      3: 'A real step up',
+      4: 'High school contest math',
+    } as Record<number, string>,
+    levelUnits: (n: number) => `${n} units`,
+    levelOpen: (level: string) => `Go to ${level}`,
+    jumpTitle: 'Jump to',
+    jumpLabel: 'Main sections of the site',
+    destinations: [
+      { path: 'contests/', title: 'Practice contests', text: 'Timed contests in the style of the AMC 8, AMC 10 and AIME, with full solutions.' },
+      { path: 'contests/aime/', title: 'AIME guide', text: 'How the AIME works, how to qualify, and a study plan.' },
+      { path: 'formulas/', title: 'Formulas', text: 'Every formula and shortcut from the lessons, on one page.' },
+      { path: 'glossary/', title: 'Glossary', text: 'Plain-language meanings of the math words in our lessons.' },
+      { path: 'ml/', title: 'Machine learning', text: 'A separate path from vectors to transformers, with practice sets.' },
+      { path: 'competitions/', title: 'Live competitions', text: 'Join a timed competition run by your teacher or club.' },
+      { path: 'teachers/', title: 'For teachers', text: 'Start a math team: weekly plans, worksheets and answer keys.' },
+      { path: 'about/', title: 'About us', text: 'Who we are and why the site is free.' },
+    ],
+    englishOnly: '',
+    whyTitle: (name: string) => `Why ${name}`,
     cards: [
       {
         title: 'Made for first-timers',

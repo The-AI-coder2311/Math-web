@@ -30,6 +30,33 @@ export const es: typeof en = {
     mission:
       'Ayudamos a estudiantes que nunca han competido a prepararse para su primer concurso de matemáticas, y ayudamos a sus maestros a formar un equipo.',
     reassure: 'No necesitas experiencia. De verdad.',
+    startCta: 'Empezar a aprender',
+    quizCta: 'Hacer la prueba de ubicación',
+    quizHint: '¿No sabes por dónde empezar? La prueba de 10 preguntas te sugiere un nivel.',
+    levelsTitle: 'Elige tu nivel',
+    levelsIntro: 'Cada nivel se basa en el anterior. Empieza en el Nivel 1 si nunca has ido a un concurso de matemáticas.',
+    levelFor: {
+      1: 'Principiantes totales',
+      2: 'Después del Nivel 1',
+      3: 'Un verdadero salto',
+      4: 'Matemáticas de concurso de preparatoria',
+    } as Record<number, string>,
+    levelUnits: (n: number) => `${n} unidades`,
+    levelOpen: (level: string) => `Ir al ${level}`,
+    jumpTitle: 'Ir a',
+    jumpLabel: 'Secciones principales del sitio',
+    destinations: [
+      { path: 'contests/', title: 'Concursos de práctica', text: 'Concursos con tiempo al estilo del AMC 8, el AMC 10 y el AIME, con soluciones completas.' },
+      { path: 'contests/aime/', title: 'Guía del AIME', text: 'Cómo funciona el AIME, cómo calificar y un plan de estudio.' },
+      { path: 'formulas/', title: 'Fórmulas', text: 'Todas las fórmulas y atajos de las lecciones, en una página.' },
+      { path: 'glossary/', title: 'Glosario', text: 'El significado sencillo de las palabras de matemáticas de las lecciones.' },
+      { path: 'ml/', title: 'Aprendizaje automático', text: 'Una ruta aparte, de los vectores a los transformers, con prácticas.' },
+      { path: 'competitions/', title: 'Competencias en vivo', text: 'Participa en una competencia con tiempo organizada por tu maestro o club.' },
+      { path: 'teachers/', title: 'Para maestros', text: 'Forma un equipo de matemáticas: planes semanales, hojas de trabajo y claves.' },
+      { path: 'about/', title: 'Quiénes somos', text: 'Quiénes somos y por qué el sitio es gratis.' },
+    ],
+    englishOnly: '(en inglés)',
+    whyTitle: (name: string) => `Por qué ${name}`,
     cards: [
       {
         title: 'Hecho para principiantes',
