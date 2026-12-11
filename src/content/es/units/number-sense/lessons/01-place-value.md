@@ -101,6 +101,30 @@ Los números hasta el 99 usan $9 + 180 = 189$ dígitos. Del 100 al 150 hay 51 n�
 
 </section>
 
+<section data-box="challenge">
+
+## Problema de reto
+
+Las cifras de un número de dos cifras suman 11. Si inviertes sus cifras, obtienes un número 27 unidades menor. ¿Cuál es el número original?
+
+<details class="check"><summary>Ver una pista</summary>
+
+Escribe el número como $10a + b$. ¿Cuánto es $(10a + b) - (10b + a)$?
+
+</details>
+
+<details class="check"><summary>Ver la solución</summary>
+
+Con decenas $a$ y unidades $b$, la diferencia es $(10a + b) - (10b + a) = 9a - 9b = 9(a - b)$.
+
+Entonces $9(a - b) = 27$, así que $a - b = 3$. Junto con $a + b = 11$, eso da $a = 7$ y $b = 4$. El número es 74, y $74 - 47 = 27$.
+
+**Respuesta:** 74
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Trampas comunes

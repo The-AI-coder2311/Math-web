@@ -97,7 +97,7 @@ levels:
     blurb: High school math in contest style, for the AMC 12 and the AIME. Finish Level 3 first. These units end with two AIME practice exams, where every answer is a whole number from 0 to 999.
     contest: AMC 12
     difficulty: Expert
-    competitions: [AMC 12]
+    competitions: [AMC 12, AIME]
     units:
       - slug: expected-value
         title: Expected Value & Probability States
@@ -116,5 +116,5 @@ levels:
         blurb: A new kind of number that solves equations and describes rotations.
       - slug: level-4-review
         title: Level 4 Mixed Review
-        blurb: Problems from all of Level 4, shuffled together. On the AMC 12 and the AIME, nothing tells you which tool a problem needs.
+        blurb: Problems from all of Level 4, shuffled together. Real contests don't tell you the topic, so you have to work it out.
         review: true

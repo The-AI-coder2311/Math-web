@@ -106,6 +106,28 @@ La parte que queda es $\frac{4}{5} \times \frac{1}{2} = \frac{2}{5}$. Si $\frac{
 
 </section>
 
+<section data-box="challenge">
+
+## Problema de reto
+
+Maya se come $\frac{1}{3}$ de una pizza. Leo se come $\frac{1}{2}$ de lo que queda. Luego Sam se come $\frac{1}{4}$ de lo que sobra. ¿Qué fracción de la pizza entera queda?
+
+<details class="check"><summary>Ver una pista</summary>
+
+Después de que come cada persona, calcula qué fracción de la pizza queda.
+
+</details>
+
+<details class="check"><summary>Ver la solución</summary>
+
+Después de Maya quedan $\frac{2}{3}$. Leo se come la mitad, así que quedan $\frac{1}{2} \times \frac{2}{3} = \frac{1}{3}$. Sam se come un cuarto de eso, así que quedan $\frac{3}{4} \times \frac{1}{3} = \frac{1}{4}$.
+
+**Respuesta:** $\frac{1}{4}$
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Trampas comunes

@@ -113,6 +113,30 @@ Cada pesada reduce el grupo a un tercio: de 27 a 9, luego de 9 a 3, luego de 3 a
 
 </section>
 
+<section data-box="challenge">
+
+## Problema de reto
+
+Un cajón tiene 10 calcetines rojos, 8 azules y 6 verdes. A oscuras, ¿cuántos calcetines debes sacar para estar seguro de tener 3 del mismo color?
+
+<details class="check"><summary>Ver una pista</summary>
+
+¿Cuál es la mayor cantidad de calcetines que puedes sacar sin tener 3 de ningún color?
+
+</details>
+
+<details class="check"><summary>Ver la solución</summary>
+
+En el peor caso sacas 2 de cada color: 6 calcetines sin que ningún color aparezca 3 veces. El siguiente calcetín forzosamente completa 3 de algún color.
+
+Así que 7 calcetines bastan, y 6 no.
+
+**Respuesta:** 7
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Trampas comunes

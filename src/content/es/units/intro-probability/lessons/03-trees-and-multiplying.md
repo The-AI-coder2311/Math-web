@@ -103,6 +103,30 @@ El único camino es roja y luego azul: $\frac{4}{5} \times \frac{1}{4} = \frac{1
 
 </section>
 
+<section data-box="challenge">
+
+## Problema de reto
+
+Una bolsa tiene 3 canicas rojas y 2 azules. Sacas 2 canicas sin regresar la primera. ¿Cuál es la probabilidad de que ambas sean del mismo color?
+
+<details class="check"><summary>Ver una pista</summary>
+
+Usa un árbol: primera extracción, luego segunda. Suma las ramas "ambas rojas" y "ambas azules".
+
+</details>
+
+<details class="check"><summary>Ver la solución</summary>
+
+Ambas rojas: $\frac{3}{5} \times \frac{2}{4} = \frac{6}{20}$. Ambas azules: $\frac{2}{5} \times \frac{1}{4} = \frac{2}{20}$.
+
+Suma las ramas: $\frac{6}{20} + \frac{2}{20} = \frac{8}{20} = \frac{2}{5}$.
+
+**Respuesta:** $\frac{2}{5}$
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Trampas comunes

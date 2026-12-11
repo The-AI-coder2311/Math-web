@@ -98,6 +98,30 @@ Son 7 cajas en un total de 35, así que cada caja tiene 5. El triángulo $ABD$ l
 
 </section>
 
+<section data-box="challenge">
+
+## Problema de reto
+
+El cuadrado $ABCD$ tiene lado 8. El punto $E$ es el punto medio del lado $BC$. ¿Cuál es el área del triángulo $AED$?
+
+<details class="check"><summary>Ver una pista</summary>
+
+Usa $AD$ como base. ¿Cuál es la altura desde $E$?
+
+</details>
+
+<details class="check"><summary>Ver la solución</summary>
+
+Toma $AD$ como base, de longitud 8. El punto $E$ está en el lado opuesto del cuadrado, así que su distancia a $AD$ es el lado completo, 8.
+
+El área es $\frac{1}{2} \times 8 \times 8 = 32$, exactamente la mitad del cuadrado. Ni siquiera importa dónde esté $E$ sobre el lado $BC$.
+
+**Respuesta:** 32
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Trampas comunes

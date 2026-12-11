@@ -1,5 +1,5 @@
 ---
-order: 18
+order: 32
 difficulty: hard
 from: logarithms/03-log-equations
 choices: ["9","12","18","28","30"]

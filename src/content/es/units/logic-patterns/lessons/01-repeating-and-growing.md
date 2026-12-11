@@ -107,6 +107,28 @@ Como $50 = 6 \times 8 + 2$, es el 2.º dígito del ciclo, que es 4.
 
 </section>
 
+<section data-box="challenge">
+
+## Problema de reto
+
+El decimal de $\frac{1}{7}$ es $0.142857142857\ldots$, con el bloque 142857 repitiéndose para siempre. ¿Cuál es la cifra número 100 después del punto decimal?
+
+<details class="check"><summary>Ver una pista</summary>
+
+El patrón se repite cada 6 cifras. Busca el residuo de dividir 100 entre 6.
+
+</details>
+
+<details class="check"><summary>Ver la solución</summary>
+
+El bloque de 6 cifras se repite, así que la cifra 100 coincide con la cifra cuya posición deja el mismo residuo al dividir entre 6. Como $100 = 6 \times 16 + 4$, la cifra 100 coincide con la 4.ª cifra, que es 8.
+
+**Respuesta:** 8
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Trampas comunes

@@ -106,6 +106,30 @@ La mitad, o sea 18. Los dos números son impares en 9 resultados, y los dos son 
 
 </section>
 
+<section data-box="challenge">
+
+## Problema de reto
+
+Se lanzan dos dados justos. ¿Cuál es la probabilidad de que el producto de los dos números sea par?
+
+<details class="check"><summary>Ver una pista</summary>
+
+El producto es impar solo cuando los dos números son impares.
+
+</details>
+
+<details class="check"><summary>Ver la solución</summary>
+
+El producto es impar solo cuando los dos dados son impares. Cada dado es impar con probabilidad $\frac{1}{2}$, así que ambos lo son con probabilidad $\frac{1}{4}$, que son 9 de los 36 resultados.
+
+Entonces el producto es par con probabilidad $1 - \frac{1}{4} = \frac{3}{4}$.
+
+**Respuesta:** $\frac{3}{4}$
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Trampas comunes

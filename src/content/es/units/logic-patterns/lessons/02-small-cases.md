@@ -127,6 +127,30 @@ La 6.ª línea agrega 6 regiones más, así que $16 + 6 = 22$.
 
 </section>
 
+<section data-box="challenge">
+
+## Problema de reto
+
+Una diagonal de un polígono une dos vértices que no son vecinos. ¿Cuántas diagonales tiene un polígono de 12 lados?
+
+<details class="check"><summary>Ver una pista</summary>
+
+Prueba con un cuadrado (2 diagonales) y un pentágono (5 diagonales). ¿Cuántas diagonales salen de cada vértice?
+
+</details>
+
+<details class="check"><summary>Ver la solución</summary>
+
+Desde cada vértice puedes trazar una diagonal a todos los demás vértices excepto a sí mismo y a sus dos vecinos: $12 - 3 = 9$ diagonales. Con 12 vértices eso da $12 \times 9 = 108$, pero cada diagonal se contó desde sus dos extremos.
+
+Así que hay $\frac{108}{2} = 54$ diagonales. Comprueba la fórmula con un cuadrado: $\frac{4 \times 1}{2} = 2$.
+
+**Respuesta:** 54
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Trampas comunes

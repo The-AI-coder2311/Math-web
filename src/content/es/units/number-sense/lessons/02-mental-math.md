@@ -103,6 +103,32 @@ Los dos están a 3 de distancia de 100, así que es $100 \times 100 - 3 \times 3
 
 </section>
 
+<section data-box="challenge">
+
+## Problema de reto
+
+Calcula $1 + 2 + 3 + \cdots + 99 + 100 + 99 + \cdots + 3 + 2 + 1$, subiendo hasta 100 y bajando de nuevo.
+
+<details class="check"><summary>Ver una pista</summary>
+
+Junta cada número de la subida con un número de la bajada.
+
+</details>
+
+<details class="check"><summary>Ver la solución</summary>
+
+Junta el 1 (de subida) con el 99 (de bajada), el 2 con el 98, y así hasta el 99 con el 1. Cada pareja suma 100 y hay 99 parejas, lo que da 9,900. Sobra el 100 del centro.
+
+$$9900 + 100 = 10000$$
+
+Eso es $100 \times 100$. En general, $1 + 2 + \cdots + n + \cdots + 2 + 1 = n \times n$.
+
+**Respuesta:** 10,000
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Trampas comunes

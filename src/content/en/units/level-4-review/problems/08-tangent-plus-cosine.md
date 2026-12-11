@@ -1,5 +1,5 @@
 ---
-order: 5
+order: 8
 difficulty: easy
 from: trigonometry/01-unit-circle
 choices: ["-2","-1","0","1","2"]

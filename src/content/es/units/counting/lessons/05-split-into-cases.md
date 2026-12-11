@@ -109,6 +109,33 @@ Una suma de 9 da 18, 27, 36, 45, 54, 63, 72, 81 y 90, que son 9 números. Una su
 
 </section>
 
+<section data-box="challenge">
+
+## Problema de reto
+
+¿Cuántos números de tres cifras tienen cifras que suman 5?
+
+<details class="check"><summary>Ver una pista</summary>
+
+Divide en casos según la primera cifra, que puede ser 1, 2, 3, 4 o 5.
+
+</details>
+
+<details class="check"><summary>Ver la solución</summary>
+
+Si la primera cifra es $a$, las otras dos suman $5 - a$. Dos cifras pueden sumar $k$ de $k + 1$ maneras (0 y $k$, 1 y $k - 1$, etcétera).
+
+- Primera cifra 1: las otras suman 4, de 5 maneras.
+- Primera cifra 2: 4 maneras. Primera cifra 3: 3 maneras. Primera cifra 4: 2 maneras. Primera cifra 5: 1 manera (500).
+
+Total: $5 + 4 + 3 + 2 + 1 = 15$.
+
+**Respuesta:** 15
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Trampas comunes

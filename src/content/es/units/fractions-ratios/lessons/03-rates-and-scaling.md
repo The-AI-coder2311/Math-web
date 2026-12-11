@@ -103,6 +103,30 @@ Una máquina hace 1 juguete en 5 minutos. Con 100 máquinas, cada una hace su ju
 
 </section>
 
+<section data-box="challenge">
+
+## Problema de reto
+
+Seis gatos atrapan 6 ratones en 6 minutos. Al mismo ritmo, ¿cuántos gatos se necesitan para atrapar 100 ratones en 50 minutos?
+
+<details class="check"><summary>Ver una pista</summary>
+
+¿Cuánto tarda un gato en atrapar un ratón?
+
+</details>
+
+<details class="check"><summary>Ver la solución</summary>
+
+Seis gatos atrapan 6 ratones en 6 minutos, así que cada gato atrapa 1 ratón cada 6 minutos. En 50 minutos, un gato atrapa $\frac{50}{6} = \frac{25}{3}$ ratones.
+
+Para atrapar 100 ratones se necesitan $100 \div \frac{25}{3} = 12$ gatos.
+
+**Respuesta:** 12
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Trampas comunes

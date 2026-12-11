@@ -118,6 +118,31 @@ La suma alternada es $3 - d + 1 - 6 = -2 - d$. Para que sea múltiplo de 11, $d$
 
 </section>
 
+<section data-box="challenge">
+
+## Problema de reto
+
+El número de cuatro cifras $3A6B$ es divisible entre 5 y entre 9, donde $A$ y $B$ son cifras. ¿Cuántos números así hay?
+
+<details class="check"><summary>Ver una pista</summary>
+
+Divisible entre 5 significa que termina en 0 o 5. Divisible entre 9 significa que sus cifras suman un múltiplo de 9.
+
+</details>
+
+<details class="check"><summary>Ver la solución</summary>
+
+Por el 5, $B$ es 0 o 5. Por el 9, la suma $3 + A + 6 + B = 9 + A + B$ debe ser múltiplo de 9, así que $A + B$ es 0, 9 o 18.
+
+- $B = 0$: $A$ es 0 o 9, lo que da 3060 y 3960.
+- $B = 5$: $A = 4$, lo que da 3465.
+
+**Respuesta:** 3
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Trampas comunes

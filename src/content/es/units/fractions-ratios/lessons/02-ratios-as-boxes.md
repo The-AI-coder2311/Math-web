@@ -112,6 +112,30 @@ Las dos diferencias son 3 cajas, así que las cajas ya coinciden. Cada persona g
 
 </section>
 
+<section data-box="challenge">
+
+## Problema de reto
+
+En un club, la razón de niños a niñas es $3 : 5$. Después de que entran 6 niños más, la razón es $1 : 1$. ¿Cuántas niñas hay en el club?
+
+<details class="check"><summary>Ver una pista</summary>
+
+Dibuja 3 cajas para los niños y 5 cajas para las niñas, todas del mismo tamaño.
+
+</details>
+
+<details class="check"><summary>Ver la solución</summary>
+
+Al principio, los niños llenan 3 cajas iguales y las niñas 5. Al llegar 6 niños, los niños igualan a las niñas, así que los 6 niños nuevos llenan las 2 cajas que faltaban. Cada caja tiene 3 estudiantes.
+
+Las niñas llenan 5 cajas: $5 \times 3 = 15$.
+
+**Respuesta:** 15
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Trampas comunes

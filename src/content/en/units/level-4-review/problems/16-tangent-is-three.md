@@ -1,5 +1,5 @@
 ---
-order: 11
+order: 16
 difficulty: medium
 from: trigonometry/02-identities
 choices: ["-2","$\\frac{1}{2}$","1","$\\frac{3}{2}$","2"]

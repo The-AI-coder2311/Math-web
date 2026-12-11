@@ -1,5 +1,5 @@
 ---
-order: 3
+order: 6
 difficulty: easy
 from: expected-value/01-expected-value-tools
 choices: ["3","6","9","12","14"]

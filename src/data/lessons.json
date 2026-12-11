@@ -313,7 +313,8 @@
         "levelTitle": "Level 4: The AMC 12 and the AIME",
         "difficulty": "Expert",
         "competitions": [
-          "AMC 12"
+          "AMC 12",
+          "AIME"
         ],
         "slug": "expected-value",
         "title": "Expected Value & Probability States",
@@ -326,7 +327,8 @@
         "levelTitle": "Level 4: The AMC 12 and the AIME",
         "difficulty": "Expert",
         "competitions": [
-          "AMC 12"
+          "AMC 12",
+          "AIME"
         ],
         "slug": "polynomials",
         "title": "Polynomials",
@@ -339,7 +341,8 @@
         "levelTitle": "Level 4: The AMC 12 and the AIME",
         "difficulty": "Expert",
         "competitions": [
-          "AMC 12"
+          "AMC 12",
+          "AIME"
         ],
         "slug": "logarithms",
         "title": "Logarithms",
@@ -352,7 +355,8 @@
         "levelTitle": "Level 4: The AMC 12 and the AIME",
         "difficulty": "Expert",
         "competitions": [
-          "AMC 12"
+          "AMC 12",
+          "AIME"
         ],
         "slug": "trigonometry",
         "title": "Trigonometry",
@@ -365,7 +369,8 @@
         "levelTitle": "Level 4: The AMC 12 and the AIME",
         "difficulty": "Expert",
         "competitions": [
-          "AMC 12"
+          "AMC 12",
+          "AIME"
         ],
         "slug": "complex-numbers",
         "title": "Complex Numbers",
@@ -378,13 +383,14 @@
         "levelTitle": "Level 4: The AMC 12 and the AIME",
         "difficulty": "Expert",
         "competitions": [
-          "AMC 12"
+          "AMC 12",
+          "AIME"
         ],
         "slug": "level-4-review",
         "title": "Level 4 Mixed Review",
         "review": true,
         "lessons": 0,
-        "problems": 20
+        "problems": 36
       }
     ],
     "lessons": [
@@ -1744,7 +1750,8 @@
         "levelTitle": "Level 4: The AMC 12 and the AIME",
         "difficulty": "Expert",
         "competitions": [
-          "AMC 12"
+          "AMC 12",
+          "AIME"
         ],
         "unit": "expected-value",
         "topic": "Expected Value & Probability States",
@@ -1759,7 +1766,8 @@
         "levelTitle": "Level 4: The AMC 12 and the AIME",
         "difficulty": "Expert",
         "competitions": [
-          "AMC 12"
+          "AMC 12",
+          "AIME"
         ],
         "unit": "expected-value",
         "topic": "Expected Value & Probability States",
@@ -1774,7 +1782,8 @@
         "levelTitle": "Level 4: The AMC 12 and the AIME",
         "difficulty": "Expert",
         "competitions": [
-          "AMC 12"
+          "AMC 12",
+          "AIME"
         ],
         "unit": "expected-value",
         "topic": "Expected Value & Probability States",
@@ -1789,7 +1798,8 @@
         "levelTitle": "Level 4: The AMC 12 and the AIME",
         "difficulty": "Expert",
         "competitions": [
-          "AMC 12"
+          "AMC 12",
+          "AIME"
         ],
         "unit": "polynomials",
         "topic": "Polynomials",
@@ -1804,7 +1814,8 @@
         "levelTitle": "Level 4: The AMC 12 and the AIME",
         "difficulty": "Expert",
         "competitions": [
-          "AMC 12"
+          "AMC 12",
+          "AIME"
         ],
         "unit": "polynomials",
         "topic": "Polynomials",
@@ -1819,7 +1830,8 @@
         "levelTitle": "Level 4: The AMC 12 and the AIME",
         "difficulty": "Expert",
         "competitions": [
-          "AMC 12"
+          "AMC 12",
+          "AIME"
         ],
         "unit": "polynomials",
         "topic": "Polynomials",
@@ -1834,7 +1846,8 @@
         "levelTitle": "Level 4: The AMC 12 and the AIME",
         "difficulty": "Expert",
         "competitions": [
-          "AMC 12"
+          "AMC 12",
+          "AIME"
         ],
         "unit": "logarithms",
         "topic": "Logarithms",
@@ -1849,7 +1862,8 @@
         "levelTitle": "Level 4: The AMC 12 and the AIME",
         "difficulty": "Expert",
         "competitions": [
-          "AMC 12"
+          "AMC 12",
+          "AIME"
         ],
         "unit": "logarithms",
         "topic": "Logarithms",
@@ -1864,7 +1878,8 @@
         "levelTitle": "Level 4: The AMC 12 and the AIME",
         "difficulty": "Expert",
         "competitions": [
-          "AMC 12"
+          "AMC 12",
+          "AIME"
         ],
         "unit": "logarithms",
         "topic": "Logarithms",
@@ -1879,7 +1894,8 @@
         "levelTitle": "Level 4: The AMC 12 and the AIME",
         "difficulty": "Expert",
         "competitions": [
-          "AMC 12"
+          "AMC 12",
+          "AIME"
         ],
         "unit": "trigonometry",
         "topic": "Trigonometry",
@@ -1894,7 +1910,8 @@
         "levelTitle": "Level 4: The AMC 12 and the AIME",
         "difficulty": "Expert",
         "competitions": [
-          "AMC 12"
+          "AMC 12",
+          "AIME"
         ],
         "unit": "trigonometry",
         "topic": "Trigonometry",
@@ -1909,7 +1926,8 @@
         "levelTitle": "Level 4: The AMC 12 and the AIME",
         "difficulty": "Expert",
         "competitions": [
-          "AMC 12"
+          "AMC 12",
+          "AIME"
         ],
         "unit": "trigonometry",
         "topic": "Trigonometry",
@@ -1924,7 +1942,8 @@
         "levelTitle": "Level 4: The AMC 12 and the AIME",
         "difficulty": "Expert",
         "competitions": [
-          "AMC 12"
+          "AMC 12",
+          "AIME"
         ],
         "unit": "complex-numbers",
         "topic": "Complex Numbers",
@@ -1939,7 +1958,8 @@
         "levelTitle": "Level 4: The AMC 12 and the AIME",
         "difficulty": "Expert",
         "competitions": [
-          "AMC 12"
+          "AMC 12",
+          "AIME"
         ],
         "unit": "complex-numbers",
         "topic": "Complex Numbers",
@@ -1954,7 +1974,8 @@
         "levelTitle": "Level 4: The AMC 12 and the AIME",
         "difficulty": "Expert",
         "competitions": [
-          "AMC 12"
+          "AMC 12",
+          "AIME"
         ],
         "unit": "complex-numbers",
         "topic": "Complex Numbers",
@@ -2280,7 +2301,8 @@
         "levelTitle": "Nivel 4: El AMC 12 y el AIME",
         "difficulty": "Experto",
         "competitions": [
-          "AMC 12"
+          "AMC 12",
+          "AIME"
         ],
         "slug": "expected-value",
         "title": "Valor esperado y estados de probabilidad",
@@ -2293,7 +2315,8 @@
         "levelTitle": "Nivel 4: El AMC 12 y el AIME",
         "difficulty": "Experto",
         "competitions": [
-          "AMC 12"
+          "AMC 12",
+          "AIME"
         ],
         "slug": "polynomials",
         "title": "Polinomios",
@@ -2306,7 +2329,8 @@
         "levelTitle": "Nivel 4: El AMC 12 y el AIME",
         "difficulty": "Experto",
         "competitions": [
-          "AMC 12"
+          "AMC 12",
+          "AIME"
         ],
         "slug": "logarithms",
         "title": "Logaritmos",
@@ -2319,7 +2343,8 @@
         "levelTitle": "Nivel 4: El AMC 12 y el AIME",
         "difficulty": "Experto",
         "competitions": [
-          "AMC 12"
+          "AMC 12",
+          "AIME"
         ],
         "slug": "trigonometry",
         "title": "Trigonometría",
@@ -2332,7 +2357,8 @@
         "levelTitle": "Nivel 4: El AMC 12 y el AIME",
         "difficulty": "Experto",
         "competitions": [
-          "AMC 12"
+          "AMC 12",
+          "AIME"
         ],
         "slug": "complex-numbers",
         "title": "Números complejos",
@@ -2345,7 +2371,8 @@
         "levelTitle": "Nivel 4: El AMC 12 y el AIME",
         "difficulty": "Experto",
         "competitions": [
-          "AMC 12"
+          "AMC 12",
+          "AIME"
         ],
         "slug": "level-4-review",
         "title": "Repaso mixto del Nivel 4",

@@ -62,3 +62,23 @@ plans:
     finish:
       review: level-3-review
       contest: practice-contest-c
+  - slug: amc-12-aime
+    title: 6-Week AMC 12 and AIME Plan
+    competition: AIME
+    summary: For strong students who finished Level 3. It covers all of Level 4, the high school ideas behind the AMC 12 and the AIME.
+    weeks:
+      - unit: expected-value
+        tip: Have students write the states in words before writing any equation, and check answers with a quick simulation by hand, like flipping a coin 20 times.
+      - unit: polynomials
+        tip: Before using Vieta, test the sign rules on a polynomial with roots the class already knows, like (x - 1)(x - 2)(x - 3).
+      - unit: logarithms
+        tip: Ask students to read every log out loud as a question, such as "2 to what power is 8?"
+      - unit: trigonometry
+        tip: Have students sketch the unit circle and mark the quadrant before every exact value.
+      - unit: complex-numbers
+        tip: Plot every complex number you compute. Multiplying should look like stretching and turning.
+      - unit: level-4-review
+        tip: Run the review like the AIME. No answer choices, so students must finish each calculation and check it a second way.
+    finish:
+      review: level-4-review
+      contest: aime-practice-1

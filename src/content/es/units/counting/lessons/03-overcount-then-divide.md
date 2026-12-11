@@ -111,6 +111,30 @@ Hay $\frac{8 \times 7 \times 6 \times 5}{4 \times 3 \times 2 \times 1} = 70$ for
 
 </section>
 
+<section data-box="challenge">
+
+## Problema de reto
+
+Cinco parejas se reúnen en una fiesta. Cada persona le da la mano a todas las demás, excepto a su propia pareja. ¿Cuántos apretones de manos hay?
+
+<details class="check"><summary>Ver una pista</summary>
+
+Primero cuenta todos los apretones posibles entre 10 personas, y luego quita algunos.
+
+</details>
+
+<details class="check"><summary>Ver la solución</summary>
+
+Si las 10 personas se dieran la mano con todos, cada una daría 9 apretones, lo que hace $\frac{10 \times 9}{2} = 45$ apretones (dividimos entre 2 porque cada apretón se contó dos veces).
+
+Las 5 parejas no se dan la mano, así que restamos 5: $45 - 5 = 40$.
+
+**Respuesta:** 40
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Trampas comunes

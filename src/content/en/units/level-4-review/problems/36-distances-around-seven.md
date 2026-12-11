@@ -1,5 +1,5 @@
 ---
-order: 20
+order: 36
 difficulty: hard
 from: complex-numbers/03-roots-of-unity
 choices: ["6","7","12","13","14"]

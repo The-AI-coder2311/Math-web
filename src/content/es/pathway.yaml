@@ -95,7 +95,7 @@ levels:
     blurb: Matemáticas de preparatoria al estilo de concurso, para el AMC 12 y el AIME. Termina el Nivel 3 primero. Por ahora, estas unidades están solo en inglés.
     contest: AMC 12
     difficulty: Experto
-    competitions: [AMC 12]
+    competitions: [AMC 12, AIME]
     units:
       - slug: expected-value
         title: Valor esperado y estados de probabilidad
@@ -114,5 +114,5 @@ levels:
         blurb: Un nuevo tipo de número que resuelve ecuaciones y describe rotaciones.
       - slug: level-4-review
         title: Repaso mixto del Nivel 4
-        blurb: Problemas de todo el Nivel 4, mezclados.
+        blurb: Problemas de todo el Nivel 4, mezclados. En un concurso real no te dicen el tema, así que tienes que descubrirlo.
         review: true

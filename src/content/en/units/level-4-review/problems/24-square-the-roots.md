@@ -1,5 +1,5 @@
 ---
-order: 15
+order: 24
 difficulty: medium
 from: polynomials/03-building-new-polynomials
 choices: ["-28","-19","-10","10","28"]

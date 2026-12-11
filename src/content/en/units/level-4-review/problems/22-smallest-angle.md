@@ -1,5 +1,5 @@
 ---
-order: 14
+order: 22
 difficulty: medium
 from: trigonometry/03-law-of-sines-cosines
 choices: ["$-\\frac{11}{16}$","$\\frac{1}{4}$","$\\frac{17}{32}$","$\\frac{11}{16}$","$\\frac{3}{4}$"]

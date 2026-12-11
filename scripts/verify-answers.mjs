@@ -679,14 +679,20 @@ if (existsSync(videoFile)) {
   const entries = parse(readFileSync(videoFile, 'utf8')).lessons || {};
   const ids = new Set();
   for (const [key, list] of Object.entries(entries)) {
+    // Keys are unit/lesson for the math pathway, or ml/<topic> for the Machine Learning path.
     const [unit, lesson] = key.split('/');
-    if (!existsSync(join(root, 'en', 'units', unit, 'lessons', lesson + '.md'))) errors.push(where + ': "' + key + '" doesn\'t match a lesson');
+    const lessonFile = unit === 'ml' ? join(root, 'en', 'ml', lesson, 'lesson.md') : join(root, 'en', 'units', unit, 'lessons', lesson + '.md');
+    if (!existsSync(lessonFile)) errors.push(where + ': "' + key + '" doesn\'t match a lesson');
     for (const video of list || []) {
       if (!/^[\w-]{11}$/.test(String(video.id))) errors.push(where + ': "' + key + '" has a video id that isn\'t 11 characters');
       if (!video.title || !video.channel) errors.push(where + ': "' + key + '" needs a title and channel for every video');
       if (ids.has(key + video.id)) errors.push(where + ': "' + key + '" lists the same video twice');
       ids.add(key + video.id);
     }
+  }
+  const mlFolder = join(root, 'en', 'ml');
+  for (const topic of existsSync(mlFolder) ? readdirSync(mlFolder) : []) {
+    if (existsSync(join(mlFolder, topic, 'lesson.md')) && !entries['ml/' + topic]?.length) errors.push(where + ': ML lesson ' + topic + ' needs a video');
   }
   for (const [name, lessons] of Object.entries(lessonsSeen)) {
     const unit = name.split('/').pop();

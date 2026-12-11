@@ -36,6 +36,7 @@ Then open <http://localhost:4321>. The page updates as you save files.
 | `npm run verify` | Checks every answer key |
 | `npm run build` | Checks answers, builds the final site into `dist/`, checks every page's title, description, and heading, and writes `sitemap.xml` and `robots.txt` |
 | `npm run preview` | Shows the built site, after you run `npm run build` |
+| `npm run videos` | Checks that every lesson video is still on YouTube. Run it once a year |
 | `npm run a11y` | Checks every built page for accessibility problems, after you run `npm run build`. It needs Chrome or Edge installed |
 
 **Tip:** if this folder is in OneDrive or Dropbox, installs and builds can be slow or fail with "file busy" errors. Moving the project to a folder that doesn't sync will fix it.
@@ -141,7 +142,7 @@ Copy `templates/lesson-template.md` into the unit's `lessons/` folder and follow
 
 ### Lesson videos
 
-Every lesson has a "Watch a video" box near the top, listed in `src/content/en/videos.yaml` under the lesson's `unit/lesson` name, with each video's YouTube `id`, `title`, `channel` and `length`. A lesson can list more than one. The video loads from `youtube-nocookie.com` only after the student presses play, so nothing is sent to YouTube before that, and without JavaScript the button is a plain link to YouTube. Spanish lessons show the same English videos, marked "(en inglés)". `npm run verify` checks that every English lesson has a video and that every entry names a real lesson. The videos come from free educational channels such as Art of Problem Solving, Khan Academy, 3Blue1Brown, Numberphile, Math Antics and MIT OpenCourseWare. **Check the links once a year**, since a channel can remove a video.
+Every lesson has a "Watch a video" box near the top, listed in `src/content/en/videos.yaml` under the lesson's `unit/lesson` name, with each video's YouTube `id`, `title`, `channel` and `length`. A lesson can list more than one. The video loads from `youtube-nocookie.com` only after the student presses play, so nothing is sent to YouTube before that, and without JavaScript the button is a plain link to YouTube. Spanish lessons show the same English videos, marked "(en inglés)". `npm run verify` checks that every English lesson has a video and that every entry names a real lesson. The videos come from free educational channels such as Art of Problem Solving, Khan Academy, 3Blue1Brown, Numberphile, Math Antics and MIT OpenCourseWare. Run `npm run videos` once a year: it checks every video with YouTube and lists any that were removed, since a channel can take a video down. The Machine Learning lessons use the same file, under keys like `ml/neural-networks`.
 
 ### The levels
 
@@ -177,7 +178,7 @@ Add an entry to `src/content/en/glossary.yaml` with the `term`, any other `forms
 
 ## Add a placement quiz question
 
-Edit `src/content/en/placement.yaml`. Each question has a `level`, 4 `choices`, an `answer`, a `verify` line, and an `explanation`. The quiz suggests Level 1 unless every Level 1 question is right. It suggests Level 3 when nearly all of the Level 2 questions and at least one Level 3 question are right, and Level 2 otherwise.
+Edit `src/content/en/placement.yaml`. Each question has a `level`, 4 `choices`, an `answer`, a `verify` line, and an `explanation`. The quiz suggests Level 1 unless every Level 1 question is right. It suggests Level 3 when nearly all of the Level 2 questions and at least one Level 3 question are right, and Level 4 when, on top of that, every Level 3 question and at least one Level 4 question are right. Otherwise it suggests Level 2.
 
 ## Add a printable problem set
 

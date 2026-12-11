@@ -1,5 +1,5 @@
 ---
-order: 2
+order: 4
 difficulty: easy
 from: complex-numbers/01-imaginary-unit
 choices: ["5","6","9","13","25"]

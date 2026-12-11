@@ -1,5 +1,5 @@
 ---
-order: 16
+order: 28
 difficulty: hard
 from: expected-value/02-states-and-recursion
 choices: ["$\\frac{1}{3}$","$\\frac{4}{9}$","$\\frac{4}{7}$","$\\frac{2}{3}$","$\\frac{8}{9}$"]

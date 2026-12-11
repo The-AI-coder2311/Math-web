@@ -1,5 +1,5 @@
 ---
-order: 12
+order: 18
 difficulty: medium
 from: expected-value/03-geometric-probability
 choices: ["$\\frac{1}{3}$","$\\frac{1}{2}$","$\\frac{3}{5}$","$\\frac{2}{3}$","$\\frac{3}{4}$"]

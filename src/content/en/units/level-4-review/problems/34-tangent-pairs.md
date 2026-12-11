@@ -1,5 +1,5 @@
 ---
-order: 19
+order: 34
 difficulty: hard
 from: trigonometry/02-identities
 choices: ["1","2","4","8","16"]

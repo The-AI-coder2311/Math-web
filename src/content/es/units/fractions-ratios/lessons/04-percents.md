@@ -105,6 +105,30 @@ Hay $0.25 \times 40 = 10$ litros de jugo. Si 10 litros son el 20% del total nuev
 
 </section>
 
+<section data-box="challenge">
+
+## Problema de reto
+
+Un precio sube 20%, luego baja 20% y luego sube 25%. ¿En qué porcentaje cambió el precio en total?
+
+<details class="check"><summary>Ver una pista</summary>
+
+Multiplica por 1.2, luego por 0.8 y luego por 1.25.
+
+</details>
+
+<details class="check"><summary>Ver la solución</summary>
+
+Cada cambio multiplica el precio: $1.2 \times 0.8 \times 1.25$. Como $1.2 \times 0.8 = 0.96$ y $0.96 \times 1.25 = 1.2$, el precio termina en 1.2 veces el original.
+
+Eso es un aumento de 20%. Fíjate que subir 20% y luego bajar 20% no te regresa al precio inicial.
+
+**Respuesta:** sube 20%
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Trampas comunes

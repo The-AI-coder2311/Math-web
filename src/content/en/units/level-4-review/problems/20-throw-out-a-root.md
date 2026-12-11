@@ -1,5 +1,5 @@
 ---
-order: 13
+order: 20
 difficulty: medium
 from: logarithms/03-log-equations
 choices: ["-8","-6","-2","0","2"]

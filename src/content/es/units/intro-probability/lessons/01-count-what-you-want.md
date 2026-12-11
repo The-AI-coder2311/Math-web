@@ -114,6 +114,30 @@ Hay 15 múltiplos de 2, 10 múltiplos de 3 y 5 múltiplos de 6. Así que $15 + 1
 
 </section>
 
+<section data-box="challenge">
+
+## Problema de reto
+
+Se elige al azar un número del 1 al 100. ¿Cuál es la probabilidad de que sea un cuadrado perfecto o un cubo perfecto?
+
+<details class="check"><summary>Ver una pista</summary>
+
+Cuenta los cuadrados, cuenta los cubos y fíjate en los que son ambos.
+
+</details>
+
+<details class="check"><summary>Ver la solución</summary>
+
+Hay 10 cuadrados perfectos (del 1 al 100) y 4 cubos perfectos (1, 8, 27, 64). El 1 y el 64 son ambos, así que se contaron dos veces.
+
+Eso da $10 + 4 - 2 = 12$ números, y la probabilidad es $\frac{12}{100} = \frac{3}{25}$.
+
+**Respuesta:** $\frac{3}{25}$
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Trampas comunes

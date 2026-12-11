@@ -51,3 +51,15 @@ questions:
     answer: C
     verify: "range(1, 20).reduce((r) => (r * 2) % 7, 1)"
     explanation: The remainders of 2, 4, 8, 16, and so on, divided by 7, repeat in the cycle 2, 4, 1. Since $20 = 3 \times 6 + 2$, the 20th power lands on the 2nd spot of the cycle, which is 4.
+  - level: 4
+    question: What is $\log_2 32 - \log_3 9$?
+    choices: ["1", "2", "3", "4"]
+    answer: C
+    verify: "Math.round(Math.log2(32) - Math.log(9) / Math.log(3))"
+    explanation: A logarithm asks for a power. Since $2^5 = 32$, $\log_2 32 = 5$. Since $3^2 = 9$, $\log_3 9 = 2$. So the answer is $5 - 2 = 3$.
+  - level: 4
+    question: An acute angle $\theta$ has $\sin\theta = \frac{3}{5}$. What is $\sin 2\theta$?
+    choices: ["$\\frac{12}{25}$", "$\\frac{24}{25}$", "$\\frac{6}{5}$", "$\\frac{48}{25}$"]
+    answer: B
+    verify: "toFraction(Math.sin(2 * Math.asin(3 / 5)))"
+    explanation: From the 3-4-5 right triangle, $\cos\theta = \frac{4}{5}$. The double-angle formula gives $\sin 2\theta = 2\sin\theta\cos\theta = 2 \times \frac{3}{5} \times \frac{4}{5} = \frac{24}{25}$.

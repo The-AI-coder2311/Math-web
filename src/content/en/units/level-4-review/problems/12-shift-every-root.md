@@ -1,5 +1,5 @@
 ---
-order: 7
+order: 12
 difficulty: medium
 from: polynomials/02-vieta-any-degree
 choices: ["-7","-1","0","1","11"]

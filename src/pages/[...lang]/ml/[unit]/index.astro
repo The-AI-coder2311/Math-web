@@ -2,6 +2,7 @@
 import 'katex/dist/katex.min.css';
 import Base from '../../../../layouts/Base.astro';
 import ProgressBar from '../../../../components/ProgressBar.astro';
+import LessonVideos from '../../../../components/LessonVideos.astro';
 import { getMlUnits, mlProgressKey, mlSets } from '../../../../lib/ml';
 import { mlText as text } from '../../../../i18n/ml';
 import { href, isTranslated, langParam, locales, t } from '../../../../i18n/config';
@@ -25,6 +26,7 @@ const lesson = unit.lesson!;
     <a href={href(lang, `ml/#level-${unit.level}`)}>{text.eyebrow(unit.levelTitle)}</a>{' '}&middot; {t(lang).lesson.readTime(lesson.minutes)}
   </p>
   <h1>{lesson.title}</h1>
+  <LessonVideos lang={lang} unit="ml" lesson={unit.slug} />
   <div class="prose" set:html={lesson.html} />
   {unit.reading && <p class="muted">{text.reading} {unit.reading}</p>}
 
