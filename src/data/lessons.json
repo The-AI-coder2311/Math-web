@@ -2307,8 +2307,8 @@
         "slug": "expected-value",
         "title": "Valor esperado y estados de probabilidad",
         "review": false,
-        "lessons": 0,
-        "problems": 0
+        "lessons": 3,
+        "problems": 30
       },
       {
         "level": 4,
@@ -2321,8 +2321,8 @@
         "slug": "polynomials",
         "title": "Polinomios",
         "review": false,
-        "lessons": 0,
-        "problems": 0
+        "lessons": 3,
+        "problems": 30
       },
       {
         "level": 4,
@@ -2335,8 +2335,8 @@
         "slug": "logarithms",
         "title": "Logaritmos",
         "review": false,
-        "lessons": 0,
-        "problems": 0
+        "lessons": 3,
+        "problems": 30
       },
       {
         "level": 4,
@@ -2349,8 +2349,8 @@
         "slug": "trigonometry",
         "title": "Trigonometría",
         "review": false,
-        "lessons": 0,
-        "problems": 0
+        "lessons": 3,
+        "problems": 30
       },
       {
         "level": 4,
@@ -2363,8 +2363,8 @@
         "slug": "complex-numbers",
         "title": "Números complejos",
         "review": false,
-        "lessons": 0,
-        "problems": 0
+        "lessons": 3,
+        "problems": 30
       },
       {
         "level": 4,
@@ -2378,7 +2378,7 @@
         "title": "Repaso mixto del Nivel 4",
         "review": true,
         "lessons": 0,
-        "problems": 0
+        "problems": 20
       }
     ],
     "lessons": [
@@ -2771,6 +2771,246 @@
         "summary": "Cuando veas \"al menos uno\", voltea la pregunta. Encuentra la probabilidad de \"ninguno\", réstala de 1 y conéctalo con contar lo contrario.",
         "minutes": 12,
         "path": "pathway/intro-probability/04-one-minus/"
+      },
+      {
+        "level": 4,
+        "levelTitle": "Nivel 4: El AMC 12 y el AIME",
+        "difficulty": "Experto",
+        "competitions": [
+          "AMC 12",
+          "AIME"
+        ],
+        "unit": "expected-value",
+        "topic": "Valor esperado y estados de probabilidad",
+        "slug": "01-expected-value-tools",
+        "title": "Herramientas del valor esperado",
+        "summary": "Usa promedios ponderados, la linealidad y la regla del tiempo de espera para saber qué pasa en promedio y decidir si un juego vale la pena.",
+        "minutes": 14,
+        "path": "pathway/expected-value/01-expected-value-tools/"
+      },
+      {
+        "level": 4,
+        "levelTitle": "Nivel 4: El AMC 12 y el AIME",
+        "difficulty": "Experto",
+        "competitions": [
+          "AMC 12",
+          "AIME"
+        ],
+        "unit": "expected-value",
+        "topic": "Valor esperado y estados de probabilidad",
+        "slug": "02-states-and-recursion",
+        "title": "Estados y recursión",
+        "summary": "Convierte un juego que podría durar para siempre en unas pocas posiciones, escribe una ecuación para cada una y resuelve probabilidades y tiempos de espera.",
+        "minutes": 15,
+        "path": "pathway/expected-value/02-states-and-recursion/"
+      },
+      {
+        "level": 4,
+        "levelTitle": "Nivel 4: El AMC 12 y el AIME",
+        "difficulty": "Experto",
+        "competitions": [
+          "AMC 12",
+          "AIME"
+        ],
+        "unit": "expected-value",
+        "topic": "Valor esperado y estados de probabilidad",
+        "slug": "03-geometric-probability",
+        "title": "Probabilidad geométrica",
+        "summary": "Cuando una elección al azar puede caer en cualquier punto de un segmento o una región, calcula la probabilidad comparando longitudes o áreas, y convierte dos números al azar en un punto al azar.",
+        "minutes": 14,
+        "path": "pathway/expected-value/03-geometric-probability/"
+      },
+      {
+        "level": 4,
+        "levelTitle": "Nivel 4: El AMC 12 y el AIME",
+        "difficulty": "Experto",
+        "competitions": [
+          "AMC 12",
+          "AIME"
+        ],
+        "unit": "polynomials",
+        "topic": "Polinomios",
+        "slug": "01-remainder-and-factor",
+        "title": "Residuos y factores sin dividir",
+        "summary": "Usa los teoremas del residuo y del factor para encontrar residuos, coeficientes que faltan y sumas de coeficientes sustituyendo un solo número.",
+        "minutes": 14,
+        "path": "pathway/polynomials/01-remainder-and-factor/"
+      },
+      {
+        "level": 4,
+        "levelTitle": "Nivel 4: El AMC 12 y el AIME",
+        "difficulty": "Experto",
+        "competitions": [
+          "AMC 12",
+          "AIME"
+        ],
+        "unit": "polynomials",
+        "topic": "Polinomios",
+        "slug": "02-vieta-any-degree",
+        "title": "Fórmulas de Vieta para cualquier grado",
+        "summary": "Lee la suma, los productos por parejas y el producto de las raíces de un polinomio directamente de sus coeficientes, y combínalos para responder preguntas sobre las raíces sin encontrarlas.",
+        "minutes": 15,
+        "path": "pathway/polynomials/02-vieta-any-degree/"
+      },
+      {
+        "level": 4,
+        "levelTitle": "Nivel 4: El AMC 12 y el AIME",
+        "difficulty": "Experto",
+        "competitions": [
+          "AMC 12",
+          "AIME"
+        ],
+        "unit": "polynomials",
+        "topic": "Polinomios",
+        "slug": "03-building-new-polynomials",
+        "title": "Construir polinomios nuevos con raíces viejas",
+        "summary": "Construye un polinomio cuyas raíces sean el doble, estén desplazadas o sean recíprocas, y usa sumas de potencias para encontrar expresiones como la suma de los cubos de las raíces.",
+        "minutes": 15,
+        "path": "pathway/polynomials/03-building-new-polynomials/"
+      },
+      {
+        "level": 4,
+        "levelTitle": "Nivel 4: El AMC 12 y el AIME",
+        "difficulty": "Experto",
+        "competitions": [
+          "AMC 12",
+          "AIME"
+        ],
+        "unit": "logarithms",
+        "topic": "Logaritmos",
+        "slug": "01-what-is-a-log",
+        "title": "Lo que pregunta un logaritmo",
+        "summary": "Lee un logaritmo como una pregunta sobre exponentes, evalúa logaritmos escribiendo números como potencias y usa logaritmos para estimar cuántas cifras tiene un número enorme.",
+        "minutes": 13,
+        "path": "pathway/logarithms/01-what-is-a-log/"
+      },
+      {
+        "level": 4,
+        "levelTitle": "Nivel 4: El AMC 12 y el AIME",
+        "difficulty": "Experto",
+        "competitions": [
+          "AMC 12",
+          "AIME"
+        ],
+        "unit": "logarithms",
+        "topic": "Logaritmos",
+        "slug": "02-log-rules",
+        "title": "Las reglas de los logaritmos",
+        "summary": "Combina, separa y cambia la base de los logaritmos con las reglas del producto, el cociente, la potencia y el cambio de base, y haz colapsar cadenas largas de logaritmos.",
+        "minutes": 14,
+        "path": "pathway/logarithms/02-log-rules/"
+      },
+      {
+        "level": 4,
+        "levelTitle": "Nivel 4: El AMC 12 y el AIME",
+        "difficulty": "Experto",
+        "competitions": [
+          "AMC 12",
+          "AIME"
+        ],
+        "unit": "logarithms",
+        "topic": "Logaritmos",
+        "slug": "03-log-equations",
+        "title": "Resolver ecuaciones exponenciales y logarítmicas",
+        "summary": "Resuelve ecuaciones con exponentes o logaritmos desconocidos igualando bases, cambiando a forma exponencial y sustituyendo, y luego descarta las soluciones que no funcionan.",
+        "minutes": 15,
+        "path": "pathway/logarithms/03-log-equations/"
+      },
+      {
+        "level": 4,
+        "levelTitle": "Nivel 4: El AMC 12 y el AIME",
+        "difficulty": "Experto",
+        "competitions": [
+          "AMC 12",
+          "AIME"
+        ],
+        "unit": "trigonometry",
+        "topic": "Trigonometría",
+        "slug": "01-unit-circle",
+        "title": "Seno y coseno en el círculo unitario",
+        "summary": "Define el seno y el coseno como coordenadas en un círculo de radio 1, encuentra valores exactos de ángulos especiales en cada cuadrante y usa la identidad pitagórica.",
+        "minutes": 15,
+        "path": "pathway/trigonometry/01-unit-circle/"
+      },
+      {
+        "level": 4,
+        "levelTitle": "Nivel 4: El AMC 12 y el AIME",
+        "difficulty": "Experto",
+        "competitions": [
+          "AMC 12",
+          "AIME"
+        ],
+        "unit": "trigonometry",
+        "topic": "Trigonometría",
+        "slug": "02-identities",
+        "title": "Identidades trigonométricas: juntar y separar ángulos",
+        "summary": "Usa las fórmulas de suma de ángulos y del ángulo doble para encontrar valores exactos como el coseno de 75 grados, y convierte expresiones trigonométricas enredadas en números sencillos.",
+        "minutes": 15,
+        "path": "pathway/trigonometry/02-identities/"
+      },
+      {
+        "level": 4,
+        "levelTitle": "Nivel 4: El AMC 12 y el AIME",
+        "difficulty": "Experto",
+        "competitions": [
+          "AMC 12",
+          "AIME"
+        ],
+        "unit": "trigonometry",
+        "topic": "Trigonometría",
+        "slug": "03-law-of-sines-cosines",
+        "title": "Las leyes de senos y cosenos",
+        "summary": "Encuentra lados y ángulos que faltan en cualquier triángulo, no solo en los rectángulos, y conecta los lados de un triángulo con el círculo que lo rodea.",
+        "minutes": 15,
+        "path": "pathway/trigonometry/03-law-of-sines-cosines/"
+      },
+      {
+        "level": 4,
+        "levelTitle": "Nivel 4: El AMC 12 y el AIME",
+        "difficulty": "Experto",
+        "competitions": [
+          "AMC 12",
+          "AIME"
+        ],
+        "unit": "complex-numbers",
+        "topic": "Números complejos",
+        "slug": "01-imaginary-unit",
+        "title": "La unidad imaginaria",
+        "summary": "Trabaja con i, el número cuyo cuadrado es -1, para sumar, multiplicar y dividir números complejos, simplificar potencias de i y resolver cualquier ecuación cuadrática.",
+        "minutes": 14,
+        "path": "pathway/complex-numbers/01-imaginary-unit/"
+      },
+      {
+        "level": 4,
+        "levelTitle": "Nivel 4: El AMC 12 y el AIME",
+        "difficulty": "Experto",
+        "competitions": [
+          "AMC 12",
+          "AIME"
+        ],
+        "unit": "complex-numbers",
+        "topic": "Números complejos",
+        "slug": "02-complex-plane",
+        "title": "El plano complejo: longitudes y ángulos",
+        "summary": "Dibuja los números complejos como puntos, mide su distancia al cero y entiende por qué multiplicar multiplica las longitudes y suma los ángulos, lo que hace fáciles las potencias grandes.",
+        "minutes": 15,
+        "path": "pathway/complex-numbers/02-complex-plane/"
+      },
+      {
+        "level": 4,
+        "levelTitle": "Nivel 4: El AMC 12 y el AIME",
+        "difficulty": "Experto",
+        "competitions": [
+          "AMC 12",
+          "AIME"
+        ],
+        "unit": "complex-numbers",
+        "topic": "Números complejos",
+        "slug": "03-roots-of-unity",
+        "title": "Raíces de la unidad",
+        "summary": "Encuentra todas las soluciones de z^n = 1 como puntos igualmente espaciados en un círculo, y usa que suman cero y se repiten en ciclo para simplificar sumas, productos y problemas de conteo.",
+        "minutes": 15,
+        "path": "pathway/complex-numbers/03-roots-of-unity/"
       }
     ]
   }
