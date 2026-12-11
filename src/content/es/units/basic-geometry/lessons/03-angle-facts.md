@@ -107,6 +107,30 @@ Del 2 al 6 hay 4 marcas de hora, o $120^\circ$. La manecilla de las horas avanz�
 
 </section>
 
+<section data-box="challenge">
+
+## Problema de reto
+
+Los cinco ángulos de un pentágono miden $x$, $x + 10$, $x + 20$, $x + 30$ y $x + 40$ grados. ¿Cuál es el ángulo más grande?
+
+<details class="check"><summary>Ver una pista</summary>
+
+Los ángulos de un pentágono suman $540°$, porque un pentágono se puede dividir en 3 triángulos.
+
+</details>
+
+<details class="check"><summary>Ver la solución</summary>
+
+Suma los ángulos: $5x + 100 = 540$, así que $5x = 440$ y $x = 88$.
+
+El ángulo más grande mide $88 + 40 = 128$ grados.
+
+**Respuesta:** $128°$
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Trampas comunes

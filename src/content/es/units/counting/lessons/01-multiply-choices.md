@@ -108,6 +108,30 @@ Los primeros tres dígitos deciden el resto, así que hay $9 \times 10 \times 10
 
 </section>
 
+<section data-box="challenge">
+
+## Problema de reto
+
+¿Cuántos números de cuatro cifras tienen solo cifras pares?
+
+<details class="check"><summary>Ver una pista</summary>
+
+¿Cuántas opciones hay para cada cifra? ¿Puede la primera cifra ser 0?
+
+</details>
+
+<details class="check"><summary>Ver la solución</summary>
+
+Las cifras deben ser 0, 2, 4, 6 u 8. La primera cifra no puede ser 0, así que tiene 4 opciones. Cada una de las otras tres cifras tiene 5 opciones:
+
+$$4 \times 5 \times 5 \times 5 = 500$$
+
+**Respuesta:** 500
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Trampas comunes

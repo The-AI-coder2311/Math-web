@@ -16,7 +16,7 @@ const pathway = defineCollection({
         blurb: z.string(),
         contest: z.enum(['AMC 8', 'AMC 10', 'AMC 12']),
         difficulty: z.string(),
-        competitions: z.array(z.enum(['MATHCOUNTS', 'AMC 8', 'AMC 10', 'AMC 12'])),
+        competitions: z.array(z.enum(['MATHCOUNTS', 'AMC 8', 'AMC 10', 'AMC 12', 'AIME'])),
         units: z.array(
           z.object({
             slug: z.string(),

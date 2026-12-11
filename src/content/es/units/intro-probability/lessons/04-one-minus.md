@@ -114,6 +114,30 @@ Todos diferentes tiene probabilidad $\frac{6 \times 5 \times 4}{216} = \frac{5}{
 
 </section>
 
+<section data-box="challenge">
+
+## Problema de reto
+
+Se lanzan cuatro dados justos. ¿Cuál es la probabilidad de que al menos uno muestre un 6?
+
+<details class="check"><summary>Ver una pista</summary>
+
+Calcula la probabilidad de que ninguno muestre un 6.
+
+</details>
+
+<details class="check"><summary>Ver la solución</summary>
+
+Cada dado no saca 6 con probabilidad $\frac{5}{6}$, así que ninguno de los cuatro saca 6 con probabilidad $\left(\frac{5}{6}\right)^4 = \frac{625}{1296}$.
+
+Entonces al menos un 6 aparece con probabilidad $1 - \frac{625}{1296} = \frac{671}{1296}$, un poco más de la mitad.
+
+**Respuesta:** $\frac{671}{1296}$
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Trampas comunes

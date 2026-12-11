@@ -124,6 +124,28 @@ Deshaz el día 2: $3 + 2 = 5$, y al duplicar da 10. Deshaz el día 1: $10 + 2 = 
 
 </section>
 
+<section data-box="challenge">
+
+## Problema de reto
+
+Pienso un número. Lo duplico, le resto 5 y multiplico el resultado por 3. Obtengo 39. ¿Qué número pensé?
+
+<details class="check"><summary>Ver una pista</summary>
+
+Deshaz cada paso en orden inverso.
+
+</details>
+
+<details class="check"><summary>Ver la solución</summary>
+
+Deshaz los pasos hacia atrás. Antes de multiplicar por 3, el número era $39 \div 3 = 13$. Antes de restar 5, era $13 + 5 = 18$. Antes de duplicar, era $18 \div 2 = 9$.
+
+**Respuesta:** 9
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Trampas comunes

@@ -103,6 +103,30 @@ Necesitamos los cuadrados perfectos hasta 200. Como $14 \times 14 = 196$ y $15 \
 
 </section>
 
+<section data-box="challenge">
+
+## Problema de reto
+
+¿Cuál es el número más pequeño mayor que 1 que deja residuo 1 al dividirlo entre 2, entre 3, entre 4, entre 5 y entre 6?
+
+<details class="check"><summary>Ver una pista</summary>
+
+Si $n$ deja residuo 1 cada vez, ¿qué puedes decir de $n - 1$?
+
+</details>
+
+<details class="check"><summary>Ver la solución</summary>
+
+Si $n$ deja residuo 1 al dividirlo entre cada uno, entonces $n - 1$ es divisible entre todos ellos. El número positivo más pequeño divisible entre 2, 3, 4, 5 y 6 es su mínimo común múltiplo, 60.
+
+Así que $n = 61$.
+
+**Respuesta:** 61
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Trampas comunes

@@ -111,6 +111,30 @@ Hay $4^3 = 64$ códigos. Sin vecinos iguales hay $4 \times 3 \times 3 = 36$. As�
 
 </section>
 
+<section data-box="challenge">
+
+## Problema de reto
+
+¿Cuántos números de tres cifras tienen al menos una cifra igual a 7?
+
+<details class="check"><summary>Ver una pista</summary>
+
+Cuenta los números de tres cifras que no tienen ningún 7.
+
+</details>
+
+<details class="check"><summary>Ver la solución</summary>
+
+Hay 900 números de tres cifras. Contemos los que no tienen 7: la primera cifra tiene 8 opciones (del 1 al 9, sin el 7) y las otras dos tienen 9 opciones cada una (del 0 al 9, sin el 7). Eso da $8 \times 9 \times 9 = 648$.
+
+Así que $900 - 648 = 252$ números tienen al menos un 7.
+
+**Respuesta:** 252
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Trampas comunes

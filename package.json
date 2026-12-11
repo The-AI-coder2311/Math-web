@@ -8,7 +8,8 @@
     "verify": "node scripts/verify-answers.mjs",
     "build": "npm run verify && astro build && node scripts/generate-sitemap.mjs",
     "preview": "astro preview",
-    "a11y": "node scripts/check-accessibility.mjs"
+    "a11y": "node scripts/check-accessibility.mjs",
+    "videos": "node scripts/check-videos.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.5",

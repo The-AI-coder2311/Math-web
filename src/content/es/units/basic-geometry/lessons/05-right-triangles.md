@@ -118,6 +118,30 @@ El total hacia el este es 8, y hacia el norte es 6. Así que la distancia es $\s
 
 </section>
 
+<section data-box="challenge">
+
+## Problema de reto
+
+Una escalera de 13 pies está recargada en una pared, con su pie a 5 pies de la pared. El pie se desliza hasta quedar a 12 pies de la pared. ¿Cuánto baja la parte de arriba de la escalera?
+
+<details class="check"><summary>Ver una pista</summary>
+
+Calcula la altura de la parte de arriba antes y después.
+
+</details>
+
+<details class="check"><summary>Ver la solución</summary>
+
+Antes, la altura es $\sqrt{13^2 - 5^2} = \sqrt{144} = 12$ pies. Después, es $\sqrt{13^2 - 12^2} = \sqrt{25} = 5$ pies.
+
+La parte de arriba baja $12 - 5 = 7$ pies. El pie también se movió 7 pies, lo cual es una coincidencia de estos números.
+
+**Respuesta:** 7 pies
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Trampas comunes

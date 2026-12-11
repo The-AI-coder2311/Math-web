@@ -98,6 +98,30 @@ Los dos lados suman 15, así que las parejas son 1 y 14, 2 y 13, hasta 7 y 8. So
 
 </section>
 
+<section data-box="challenge">
+
+## Problema de reto
+
+Un rectángulo tiene perímetro 30. Su largo es 3 más que el doble de su ancho. ¿Cuál es su área?
+
+<details class="check"><summary>Ver una pista</summary>
+
+El largo más el ancho es la mitad del perímetro.
+
+</details>
+
+<details class="check"><summary>Ver la solución</summary>
+
+El largo más el ancho es $\frac{30}{2} = 15$. Si el ancho es $w$, el largo es $2w + 3$. Entonces $w + 2w + 3 = 15$, así que $3w = 12$ y $w = 4$. El largo es 11.
+
+El área es $4 \times 11 = 44$.
+
+**Respuesta:** 44
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Trampas comunes

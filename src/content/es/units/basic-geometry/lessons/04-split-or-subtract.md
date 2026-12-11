@@ -116,6 +116,30 @@ Los pedazos se deslizan hasta formar un rectángulo de 12 por 5, así que el per
 
 </section>
 
+<section data-box="challenge">
+
+## Problema de reto
+
+Un jardín cuadrado mide 10 metros por lado. Un camino de 2 metros de ancho recorre todo el borde por dentro. ¿Cuál es el área del camino?
+
+<details class="check"><summary>Ver una pista</summary>
+
+Resta el cuadrado de adentro al cuadrado completo.
+
+</details>
+
+<details class="check"><summary>Ver la solución</summary>
+
+La parte dentro del camino es un cuadrado de lado $10 - 2 - 2 = 6$ metros, con área 36. El jardín completo mide 100.
+
+El área del camino es $100 - 36 = 64$ metros cuadrados.
+
+**Respuesta:** 64 metros cuadrados
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Trampas comunes

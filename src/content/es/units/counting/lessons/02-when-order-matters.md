@@ -111,6 +111,30 @@ Bo tiene 3 puestos posibles, y los otros dos puestos pueden ir a $5 \times 4 = 2
 
 </section>
 
+<section data-box="challenge">
+
+## Problema de reto
+
+¿Cuántos números de tres cifras tienen sus tres cifras distintas?
+
+<details class="check"><summary>Ver una pista</summary>
+
+Llena las cifras de izquierda a derecha. Ten cuidado con el 0.
+
+</details>
+
+<details class="check"><summary>Ver la solución</summary>
+
+La primera cifra puede ser del 1 al 9: 9 opciones. La segunda puede ser cualquiera menos la primera, incluido el 0: 9 opciones. La tercera no puede repetir ninguna de las dos anteriores: 8 opciones.
+
+$$9 \times 9 \times 8 = 648$$
+
+**Respuesta:** 648
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Trampas comunes
