@@ -9,7 +9,7 @@ It's a static [Astro](https://astro.build) site. Lessons and problems are plain 
 - [ ] Choose a final name and set it in `src/site.config.ts`. "Count Me In" is a placeholder, so check that the name and web address are available.
 - [ ] Replace the placeholder email in `src/site.config.ts`.
 - [ ] Decide about visitor counts. Analytics is off until you fill in `analytics.siteId` in `src/site.config.ts` (see [Analytics](#analytics-off-by-default)).
-- [ ] Have a Spanish speaker read the Spanish pages, especially the Level 1 lessons and problems.
+- [ ] Have a Spanish speaker read the Spanish pages, especially the Level 1 and Level 4 lessons and problems.
 - [ ] Set your real web address in `astro.config.mjs` (the `site` line), or in `SITE_URL` in the deploy workflow. It's `https://example.org` until then, and `sitemap.xml`, `robots.txt`, and canonical links all use it.
 - [ ] Read `src/content/en/pages/about.md` and make it true for your team. Add names if you'd like.
 - [ ] Have a second person solve every problem. The answer check catches wrong answers, but not confusing wording.
@@ -392,12 +392,13 @@ Both count page views without cookies or personal data. The privacy promise on t
 
 Spanish pages live at `/es/`, and the language switcher in the header links each page to its other-language version. Students' progress carries over between languages, because units and problems keep the same file names.
 
-**What's translated:** all interface text (`src/i18n/es.ts`), the home page, the Learning Pathway page, the placement quiz, every Level 1 lesson and problem (including the Level 1 review, formula sheet, and certificate), the teacher kit (For Teachers, Start a Math Team, Club Plan, and Club Tips), the recruiting kit, About, Accessibility, and Get Involved.
+**What's translated:** all interface text (`src/i18n/es.ts`), the home page, the Learning Pathway page, the placement quiz, every Level 1 and Level 4 lesson and problem (including the Level 1 and Level 4 reviews, formula sheets, certificates, and the Challenge problems in those lessons), the teacher kit (For Teachers, Start a Math Team, Club Plan, and Club Tips), the recruiting kit, About, Accessibility, and Get Involved.
 
 **Still English-only:**
 
 - Levels 2 and 3 (the Spanish pathway page links to the English units and marks them "solo en inglés")
-- Practice contests and the contest strategy lesson
+- Practice contests, including the AIME practice exams and the AIME guide, and the contest strategy lesson
+- The lesson videos, which are English videos marked "(en inglés)"
 - The Machine Learning path
 - The Formulas page and the Glossary
 - The six-week teaching plans and the weekly problem sets
@@ -411,7 +412,7 @@ Spanish pages live at `/es/`, and the language switcher in the header links each
 2. Translate the text. Keep the `## Hint`, `## Hint 2`, `## Solution`, and `## Another way` headings in English, since the site uses them to split a problem into parts and never shows them. End each solution with `**Respuesta: (C) 12**`. In lessons, use `**La gran idea:**` and `## Ejemplo` headings.
 3. If a choice is a word (like a color or a day), translate it in `choices` and in the `verify` code too, so they still match.
 4. Point links at `/es/...` for pages that exist in Spanish, and at the English page for the rest.
-5. Run `npm run verify`. It checks Spanish files the same way as English ones. Spanish lessons may be up to 1,900 words, since translations run longer.
+5. Run `npm run verify`. It checks Spanish files the same way as English ones. Spanish lessons may be up to 2,400 words, since translations run longer.
 
 **To add another language:** add its code to `locales` and `untranslated` in `src/i18n/config.ts`, add `src/i18n/<code>.ts` with the same shape as `en.ts`, register it in `strings`, and create `src/content/<code>/` with at least `pathway.yaml`, `placement.yaml`, and the pages in `pages/`.
 
