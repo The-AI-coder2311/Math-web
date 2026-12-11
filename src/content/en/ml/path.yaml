@@ -114,4 +114,4 @@ levels:
         reading: Understanding Deep Learning, chapter 21 (deep learning and ethics).
       - slug: mlops-deployment
         title: MLOps & Deployment
-        blurb: Shipping models: serving, latency, compression, monitoring, drift, testing, and reproducibility.
+        blurb: "Shipping models: serving, latency, compression, monitoring, drift, testing, and reproducibility."

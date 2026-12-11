@@ -1,0 +1,317 @@
+concepts:
+  - slug: c1-the-puzzle
+    difficulty: easy
+    question: |
+      What does classical statistics predict about a model with far more parameters than training examples?
+    choices: ['It will overfit badly and do poorly on new data', 'It will always generalize perfectly', 'It cannot be trained at all', 'It will ignore its training data']
+    answer: A
+    mistakes:
+      B: 'Classical theory is much more pessimistic.'
+      C: 'Classical theory worries about generalization, not about whether training runs.'
+      D: 'The worry is the opposite: fitting the training data too closely.'
+    hint: |
+      What happens when a model is flexible enough to fit noise?
+    solution: |
+      Classical theory says a model that can fit any labeling of the data, noise included, will memorize and fail on new data. Modern networks often have that much capacity yet generalize well, which is the puzzle.
+
+      **Answer: (A) It will overfit badly and do poorly on new data**
+  - slug: c2-lottery-ticket
+    difficulty: easy
+    question: |
+      What does the lottery ticket hypothesis suggest?
+    choices: ['Training results are completely random', 'Bigger networks are always worse', 'A large random network contains small subnetworks that, from their original starting values, can train almost as well as the whole network', 'Networks should be trained by chance']
+    answer: C
+    mistakes:
+      A: 'Results are fairly consistent. The hypothesis is about subnetworks.'
+      B: 'It helps explain why bigger networks train better.'
+      D: 'Training still uses gradient descent.'
+    hint: |
+      Think of each small subnetwork as a lottery ticket. A bigger network holds more tickets.
+    solution: |
+      The hypothesis says a big network succeeds partly because it contains many small subnetworks, and one of them happens to start in a good place. Pruning can find it, and reset to its original starting values, it trains to nearly full accuracy.
+
+      **Answer: (C) A large random network contains small subnetworks that, from their original starting values, can train almost as well as the whole network**
+  - slug: c3-implicit-regularization
+    difficulty: medium
+    question: |
+      What is implicit regularization?
+    choices: ['A penalty term written into the loss', 'Removing training examples', 'Using a smaller network', 'The tendency of the training process itself, such as gradient descent from small random weights, to find simple solutions without any explicit penalty']
+    answer: D
+    mistakes:
+      A: 'That is explicit regularization, like L2 or L1.'
+      B: 'Removing data is not regularization.'
+      C: 'A smaller network limits capacity explicitly.'
+    hint: |
+      "Implicit" means it isn't written down anywhere in the loss.
+    solution: |
+      Among all weight settings that fit the data, gradient descent tends to land on smooth, simple ones, influenced by its starting point, step size, and mini-batch noise. Nobody added a penalty; the bias comes from how training works. It is one of the leading explanations for why huge networks generalize.
+
+      **Answer: (D) The tendency of the training process itself, such as gradient descent from small random weights, to find simple solutions without any explicit penalty**
+  - slug: c4-interpolation
+    difficulty: medium
+    question: |
+      In double descent, what is the interpolation threshold?
+    choices: ['The model size at which the model can first fit every training example exactly, where test error often peaks', 'The point where training stops', 'The smallest model that can be trained', 'The largest model that fits in memory']
+    answer: A
+    mistakes:
+      B: 'It is a model size, not a moment in training.'
+      C: 'Smaller models can be trained. They cannot fit every example.'
+      D: 'Memory limits have nothing to do with the definition.'
+    hint: |
+      "Interpolate" means pass exactly through every data point.
+    solution: |
+      Near the interpolation threshold, the model has barely enough capacity to fit all training points, so there is essentially one way to do it, often a wildly swinging one, and test error peaks. Beyond it, there are many fitting solutions, and training tends to find smoother ones, so test error falls again.
+
+      **Answer: (A) The model size at which the model can first fit every training example exactly, where test error often peaks**
+  - slug: c5-manifold
+    difficulty: hard
+    question: |
+      What does the manifold hypothesis say about real data such as photos of faces?
+    choices: ['Faces fill every possible combination of pixel values', 'It lies near a much lower-dimensional surface inside the space of all possible inputs, which makes it far easier to learn than random data', 'Faces can only be stored as graphs', 'Photos have exactly two dimensions']
+    answer: B
+    mistakes:
+      A: 'Almost every random pixel grid looks like static, not a face.'
+      C: 'Photos are grids of pixels. The hypothesis is about where they lie in that space.'
+      D: 'A photo has one dimension per pixel value, often hundreds of thousands.'
+    hint: |
+      If you picked pixel values at random, how often would you get a face?
+    solution: |
+      Faces vary in a limited number of ways, such as pose, lighting, and expression, so all face photos lie near a low-dimensional surface in pixel space. A network only needs to learn that surface, not the whole enormous space, which helps explain why learning from limited data is possible.
+
+      **Answer: (B) It lies near a much lower-dimensional surface inside the space of all possible inputs, which makes it far easier to learn than random data**
+  - slug: c6-scaling-laws
+    difficulty: hard
+    question: |
+      Why are scaling laws useful to teams building large models?
+    choices: ['They prove that any model will work', 'They remove the need for data', 'Fitting the trend on smaller models lets teams predict how much a bigger model would improve before paying to train it', 'They say performance stops improving after one billion parameters']
+    answer: C
+    mistakes:
+      A: 'They are patterns observed in experiments, not proofs.'
+      B: 'Scaling laws assume data grows along with the model.'
+      D: 'They describe steady improvement, not a fixed stopping point.'
+    hint: |
+      Training a giant model can cost months. What would you like to know first?
+    solution: |
+      Loss tends to fall as a smooth power of model size, data, and computing. By measuring that trend on small, cheap models, teams can estimate the benefit of a much larger one and choose how to split a budget between model size and data. Like any extrapolation, it can break outside the tested range.
+
+      **Answer: (C) Fitting the trend on smaller models lets teams predict how much a bigger model would improve before paying to train it**
+math:
+  - slug: m1-params-per-example
+    difficulty: easy
+    question: |
+      A network has 25,000,000 parameters and is trained on 1,250,000 images. How many parameters is that per training image?
+    choices: [0.05, 2, 20, 200]
+    answer: C
+    verify: '25000000 / 1250000'
+    mistakes:
+      A: 'That is images per parameter. Divide the other way.'
+      B: 'Check the zeros: the ratio is 20.'
+      D: 'That has one zero too many.'
+    hint: |
+      Divide the parameters by the images.
+    solution: |
+      $$\frac{25000000}{1250000} = 20$$
+
+      Twenty parameters for every training image, yet the network generalizes well.
+
+      **Answer: (C) 20**
+  - slug: m2-pruning
+    difficulty: easy
+    question: |
+      A network with 10,000,000 weights is pruned by removing 90% of them. How many weights remain?
+    choices: ['100,000', '1,000,000', '9,000,000', '10,000,000']
+    answer: B
+    verify: '10000000 / 10'
+    mistakes:
+      A: 'That keeps 1%. Pruning 90% keeps 10%.'
+      C: 'That is how many were removed.'
+      D: 'That is the original count.'
+    hint: |
+      90% removed means 10% kept.
+    solution: |
+      $$10000000 \times 0.1 = 1000000$$
+
+      Often the pruned network is nearly as accurate as the original.
+
+      **Answer: (B) 1,000,000**
+  - slug: m3-threshold-degree
+    difficulty: medium
+    question: |
+      A polynomial is fit to 12 training points. What is the lowest degree at which it can pass through all 12 exactly, the interpolation threshold?
+    choices: [6, 11, 12, 13]
+    answer: B
+    verify: '12 - 1'
+    mistakes:
+      A: 'A degree-6 polynomial has only 7 coefficients, too few for 12 points.'
+      C: 'A degree-12 polynomial has 13 coefficients, one more than needed.'
+      D: 'That is past the threshold.'
+    hint: |
+      A polynomial of degree $d$ has $d + 1$ coefficients.
+    solution: |
+      Fitting 12 points exactly needs 12 coefficients, which is a polynomial of degree 11. Near this size, test error often peaks, before falling again for much larger models.
+
+      **Answer: (B) 11**
+  - slug: m4-depth-pieces
+    difficulty: medium
+    question: |
+      Suppose each of 10 layers can double the number of linear pieces a ReLU network makes, starting from 1. How many pieces is that after 10 layers?
+    choices: [20, 100, 1024, 10240]
+    answer: C
+    verify: '2 ** 10'
+    mistakes:
+      A: 'That adds 2 per layer. Doubling multiplies.'
+      B: 'That is $10^2$. The count is $2^{10}$.'
+      D: 'That is $10 \times 1024$. The count is $2^{10}$ alone.'
+    hint: |
+      Doubling 10 times starting from 1.
+    solution: |
+      $$2^{10} = 1024$$
+
+      A single hidden layer would need about 1,023 units to make as many pieces.
+
+      **Answer: (C) 1024**
+  - slug: m5-scaling-double
+    difficulty: hard
+    question: |
+      Test loss follows $L \propto N^{-0.1}$, where $N$ is the number of parameters. By what factor does the loss change when $N$ doubles, to two decimal places?
+    choices: [0.5, 0.8, 0.9, 0.93]
+    answer: D
+    verify: '+(2 ** -0.1).toFixed(2)'
+    mistakes:
+      A: 'That would need an exponent of $-1$.'
+      B: 'That would need an exponent of about $-0.32$.'
+      C: 'That subtracts 0.1. Compute $2^{-0.1}$.'
+    hint: |
+      Compute $2^{-0.1}$.
+    solution: |
+      $$2^{-0.1} \approx 0.93$$
+
+      Doubling the model cuts the loss by about 7%. Steady, but each improvement costs a lot more.
+
+      **Answer: (D) 0.93**
+  - slug: m6-scaling-halve
+    difficulty: hard
+    question: |
+      With $L \propto N^{-0.1}$, how many times larger must a model be to halve its loss?
+    choices: [2, 10, 20, 1024]
+    answer: D
+    verify: 'Math.round(2 ** (1 / 0.1))'
+    mistakes:
+      A: 'Doubling the model only cuts the loss by about 7%.'
+      B: 'That is $\frac{1}{0.1}$, the exponent you need, not the size factor.'
+      C: 'That doubles 10. The factor is $2^{10}$.'
+    hint: |
+      You need $k^{-0.1} = \frac{1}{2}$, so $k = 2^{10}$.
+    solution: |
+      Setting $k^{-0.1} = 0.5$ gives $k = 2^{10} = 1024$. Halving the loss takes a model about a thousand times larger, which is why scaling is so expensive.
+
+      **Answer: (D) 1024**
+deep:
+  - slug: d1-too-big-to-try
+    difficulty: medium
+    question: |
+      A team refuses to try a network with 5 million parameters on 50,000 images, saying "more parameters than examples guarantees overfitting." What is the best advice?
+    choices: ['They are right, so they should use a linear model', 'That classical rule often fails for modern networks, so they should try it with good practices, such as augmentation and early stopping, and judge it on validation data', 'Use 5 billion parameters instead', 'Skip validation since the model is large']
+    answer: B
+    mistakes:
+      A: 'The rule is a reasonable worry but not a law for deep networks.'
+      C: 'Bigger is not automatically better, so test it.'
+      D: 'Validation is exactly how to settle the question.'
+    hint: |
+      Is the parameter-to-example ratio enough to predict test performance for deep networks?
+    solution: |
+      Overparameterized networks trained with standard methods often generalize well, thanks to implicit regularization and architectures that suit the data. But that is not guaranteed either, so the honest approach is to try it, use augmentation and early stopping, and let validation data decide.
+
+      **Answer: (B) That classical rule often fails for modern networks, so they should try it with good practices, such as augmentation and early stopping, and judge it on validation data**
+  - slug: d2-prune-surprise
+    difficulty: medium
+    question: |
+      After training, a team removes 80% of a network's weights, those with the smallest values, and accuracy drops only from 92% to 91%. What does this most directly suggest?
+    choices: ['The removed weights were the most important', 'Pruning always improves accuracy', 'The network was underfitting', 'Most trained weights contribute little, so the network can be compressed a lot, even though the big network was useful for training']
+    answer: D
+    mistakes:
+      A: 'If they were the most important, accuracy would collapse.'
+      B: 'Accuracy dropped slightly, which is typical.'
+      C: 'A redundant network has more capacity than it needs, not less.'
+    hint: |
+      What does it say about a weight if removing it changes almost nothing?
+    solution: |
+      Many trained weights are small and redundant, so the network's function lives mostly in a fraction of them. That allows much smaller, faster models for deployment. It does not mean the big network was wasted: training a small network from scratch usually does worse, which is what the lottery ticket idea tries to explain.
+
+      **Answer: (D) Most trained weights contribute little, so the network can be compressed a lot, even though the big network was useful for training**
+  - slug: d3-error-peak
+    difficulty: hard
+    question: |
+      As a team increases model size, test error falls, then rises to a peak when the model is only barely large enough to fit every training example, then falls again for much larger models. What is the best explanation?
+    choices: ['Double descent: near the interpolation threshold there is only one, wildly swinging way to fit the data, while much larger models can fit it in smoother ways that training prefers', 'The test set changed between runs', 'Larger models always overfit', 'The learning rate was wrong for the middle model only']
+    answer: A
+    mistakes:
+      B: 'The curve shows up with a fixed test set.'
+      C: 'The error falls again for the largest models.'
+      D: 'This pattern appears across many tuned experiments.'
+    hint: |
+      What is special about the size where the model can first fit every point exactly?
+    solution: |
+      At the interpolation threshold, the model has barely enough capacity, so it must contort itself to pass through every noisy point. With far more capacity, many solutions fit the data, and implicit regularization picks a smooth one. Regularization and more data both flatten the peak.
+
+      **Answer: (A) Double descent: near the interpolation threshold there is only one, wildly swinging way to fit the data, while much larger models can fit it in smoother ways that training prefers**
+  - slug: d4-extrapolate-scaling
+    difficulty: hard
+    question: |
+      A scaling law fitted on models from 10 million to 1 billion parameters predicts big gains at 100 billion parameters. The team plans to train that model on the same dataset. What is the main concern?
+    choices: ['Scaling laws only apply to small models', 'Larger models never improve', 'The law was measured with data growing alongside the model, and may not hold far outside the tested range, so a fixed dataset could leave the big model starved of data', 'The loss will become negative']
+    answer: C
+    mistakes:
+      A: 'They are used for large models, carefully.'
+      B: 'Within the tested range, larger models did improve.'
+      D: 'A loss like cross-entropy cannot go below zero.'
+    hint: |
+      What else grew alongside model size when the law was measured?
+    solution: |
+      Scaling laws describe how loss improves when model size, data, and computing grow together, over the range tested. Extrapolating 100 times past that range is risky, and holding the data fixed breaks one of the law's assumptions. Research suggests models need data to grow roughly in proportion to their size.
+
+      **Answer: (C) The law was measured with data growing alongside the model, and may not hold far outside the tested range, so a fixed dataset could leave the big model starved of data**
+  - slug: d5-random-labels-slow
+    difficulty: medium
+    question: |
+      The same network reaches 100% training accuracy on real labels in 10 epochs, and on randomly shuffled labels in 200 epochs. What does this difference suggest?
+    choices: ['Networks pick up real patterns first and quickly, while memorizing patternless noise is slow', 'Random labels are easier to learn', 'The network is broken on random labels', 'Real labels contain no patterns']
+    answer: A
+    mistakes:
+      B: 'They took 20 times longer.'
+      C: 'It did learn them, eventually, by memorizing.'
+      D: 'Real labels have patterns, which is why they are fast to learn.'
+    hint: |
+      With real labels, one learned pattern explains thousands of examples. With random labels, how many does it explain?
+    solution: |
+      Real labels are consistent with shared patterns, so each gradient step improves many examples at once. Random labels must be memorized one example at a time. This gap helps explain why early stopping works: the network learns the general patterns before it starts memorizing noise.
+
+      **Answer: (A) Networks pick up real patterns first and quickly, while memorizing patternless noise is slow**
+  - slug: d6-generalization-puzzle
+    kind: open
+    difficulty: hard
+    question: |
+      Describe the "generalization puzzle" of deep learning and the main candidate explanations. Which explanation do you find most convincing, and what evidence would change your mind?
+    hint: |
+      Start with the random-label experiment. Then go through the optimizer, the architecture, and the data.
+    keyPoints:
+      - 'The puzzle: networks can memorize random labels, so their capacity cannot explain why they generalize on real data.'
+      - 'Candidates include implicit regularization by gradient descent, flat minima, architectural inductive biases, and low-dimensional structure in real data.'
+      - 'A reasoned choice, such as that no single explanation suffices and they interact.'
+      - 'A sensible test of the chosen view, such as changing the optimizer or the data structure and watching generalization change.'
+    solution: |
+      **A model answer.** The puzzle is that networks are powerful enough to memorize random labels, which classical theory says should lead to overfitting, yet on real data they generalize well. Explanations include implicit regularization (gradient descent from small random weights prefers smooth functions), flat minima (noisy training settles in wide valleys that tolerate the shift from training to test data), inductive bias (architectures such as convolutions fit the structure of images), and the data itself (real data lies near low-dimensional manifolds with consistent patterns). I find the combination most convincing: the random-label experiment shows the same network and optimizer generalize on structured data and not on noise, so the data's structure must matter, while changing the optimizer or batch size also changes generalization, so the training process matters too. Evidence that one factor alone predicts test performance across many settings would change my mind.
+  - slug: d7-why-not-small
+    kind: open
+    difficulty: medium
+    question: |
+      If a network can be pruned to 10% of its weights with almost no loss in accuracy, why not train the small network from the start? Discuss the lottery ticket idea and its practical limits.
+    hint: |
+      What does the large network provide during training that the small one lacks? And what does finding the "winning ticket" require?
+    keyPoints:
+      - 'Small networks trained from scratch usually reach lower accuracy, because training benefits from the many paths and options a large network provides.'
+      - 'The lottery ticket idea: a big random network contains many subnetworks, and training effectively finds one that starts in a good place.'
+      - 'Identifying the winning subnetwork usually requires training the large network first, so it does not save training cost.'
+      - 'In practice, teams train large and then compress, by pruning, quantization, or distillation, to make deployment cheaper.'
+    solution: |
+      **A model answer.** Training a small network directly usually works worse, because a large network has many more ways to reach a good solution, and the optimization is easier. The lottery ticket hypothesis frames this as buying more tickets: among the many subnetworks of a big random network, some start close to an excellent solution, and training tends to find them. Researchers showed that the winning subnetwork, reset to its original values, trains nearly as well as the full network. The catch is that you only learn which subnetwork wins by training the big one first, so there are no training savings. That is why the common practice is "train big, then compress": prune, quantize, or distill the trained model into something cheap to run.

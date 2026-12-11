@@ -1,0 +1,319 @@
+concepts:
+  - slug: c1-latency-throughput
+    difficulty: easy
+    question: |
+      What is the difference between latency and throughput?
+    choices: ['Latency is the time one request takes, and throughput is how many requests are handled per second', 'They are the same thing', 'Latency is model accuracy, and throughput is memory', 'Throughput is the time one request takes']
+    answer: A
+    mistakes:
+      B: 'They measure different things and can move in opposite directions.'
+      C: 'Neither is about accuracy or memory.'
+      D: 'That is latency.'
+    hint: |
+      One is about a single request. The other is about volume.
+    solution: |
+      Latency measures how long each request waits for its answer. Throughput measures how many requests the system completes per second. Batching usually raises throughput while adding a bit of latency.
+
+      **Answer: (A) Latency is the time one request takes, and throughput is how many requests are handled per second**
+  - slug: c2-why-monitor
+    difficulty: easy
+    question: |
+      A model was accurate when it launched. Why does it still need monitoring?
+    choices: ['Models forget their weights over time', 'Monitoring makes the model more accurate by itself', 'The data it sees can drift away from the training data, so its performance can silently drop', 'Monitoring is only for legal reasons']
+    answer: C
+    mistakes:
+      A: 'The weights stay exactly the same. The world changes.'
+      B: 'Monitoring detects problems. Fixing them takes action, such as retraining.'
+      D: 'Monitoring is mainly about catching real problems early.'
+    hint: |
+      The model stays the same. What else might change?
+    solution: |
+      Users, products, seasons, and behavior change, so the inputs drift and the patterns the model learned can stop holding. Nothing crashes, so without monitoring, the decay goes unnoticed. Watching inputs, predictions, and performance catches it.
+
+      **Answer: (C) The data it sees can drift away from the training data, so its performance can silently drop**
+  - slug: c3-skew
+    difficulty: medium
+    question: |
+      What is training-serving skew?
+    choices: ['Training on too many examples', 'Serving the model on too many servers', 'A difference between the test set and the training set', 'A difference between how features are computed during training and in the live system, so the model sees inputs it was not trained on']
+    answer: D
+    mistakes:
+      A: 'More training data is usually good.'
+      B: 'The number of servers does not change what the model sees.'
+      C: 'That is a normal, intended split.'
+    hint: |
+      The same feature, computed by two different pipelines.
+    solution: |
+      If training computes a feature one way and production another, for example over different time windows or with different handling of missing values, the live model gets subtly different inputs. Nothing errors, but predictions get worse. Sharing feature code and logging live inputs prevent it.
+
+      **Answer: (D) A difference between how features are computed during training and in the live system, so the model sees inputs it was not trained on**
+  - slug: c4-shadow
+    difficulty: medium
+    question: |
+      In a shadow deployment, what happens to the new model's predictions?
+    choices: ['They replace the old model''s predictions immediately', 'They are computed on real traffic and recorded for comparison, but not used to make decisions', 'They are shown only to employees', 'They are deleted without being recorded']
+    answer: B
+    mistakes:
+      A: 'That would be a full launch, not a shadow.'
+      C: 'Shadow mode runs on real user traffic, but users never see the results.'
+      D: 'The whole point is to record and compare them.'
+    hint: |
+      The new model follows the real one like a shadow, without affecting anything.
+    solution: |
+      Shadow mode tests the new model on real inputs, including latency and errors, with no risk to users, since its outputs are only logged and compared with the current model's. After that comes a small canary release, then a full rollout.
+
+      **Answer: (B) They are computed on real traffic and recorded for comparison, but not used to make decisions**
+  - slug: c5-feedback-loop
+    difficulty: hard
+    question: |
+      A video app's recommender shows mostly popular videos. After several retraining cycles, it recommends popular videos even more strongly. What is happening?
+    choices: ['A feedback loop: the model''s own recommendations shape the click data it is retrained on, reinforcing its earlier choices', 'Users truly only like popular videos', 'The model is underfitting', 'Retraining always reduces variety']
+    answer: A
+    mistakes:
+      B: 'Users can only click what they are shown, so the data cannot reveal what else they would like.'
+      C: 'Underfitting does not explain growing concentration on popular items.'
+      D: 'Retraining on data from exploration or randomized recommendations can increase variety.'
+    hint: |
+      Where does the next round of training data come from?
+    solution: |
+      Users mostly see popular videos, so they mostly click popular videos, so the logged data says popular videos are what people want, and the retrained model leans further that way. Deliberate exploration, such as occasionally showing less-known videos, and correcting for what was shown, break the loop.
+
+      **Answer: (A) A feedback loop: the model's own recommendations shape the click data it is retrained on, reinforcing its earlier choices**
+  - slug: c6-reproducibility
+    difficulty: hard
+    question: |
+      A team cannot recreate the model they deployed three months ago. What is most likely missing?
+    choices: ['A bigger GPU', 'A larger test set', 'A faster network connection', 'Records of the exact data version, code, settings, random seeds, and software environment used to train it']
+    answer: D
+    mistakes:
+      A: 'Hardware alone does not tell you what was trained.'
+      B: 'A test set measures a model. It cannot recreate one.'
+      C: 'Speed is irrelevant to reproducibility.'
+    hint: |
+      To rebuild something exactly, what do you need to know about how it was built?
+    solution: |
+      A trained model depends on the precise data, code, configuration, seeds, and library versions. If any of these was not recorded, the result cannot be reproduced or explained. Data versioning, experiment tracking, pinned dependencies, and containers fix this.
+
+      **Answer: (D) Records of the exact data version, code, settings, random seeds, and software environment used to train it**
+math:
+  - slug: m1-batch-throughput
+    difficulty: easy
+    question: |
+      A model processes a batch of 32 requests in 80 milliseconds. What is its throughput, in requests per second?
+    choices: [32, 100, 400, 2560]
+    answer: C
+    verify: '32 * (1000 / 80)'
+    mistakes:
+      A: 'That is one batch. Count how many batches fit in a second.'
+      B: 'That would be 1 request per 10 milliseconds. Use the batch figures.'
+      D: 'That multiplies 32 by 80. Divide 1,000 milliseconds by 80 first.'
+    hint: |
+      How many 80-millisecond batches fit in 1,000 milliseconds?
+    solution: |
+      $1000 \div 80 = 12.5$ batches per second, each with 32 requests:
+
+      $$12.5 \times 32 = 400$$
+
+      **Answer: (C) 400**
+  - slug: m2-int8-memory
+    difficulty: easy
+    question: |
+      A model has 3 billion parameters. At 8 bits, which is 1 byte, per parameter, about how many gigabytes does it need? Use 1 GB = 1 billion bytes.
+    choices: [1.5, 3, 6, 12]
+    answer: B
+    verify: '3 * 1'
+    mistakes:
+      A: 'That is 4 bits per parameter.'
+      C: 'That is 16 bits, 2 bytes per parameter.'
+      D: 'That is 32 bits, 4 bytes per parameter.'
+    hint: |
+      One byte per parameter.
+    solution: |
+      3 billion parameters times 1 byte is 3 billion bytes, about 3 GB, half the 6 GB needed at 16 bits.
+
+      **Answer: (B) 3**
+  - slug: m3-percentile
+    difficulty: medium
+    question: |
+      200 request times are sorted from fastest to slowest. The p95 latency is the time that 95% of requests are at or below. Which position in the sorted list gives it?
+    choices: [190, 195, 199, 200]
+    answer: A
+    verify: '200 * 0.95'
+    mistakes:
+      B: 'That is the 97.5th percentile.'
+      C: 'That is the 99.5th percentile.'
+      D: 'That is the slowest request, the maximum.'
+    hint: |
+      95% of 200 requests.
+    solution: |
+      $$200 \times 0.95 = 190$$
+
+      So the 190th fastest request's time is the p95 latency. Ten requests are slower than it.
+
+      **Answer: (A) 190**
+  - slug: m4-relative-lift
+    difficulty: medium
+    question: |
+      In an A/B test, the old model's conversion rate is 5.0% and the new model's is 5.5%. What is the relative lift, in percent?
+    choices: [0.5, 1.1, 5.5, 10]
+    answer: D
+    verify: '+((5.5 - 5.0) / 5.0 * 100).toFixed(4)'
+    mistakes:
+      A: 'That is the absolute increase in percentage points.'
+      B: 'That is the ratio $\frac{5.5}{5.0}$. Subtract 1 and convert to a percent.'
+      C: 'That is the new conversion rate.'
+    hint: |
+      Relative lift = (new − old) ÷ old.
+    solution: |
+      $$\frac{5.5 - 5.0}{5.0} = 0.1$$
+
+      That is a 10% relative lift, though it is only 0.5 percentage points. Whether it is real depends on how many users were in the test.
+
+      **Answer: (D) 10**
+  - slug: m5-traffic-mix
+    difficulty: hard
+    question: |
+      A model is 95% accurate on desktop users and 80% on mobile users. Traffic shifts from 80% desktop to 50% desktop and 50% mobile. What is the new overall accuracy?
+    choices: [0.8, 0.875, 0.92, 0.95]
+    answer: B
+    verify: '+(0.5 * 0.95 + 0.5 * 0.8).toFixed(4)'
+    mistakes:
+      A: 'That is mobile accuracy alone.'
+      C: 'That is the old mix: $0.8 \times 0.95 + 0.2 \times 0.8$.'
+      D: 'That is desktop accuracy alone.'
+    hint: |
+      Weight each group's accuracy by its new share of traffic.
+    solution: |
+      $$0.5 \times 0.95 + 0.5 \times 0.8 = 0.875$$
+
+      Overall accuracy fell from 0.92 to 0.875 without the model changing, only the mix of users.
+
+      **Answer: (B) 0.875**
+  - slug: m6-error-budget
+    difficulty: hard
+    question: |
+      A service promises 99.9% availability over a 30-day month. How many minutes of downtime does that allow?
+    choices: [0.72, 4.32, 43.2, 432]
+    answer: C
+    verify: '+(30 * 24 * 60 * 0.001).toFixed(2)'
+    mistakes:
+      A: 'That is the answer in hours. The question asks for minutes.'
+      B: 'That is 99.99% availability.'
+      D: 'That is 99% availability.'
+    hint: |
+      A 30-day month has $30 \times 24 \times 60 = 43200$ minutes. Allow 0.1% of them.
+    solution: |
+      $$43200 \times 0.001 = 43.2$$
+
+      About 43 minutes a month. That allowance is the error budget.
+
+      **Answer: (C) 43.2**
+deep:
+  - slug: d1-offline-online-gap
+    difficulty: medium
+    question: |
+      A churn model scored well offline, but live predictions are much worse. An engineer finds that training used "average monthly spend over a customer's whole history," while the live system computes it over the last 30 days. What is this, and what is the lasting fix?
+    choices: ['Overfitting, fixed by more dropout', 'Training-serving skew, fixed by computing features with one shared code path and logging the live inputs', 'Label noise, fixed by relabeling', 'A slow server, fixed by more hardware']
+    answer: B
+    mistakes:
+      A: 'The model may generalize fine. It is getting different inputs.'
+      C: 'The labels are not the problem.'
+      D: 'Speed does not change what the feature means.'
+    hint: |
+      Is the model seeing the same kind of input it was trained on?
+    solution: |
+      The same-named feature means different things in training and in production, so the model receives inputs from a distribution it never learned. That is training-serving skew. Using one shared implementation, such as a feature store, plus checks that compare logged live features with training features, prevents it from recurring.
+
+      **Answer: (B) Training-serving skew, fixed by computing features with one shared code path and logging the live inputs**
+  - slug: d2-tail-latency
+    difficulty: medium
+    question: |
+      A search service has an average latency of 40 milliseconds, but users complain that it often feels slow. What should the team look at first?
+    choices: ['The model''s training loss', 'The number of model layers', 'The average again, more carefully', 'Tail latency, such as the p99, since a small share of very slow requests can ruin the experience while barely moving the average']
+    answer: D
+    mistakes:
+      A: 'Training loss says nothing about response time.'
+      B: 'Layer count matters, but first find out which requests are slow.'
+      C: 'The average is exactly what hides the slow requests.'
+    hint: |
+      What does an average hide?
+    solution: |
+      If 1% of requests take 2 seconds, the average barely changes, but users who make many searches hit slow ones often. Percentiles show the tail. Causes might include cold caches, garbage collection, or very long queries, and fixes target those specific requests.
+
+      **Answer: (D) Tail latency, such as the p99, since a small share of very slow requests can ruin the experience while barely moving the average**
+  - slug: d3-recommender-loop
+    difficulty: hard
+    question: |
+      An online store retrains its recommender every week on that week's clicks. New products almost never get recommended, so they never get clicks. What is the most effective fix?
+    choices: ['Reserve a small share of recommendations for exploration, showing new or less-shown products, and account for what was shown when learning from clicks', 'Retrain every day instead', 'Remove new products from the store', 'Use a bigger model']
+    answer: A
+    mistakes:
+      B: 'Retraining faster on the same biased data strengthens the loop.'
+      C: 'That ends the problem by giving up on new products.'
+      D: 'A bigger model still only learns from what was shown.'
+    hint: |
+      The model only learns about products it shows. How could new products get a chance?
+    solution: |
+      This is a feedback loop combined with the exploration problem from reinforcement learning. A little deliberate exploration gathers data about new products, and adjusting for how often each item was shown keeps the model from mistaking "never shown" for "not wanted."
+
+      **Answer: (A) Reserve a small share of recommendations for exploration, showing new or less-shown products, and account for what was shown when learning from clicks**
+  - slug: d4-delayed-labels
+    difficulty: hard
+    question: |
+      A loan model's true labels, whether a loan is repaid, arrive about a year after each decision. How can the team catch problems before then?
+    choices: ['They cannot, so they should wait a year', 'Assume the model stays accurate', 'Monitor input distributions and the distribution of predictions for sudden shifts as early warnings, and use faster signals such as early missed payments', 'Retrain every day with no labels']
+    answer: C
+    mistakes:
+      A: 'Waiting a year could mean a year of bad decisions.'
+      B: 'That is how silent failures happen.'
+      D: 'Supervised retraining needs labels.'
+    hint: |
+      What can you observe immediately, before outcomes are known?
+    solution: |
+      With delayed labels, you watch what you can see now: whether applicants' features have shifted, whether the approval rate or score distribution has changed, and early outcomes like a first missed payment, which correlate with eventual default. These proxies trigger investigation long before full labels arrive.
+
+      **Answer: (C) Monitor input distributions and the distribution of predictions for sudden shifts as early warnings, and use faster signals such as early missed payments**
+  - slug: d5-lost-model
+    difficulty: medium
+    question: |
+      An auditor asks a team to show exactly how the model that made a decision last March was trained. They have the model file, but not the training data snapshot or settings. What should change going forward?
+    choices: ['Version the data, code, and configuration for every trained model, and track experiments so any model can be traced and rebuilt', 'Keep only the latest model', 'Delete old models to save space', 'Train only once a year']
+    answer: A
+    mistakes:
+      B: 'That makes past decisions impossible to explain.'
+      C: 'Deleting history makes audits even harder.'
+      D: 'Training less often does not record how training was done.'
+    hint: |
+      What would they need to recreate last March's model?
+    solution: |
+      Reproducibility needs the full recipe: the data version, the code commit, the configuration and seeds, and the software environment, linked to each deployed model. Data versioning tools, experiment tracking, and model registries make this routine, which matters for audits, debugging, and fairness reviews.
+
+      **Answer: (A) Version the data, code, and configuration for every trained model, and track experiments so any model can be traced and rebuilt**
+  - slug: d6-fraud-rollout
+    kind: open
+    difficulty: hard
+    question: |
+      Your team has a new fraud model that beats the current one offline. Design a plan for deploying it and monitoring it afterward.
+    hint: |
+      Go step by step from offline checks to full rollout, and list what you would watch at each stage and what would make you roll back.
+    keyPoints:
+      - 'Offline checks on recent data and on important segments, plus latency and cost tests.'
+      - 'A staged rollout: shadow mode to compare predictions, then a small canary, then a gradual increase, with a fast rollback ready.'
+      - 'Clear success and rollback criteria, such as fraud caught, false alarms, customer complaints, and latency.'
+      - 'Ongoing monitoring of inputs, prediction rates, delayed labels, and drift, with a retraining plan, and versioning so every decision can be traced.'
+    solution: |
+      **A model answer.** First, check offline on the most recent months, not only the original test set, and on segments such as new customers and large purchases, and confirm latency and cost meet the limits for real-time checks. Then run the model in shadow mode for a few weeks: it scores live transactions, its decisions are logged, and analysts compare cases where the two models disagree. Next, a canary: 5% of traffic uses the new model, with automatic rollback if false alarms, complaints, or latency cross set thresholds, then a gradual increase. After full launch, monitor input distributions, the rate of fraud flags, the confirmed-fraud rate as labels arrive, and the share of legitimate customers blocked, all broken down by segment. Set a retraining schedule, version every model with its data and settings, and keep the old model ready as a fallback.
+  - slug: d7-phone-model
+    kind: open
+    difficulty: medium
+    question: |
+      A model must run on phones within 50 milliseconds and 100 MB of memory, but the trained model is 1 GB and takes 400 milliseconds. Describe your options and their trade-offs.
+    hint: |
+      Think about storing weights more cheaply, removing weights, training a smaller model, and changing the architecture or task.
+    keyPoints:
+      - 'Quantization, such as 16 or 8 bits, cuts memory and often speeds things up, with a small accuracy cost to measure.'
+      - 'Pruning removes low-importance weights, and works best with hardware or libraries that exploit it.'
+      - 'Distillation trains a small student model to imitate the large one, often the biggest win when a 10-times reduction is needed.'
+      - 'Other options: an architecture designed for phones, running part of the work on a server, and checking accuracy on real devices and real data after every change.'
+    solution: |
+      **A model answer.** The model needs about a 10-times reduction in both size and time. Quantizing from 32-bit to 8-bit weights alone cuts memory by 4 times and usually speeds it up on phone chips, with a small accuracy drop that must be measured. Pruning can remove many more weights, but only helps speed if the phone's libraries take advantage of it. The most reliable route to a 10-times reduction is distillation: train a compact architecture designed for phones to imitate the big model's outputs, then quantize it. If that is still too slow, split the work, with a tiny on-phone model for common cases and a server for hard ones, though that needs a connection and raises privacy questions. After each step, I would measure accuracy, including on important groups of users, and timing on real, older phones, not only on a fast developer device.

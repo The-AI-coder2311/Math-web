@@ -546,6 +546,11 @@ for (const file of walk(root)) {
   } else if (/\/ml\/path\.ya?ml$/.test(path)) {
     const source = readFileSync(file, 'utf8');
     errors.push(...checkAllWriting(source, relative('.', file)));
+    try {
+      parse(source);
+    } catch (error) {
+      errors.push(relative('.', file) + ': is not valid YAML (' + error.message.split('\n')[0] + ')');
+    }
   } else if (inContest) {
     checkContestProblem(file, inContest[1]);
   } else if (inUnit && inUnit[2] === 'lessons') {
