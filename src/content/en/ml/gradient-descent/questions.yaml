@@ -212,3 +212,112 @@ math:
       $$0.08 \div 2 \div 2 \div 2 = 0.01$$
 
       **Answer: (C) 0.01**
+deep:
+  - slug: d1-nan-loss
+    difficulty: medium
+    question: |
+      A model trains normally for 2,000 steps, then its loss suddenly shows as "NaN" (not a number) and never recovers. What is the most likely cause?
+    choices: ['The dataset ran out of examples', 'The model reached the perfect minimum', 'The test set was used for training', 'A step became far too large, from a high learning rate or an exploding gradient, and the numbers overflowed']
+    answer: D
+    mistakes:
+      A: 'Training loops back to the start of the data each epoch.'
+      B: 'A perfect minimum gives a loss of 0, not NaN.'
+      C: 'Using the test set ruins evaluation, but it does not break the arithmetic.'
+    hint: |
+      NaN appears when the arithmetic itself breaks down, for example from huge numbers.
+    solution: |
+      One oversized update can push weights to huge values, and then the outputs, logs, or exponentials overflow into infinities and NaNs, which spread through every later calculation. Common fixes are a lower learning rate, gradient clipping, a warmup period, and checking the data for bad values such as division by zero. Saving checkpoints lets you restart from a point before the blow-up.
+
+      **Answer: (D) A step became far too large, from a high learning rate or an exploding gradient, and the numbers overflowed**
+  - slug: d2-bigger-batch
+    difficulty: medium
+    question: |
+      You double the batch size from 64 to 128 and keep everything else the same. Each epoch runs faster, but the loss improves more slowly per epoch. Why?
+    choices: ['Larger batches make gradients point uphill', 'Each epoch now has half as many weight updates, and each update is about the same size', 'The model forgets what it learned', 'Bigger batches remove the learning rate']
+    answer: B
+    mistakes:
+      A: 'A larger batch gives a less noisy estimate of the same downhill direction.'
+      C: 'Nothing about batch size makes a model forget.'
+      D: 'Every update is still scaled by the learning rate.'
+    hint: |
+      Count the updates per epoch before and after.
+    solution: |
+      An epoch is a fixed number of examples, so doubling the batch size halves the number of updates per epoch. Each update has a less noisy gradient, but with the same learning rate it moves about the same distance, so progress per epoch drops. A common rule of thumb is to raise the learning rate when you raise the batch size, often with warmup.
+
+      **Answer: (B) Each epoch now has half as many weight updates, and each update is about the same size**
+  - slug: d3-adam-vs-sgd
+    difficulty: hard
+    question: |
+      On an image task, Adam reaches a lower training loss much sooner than SGD with momentum, but the final SGD model has slightly better test accuracy. What is the right lesson?
+    choices: ['A lower training loss does not guarantee better results on new data, so choose the optimizer by validation performance', 'Adam is broken', 'SGD always beats Adam', 'Test accuracy is unreliable and should be ignored']
+    answer: A
+    mistakes:
+      B: 'Adam did its job: it minimized the training loss quickly.'
+      C: 'On many tasks, such as transformers, Adam is the better choice.'
+      D: 'Test accuracy on new data is what matters most.'
+    hint: |
+      What is training actually for?
+    solution: |
+      Optimizers differ not only in speed but in which solution they find, and some solutions generalize better than others. On some image tasks, SGD with momentum tends to find solutions that do slightly better on new data. On transformers, Adam usually wins. The general lesson is that the training loss is a means, not the goal, so compare choices on validation data.
+
+      **Answer: (A) A lower training loss does not guarantee better results on new data, so choose the optimizer by validation performance**
+  - slug: d4-warmup
+    difficulty: hard
+    question: |
+      A transformer diverges in its first 100 steps unless a learning-rate warmup is used. Why does warmup help?
+    choices: ['It makes the model smaller at first', 'It skips the first 100 batches of data', 'At the start, the weights are random and the optimizer''s running averages are unreliable, so small steps keep early updates from throwing the model off', 'It sets the learning rate to zero forever']
+    answer: C
+    mistakes:
+      A: 'The model''s size never changes during warmup.'
+      B: 'Warmup uses every batch. It only scales the step size.'
+      D: 'The rate rises to its full value after warmup.'
+    hint: |
+      What is unusual about the very first steps of training?
+    solution: |
+      Early on, gradients from random weights can be large and erratic, and Adam's estimates of each weight's typical gradient size are based on very few steps. A full-sized learning rate can then send the model to a bad region it never recovers from. Warmup starts with tiny steps and raises the rate as things stabilize, which lets very deep models train reliably.
+
+      **Answer: (C) At the start, the weights are random and the optimizer's running averages are unreliable, so small steps keep early updates from throwing the model off**
+  - slug: d5-oscillating-late
+    difficulty: medium
+    question: |
+      Late in training with a fixed learning rate, the loss stops falling and bounces around a level. When you lower the learning rate, it drops noticeably and settles lower. What was happening?
+    choices: ['The data changed', 'The model ran out of parameters', 'The loss function was replaced', 'The steps were too big to settle into the bottom of the valley, so smaller steps let it reach a lower point']
+    answer: D
+    mistakes:
+      A: 'Nothing about the data changed when the learning rate did.'
+      B: 'The number of parameters is fixed.'
+      C: 'The same loss was used throughout.'
+    hint: |
+      Picture taking big strides around the bottom of a narrow bowl.
+    solution: |
+      With a fixed step size, the weights keep hopping back and forth around the bottom of the valley, and mini-batch noise adds to the jitter. Smaller steps let them settle in. That is why most training schedules decay the learning rate toward the end, in steps or along a smooth cosine curve.
+
+      **Answer: (D) The steps were too big to settle into the bottom of the valley, so smaller steps let it reach a lower point**
+  - slug: d6-loss-wont-move
+    kind: open
+    difficulty: hard
+    question: |
+      Your new model's training loss barely moves at all. Describe a debugging plan, in order, that a careful engineer might follow to find the problem.
+    hint: |
+      Start with the cheapest test that tells you whether the model can learn anything at all.
+    keyPoints:
+      - 'Try to overfit a tiny batch, such as 10 examples. A working setup should drive their loss near zero.'
+      - 'Check the data pipeline: inputs and labels lined up, labels in the format the loss expects, sensible scaling.'
+      - 'Check that gradients are not zero or NaN, and that the optimizer is actually updating the weights, for example that gradients are cleared and the step is called.'
+      - 'Try a range of learning rates, since both too small and too large can look like "not learning."'
+    solution: |
+      **A model answer.** First, try to overfit a tiny batch of about 10 examples. If the loss won't go near zero even there, the bug is in the setup, not in the data size or model size. Second, inspect the data: print a few inputs with their labels, check that they match, that the labels are in the form the loss expects (class numbers versus one-hot vectors, logits versus probabilities), and that features are scaled. Third, look at the gradients: are they zero, which suggests dead units or a broken connection, or NaN? Confirm that the optimizer step runs and that gradients are cleared each step. Fourth, sweep the learning rate over several orders of magnitude. Only after all that is it worth changing the model's design.
+  - slug: d7-useful-noise
+    kind: open
+    difficulty: medium
+    question: |
+      Stochastic gradient descent uses noisy gradients from small batches. Explain why that noise can be helpful rather than only a nuisance.
+    hint: |
+      Think about where noise can push the weights, and about what kinds of solutions generalize well.
+    keyPoints:
+      - 'Noise can shake the weights off saddle points and out of sharp, narrow dips in the loss.'
+      - 'It tends to steer training toward wide, flat regions, which often generalize better to new data.'
+      - 'Each noisy step is cheap, so many quick steps beat a few exact ones.'
+      - 'Too much noise hurts, which is why batch size and learning rate are tuned together.'
+    solution: |
+      **A model answer.** A mini-batch gradient is an estimate, so each step wobbles a little. That wobble has benefits. On a saddle point or flat plateau, where the exact gradient is close to zero, noise keeps the weights moving. In a sharp, narrow valley, noise tends to bounce the weights out, while in a wide valley it doesn't, so SGD naturally ends up in wide valleys, and wide valleys tend to give models that are less sensitive to small changes in the data. And cheap noisy steps mean far more updates per hour. The noise is a balance, though: too much and training never settles, which is why the batch size and learning rate are tuned together.

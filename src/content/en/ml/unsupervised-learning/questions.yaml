@@ -1,0 +1,313 @@
+concepts:
+  - slug: c1-no-labels
+    difficulty: easy
+    question: |
+      What makes a task unsupervised?
+    choices: ['It uses a very small model', 'The data has no labels, so the method must find structure on its own', 'It runs without a computer', 'A teacher checks every prediction']
+    answer: B
+    mistakes:
+      A: 'Model size has nothing to do with it.'
+      C: 'Unsupervised methods are computer programs like any other.'
+      D: 'That would be closer to supervised learning, where answers are provided.'
+    hint: |
+      What is missing compared with supervised learning?
+    solution: |
+      Supervised learning has a correct answer for each example. Unsupervised learning has only the inputs, and finds patterns such as groups, directions of variation, or unusual points without being told what to look for.
+
+      **Answer: (B) The data has no labels, so the method must find structure on its own**
+  - slug: c2-dbscan-strength
+    difficulty: easy
+    question: |
+      What can DBSCAN do that k-means cannot?
+    choices: ['Run on numbers', 'Use distances', 'Make exactly K clusters', 'Find clusters of any shape and label sparse points as noise']
+    answer: D
+    mistakes:
+      A: 'Both work on numeric data.'
+      B: 'Both rely on distances.'
+      C: 'That is what k-means does. DBSCAN does not need K.'
+    hint: |
+      DBSCAN builds clusters from dense neighborhoods instead of centers.
+    solution: |
+      DBSCAN chains together points in dense regions, so a cluster can be a ring, a curve, or any blob. Points with too few neighbors are labeled noise. K-means needs K, assigns every point, and makes round clusters.
+
+      **Answer: (D) Find clusters of any shape and label sparse points as noise**
+  - slug: c3-soft-assignment
+    difficulty: medium
+    question: |
+      How do a Gaussian mixture model's assignments differ from k-means?
+    choices: ['GMMs give each point a probability of belonging to each cluster, instead of one hard choice', 'GMMs need labels', 'GMMs can only make one cluster', 'GMMs ignore the data''s spread']
+    answer: A
+    mistakes:
+      B: 'GMMs are unsupervised.'
+      C: 'GMMs use any number of components.'
+      D: 'Each component has its own spread and orientation, which k-means ignores.'
+    hint: |
+      A point halfway between two clusters: what would k-means say, and what would a GMM say?
+    solution: |
+      K-means assigns each point to exactly one center. A GMM computes responsibilities, such as 75% A and 25% B, which express uncertainty. It also learns each cluster's shape, so it can fit stretched or tilted clusters.
+
+      **Answer: (A) GMMs give each point a probability of belonging to each cluster, instead of one hard choice**
+  - slug: c4-silhouette
+    difficulty: medium
+    question: |
+      A point has a silhouette value of $-0.4$. What does that suggest?
+    choices: ['It is perfectly placed', 'It is an outlier that DBSCAN would remove', 'It is on average closer to another cluster than to its own, so it is probably in the wrong cluster', 'The clustering used too many dimensions']
+    answer: C
+    mistakes:
+      A: 'Well-placed points have values near 1.'
+      B: 'The silhouette compares clusters. It does not measure density.'
+      D: 'One point''s value says nothing about the number of dimensions.'
+    hint: |
+      $s = \frac{b - a}{\max(a, b)}$. When is it negative?
+    solution: |
+      The value is negative when $a > b$: the point's average distance to its own cluster is larger than to the nearest other cluster. It would fit better elsewhere.
+
+      **Answer: (C) It is on average closer to another cluster than to its own, so it is probably in the wrong cluster**
+  - slug: c5-kmeans-plus
+    difficulty: hard
+    question: |
+      Why do most libraries start k-means with k-means++ instead of picking starting centers completely at random?
+    choices: ['It removes the need to choose K', 'It makes the clusters non-round', 'It labels outliers', 'Spreading the starting centers apart makes it much less likely that k-means gets stuck in a poor arrangement']
+    answer: D
+    mistakes:
+      A: 'K still has to be chosen.'
+      B: 'Clusters stay round, since k-means still uses nearest centers.'
+      C: 'K-means++ does not label noise.'
+    hint: |
+      What happens if two random starting centers land inside the same real cluster?
+    solution: |
+      With random starts, two centers can land in one real cluster while another cluster gets none, and k-means may never recover. K-means++ picks each new center with probability that grows with its distance from the existing centers, so the starts cover the data. It gives better results and faster convergence.
+
+      **Answer: (D) Spreading the starting centers apart makes it much less likely that k-means gets stuck in a poor arrangement**
+  - slug: c6-tsne-distances
+    difficulty: hard
+    question: |
+      On a t-SNE plot, cluster A looks twice as large as cluster B, and both are far from cluster C. What can you safely conclude?
+    choices: ['Points that appear together are probably similar, but the sizes of clusters and the distances between them should not be trusted', 'A has twice as many points as B', 'C is twice as different from A as B is', 'All three groups are equally spread out']
+    answer: A
+    mistakes:
+      B: 'Plot size reflects how t-SNE arranged points, not how many there are.'
+      C: 'Distances between clusters on a t-SNE plot are not reliable.'
+      D: 'The plot does not preserve spread either.'
+    hint: |
+      t-SNE tries to keep each point's neighbors near it. What does it not try to keep?
+    solution: |
+      t-SNE preserves local neighborhoods but freely stretches and shrinks space between and within clusters. So nearby points are likely similar, but cluster sizes and gaps are not measurements. Confirm patterns with other tools, such as PCA or clustering in the original space.
+
+      **Answer: (A) Points that appear together are probably similar, but the sizes of clusters and the distances between them should not be trusted**
+math:
+  - slug: m1-nearest-center
+    difficulty: easy
+    question: |
+      K-means has centers at 2 and 8. The point 6 is assigned to its nearest center. How far is it from that center?
+    choices: [2, 4, 5, 6]
+    answer: A
+    verify: 'Math.min(Math.abs(6 - 2), Math.abs(6 - 8))'
+    mistakes:
+      B: 'That is the distance to the farther center, 2.'
+      C: 'That is the midpoint of the centers. Measure from the point to each center.'
+      D: 'That is the point itself, not a distance.'
+    hint: |
+      Find the distance to each center and keep the smaller one.
+    solution: |
+      The distances are $|6 - 2| = 4$ and $|6 - 8| = 2$. The nearest center is 8, at distance 2.
+
+      **Answer: (A) 2**
+  - slug: m2-inertia
+    difficulty: easy
+    question: |
+      One cluster holds 1 and 3, with center 2. Another holds 8 and 10, with center 9. What is the inertia, the total squared distance from points to their centers?
+    choices: [2, 4, 8, 16]
+    answer: B
+    verify: 'sum([[1, 2], [3, 2], [8, 9], [10, 9]].map(([x, c]) => (x - c) ** 2))'
+    mistakes:
+      A: 'That counts only one cluster. Add both.'
+      C: 'Each distance is 1, and $1^2 = 1$, not 2.'
+      D: 'That squares the total. Square each distance, then add.'
+    hint: |
+      Every point is 1 away from its center.
+    solution: |
+      Each of the 4 points is 1 away from its center, so the inertia is $1 + 1 + 1 + 1 = 4$.
+
+      **Answer: (B) 4**
+  - slug: m3-silhouette
+    difficulty: medium
+    question: |
+      A point's average distance to its own cluster is $a = 2$, and to the nearest other cluster is $b = 6$. What is its silhouette value, $\frac{b - a}{\max(a, b)}$?
+    choices: ['$\frac{1}{3}$', '$\frac{1}{2}$', '$\frac{2}{3}$', '$3$']
+    answer: C
+    verify: 'fraction(6 - 2, Math.max(2, 6))'
+    mistakes:
+      A: 'That is $\frac{a}{b}$. Use $\frac{b - a}{\max(a, b)}$.'
+      B: 'That divides by 8. The bottom is $\max(a, b) = 6$.'
+      D: 'That is $\frac{b}{a}$. The silhouette is never above 1.'
+    hint: |
+      $b - a = 4$, and $\max(a, b) = 6$.
+    solution: |
+      $$\frac{6 - 2}{6} = \frac{4}{6} = \frac{2}{3}$$
+
+      The point is fairly well placed.
+
+      **Answer: (C) $\frac{2}{3}$**
+  - slug: m4-responsibility
+    difficulty: medium
+    question: |
+      A Gaussian mixture has two equally common clusters. At a point, cluster A's density is 0.3 and cluster B's is 0.1. What is the point's responsibility for cluster A?
+    choices: ['$\frac{1}{4}$', '$\frac{1}{3}$', '$\frac{1}{2}$', '$\frac{3}{4}$']
+    answer: D
+    verify: 'fraction(3, 3 + 1)'
+    mistakes:
+      A: 'That is the responsibility for cluster B.'
+      B: 'That is $\frac{0.1}{0.3}$. Divide A''s density by the total.'
+      C: 'That ignores the densities. A is three times as dense here.'
+    hint: |
+      Divide A's density by the sum of both densities.
+    solution: |
+      $$\frac{0.3}{0.3 + 0.1} = \frac{3}{4}$$
+
+      **Answer: (D) $\frac{3}{4}$**
+  - slug: m5-components-needed
+    difficulty: hard
+    question: |
+      PCA on 4 features gives eigenvalues 6, 2.5, 1, and 0.5. What is the smallest number of components that keeps at least 80% of the total variance?
+    choices: [1, 2, 3, 4]
+    answer: B
+    verify: '(() => { const ev = [6, 2.5, 1, 0.5]; const total = sum(ev); let kept = 0, k = 0; while (kept / total < 0.8) kept += ev[k++]; return k; })()'
+    mistakes:
+      A: 'One component keeps 60%, short of 80%.'
+      C: 'Two components already keep 85%.'
+      D: 'Keeping every component keeps 100%, but fewer are enough.'
+    hint: |
+      The total is 10. Add eigenvalues from the largest until you pass 8.
+    solution: |
+      The total is $6 + 2.5 + 1 + 0.5 = 10$. One component keeps 60%, and two keep $\frac{8.5}{10}$, or 85%. So 2 components are enough.
+
+      **Answer: (B) 2**
+  - slug: m6-z-score-anomaly
+    difficulty: hard
+    question: |
+      A sensor's readings have mean 50 and standard deviation 4. A new reading is 62. What is its z-score?
+    choices: [0.75, 1.5, 3, 12]
+    answer: C
+    verify: '(62 - 50) / 4'
+    mistakes:
+      A: 'That divides by 16, the variance. Divide by the standard deviation, 4.'
+      B: 'That divides by 8. The standard deviation is 4.'
+      D: 'That is the distance from the mean. Divide by the standard deviation.'
+    hint: |
+      $z = \frac{x - \text{mean}}{\text{standard deviation}}$.
+    solution: |
+      $$z = \frac{62 - 50}{4} = 3$$
+
+      Three standard deviations from the mean is unusual, so a simple detector might flag it for review.
+
+      **Answer: (C) 3**
+deep:
+  - slug: d1-income-clusters
+    difficulty: medium
+    question: |
+      A team clusters customers with k-means on yearly income (in dollars) and number of store visits per month. The clusters turn out to be bands of income that ignore visits completely. What went wrong?
+    choices: ['K-means cannot use two features', 'Visits are not useful', 'The features were not scaled, so income differences in the thousands dominate the distances', 'K was too large']
+    answer: C
+    mistakes:
+      A: 'K-means works with any number of features.'
+      B: 'Visits may be very useful. They cannot compete with unscaled income.'
+      D: 'Changing K would still split along income only.'
+    hint: |
+      A difference of 5 visits versus a difference of 5,000 dollars: which moves the distance more?
+    solution: |
+      K-means measures squared distances, and income differences are thousands of times larger than visit differences. So clusters only reflect income. Standardizing both features, or choosing a scale that reflects what matters to the business, lets both shape the clusters.
+
+      **Answer: (C) The features were not scaled, so income differences in the thousands dominate the distances**
+  - slug: d2-choose-k
+    difficulty: medium
+    question: |
+      A team picks the number of clusters by choosing the K with the lowest inertia. They end up with K equal to the number of customers. Why?
+    choices: ['Inertia always decreases as K grows, reaching 0 when every point is its own cluster, so it cannot choose K by itself', 'Their data has no structure', 'K-means only works with large K', 'Inertia measures the number of clusters']
+    answer: A
+    mistakes:
+      B: 'Any data gives this result with that rule.'
+      C: 'K-means works with any K.'
+      D: 'Inertia measures how far points are from their centers.'
+    hint: |
+      What is the inertia if every point has its own center?
+    solution: |
+      More clusters always fit the data at least as closely, so inertia keeps falling. The useful K is where adding clusters stops helping much, the elbow, or where silhouette scores peak, combined with whether the clusters make sense for the business question.
+
+      **Answer: (A) Inertia always decreases as K grows, reaching 0 when every point is its own cluster, so it cannot choose K by itself**
+  - slug: d3-tsne-gap
+    difficulty: hard
+    question: |
+      A t-SNE plot of patient data shows two groups far apart. A researcher writes that the two groups are "fundamentally different diseases." What is the most careful response?
+    choices: ['Agree, since the gap is large', 'The plot proves the groups are identical', 'Delete one of the groups', 'Gaps on a t-SNE plot are not reliable evidence, so the claim needs checking with other analyses and medical expertise']
+    answer: D
+    mistakes:
+      A: 't-SNE can create or exaggerate gaps depending on its settings.'
+      B: 'The plot does not prove they are identical either.'
+      C: 'Deleting data answers nothing.'
+    hint: |
+      Does t-SNE preserve distances between clusters?
+    solution: |
+      t-SNE stretches space to separate neighborhoods, and its settings, especially perplexity, can change how far apart groups look. The plot suggests a hypothesis, nothing more. Clustering in the original space, statistical tests on the features, repeated runs with different settings, and medical review are needed before any claim.
+
+      **Answer: (D) Gaps on a t-SNE plot are not reliable evidence, so the claim needs checking with other analyses and medical expertise**
+  - slug: d4-common-fraud
+    difficulty: hard
+    question: |
+      An anomaly detector trained on all past transactions works well for years. Then a new scam spreads quickly and becomes very common. The detector misses it. Why?
+    choices: ['The detector was trained too long', 'Once the scam is common, its transactions look normal to a detector that flags only what is rare and unusual', 'Anomaly detectors cannot handle money', 'The scam has no features']
+    answer: B
+    mistakes:
+      A: 'Training length is not the cause.'
+      C: 'Fraud detection is a classic use for anomaly detection.'
+      D: 'Every transaction has features. These ones look typical now.'
+    hint: |
+      What does an anomaly detector actually flag?
+    solution: |
+      An anomaly detector flags what is rare compared with the data it learned from. A scam that becomes common is no longer rare, so it looks normal. That is why fraud systems combine anomaly detection with supervised models trained on confirmed fraud, and are retrained as patterns change.
+
+      **Answer: (B) Once the scam is common, its transactions look normal to a detector that flags only what is rare and unusual**
+  - slug: d5-dbscan-noise
+    difficulty: medium
+    question: |
+      DBSCAN labels 40% of a dataset as noise, though the data looks like it has a few clear groups. What is the most likely fix?
+    choices: ['Use more features', 'Remove the noise points permanently', 'Set K higher', 'The neighborhood radius $\epsilon$ is too small for the data''s density, so increase it, after scaling the features']
+    answer: D
+    mistakes:
+      A: 'More features usually make distances less meaningful.'
+      B: 'Throwing them away hides the problem.'
+      C: 'DBSCAN does not use K.'
+    hint: |
+      A point counts as part of a cluster only if it has enough neighbors within $\epsilon$.
+    solution: |
+      With a tiny $\epsilon$, few points have enough neighbors to be core points, so most are labeled noise. Increasing $\epsilon$, or reducing the minimum number of neighbors, connects the dense regions. A common way to choose $\epsilon$ is to plot each point's distance to its k-th nearest neighbor and look for a bend.
+
+      **Answer: (D) The neighborhood radius $\epsilon$ is too small for the data's density, so increase it, after scaling the features**
+  - slug: d6-customer-segments
+    kind: open
+    difficulty: medium
+    question: |
+      Your manager asks you to "find the customer segments" in purchase data. Explain why there is no single correct answer, and describe how you would produce segments that are actually useful.
+    hint: |
+      What choices change the clusters you get? Who will use the segments, and for what?
+    keyPoints:
+      - 'Clusters depend on choices: which features, how they are scaled, the distance measure, the algorithm, and the number of clusters.'
+      - 'Start from the business question, such as marketing campaigns or stock planning, and pick features that matter for it.'
+      - 'Compare a few methods and values of K with silhouette scores and stability checks, such as rerunning on different samples.'
+      - 'Describe each segment in plain terms and check with people who know the customers whether the segments are meaningful and actionable.'
+    solution: |
+      **A model answer.** Without labels, "segments" are whatever patterns the chosen features and method reveal, so different reasonable choices give different answers. I would start by asking what the segments are for. For marketing, recent behavior and product categories matter; for logistics, location and order size do. Then I would pick and scale features to match, try k-means and a Gaussian mixture with several values of K, and check silhouette scores and whether the clusters stay similar on different samples of the data. Finally, I would describe each segment with averages in plain language, such as "frequent buyers of small orders," and review them with the marketing team. The best segmentation is the one that leads to different, better decisions.
+  - slug: d7-pca-vs-autoencoder
+    kind: open
+    difficulty: hard
+    question: |
+      Compare PCA and an autoencoder for compressing data into a few numbers. When would you choose each one?
+    hint: |
+      Think about straight versus curved structure, how much data each needs, and how easy each is to interpret.
+    keyPoints:
+      - 'PCA finds flat directions of greatest variance, while an autoencoder can learn curved compressions through its nonlinear layers.'
+      - 'PCA is fast, has no tuning, gives the same answer every time, and its components can be inspected.'
+      - 'Autoencoders need more data and tuning, but can capture structure in images, sound, and other complex data that PCA misses.'
+      - 'A linear autoencoder with squared error learns essentially the same subspace as PCA, so PCA is a natural baseline.'
+    solution: |
+      **A model answer.** PCA projects data onto the flat directions with the most variance. It is fast, needs no tuning, gives the same result every run, and you can inspect which features each component uses. It is a great first choice for tables of numbers and for speeding up other models. An autoencoder squeezes data through a small middle layer of a neural network and learns to rebuild it. Its nonlinear layers can follow curved structure, such as the many ways a face can vary, which PCA flattens badly. The cost is more data, more tuning, and a code that is hard to interpret. A useful fact: an autoencoder with no activations, trained with squared error, learns the same subspace as PCA. So I would start with PCA and move to an autoencoder only if the data is complex and plentiful and PCA's reconstructions are not good enough.

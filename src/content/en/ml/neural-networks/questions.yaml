@@ -210,3 +210,112 @@ math:
       Two linear layers made one line. That is why networks need activation functions.
 
       **Answer: (D) $y = 6x + 6$**
+deep:
+  - slug: d1-no-negative-temps
+    difficulty: medium
+    question: |
+      A network predicts tomorrow's temperature in degrees Celsius. It never predicts anything below 0, even in winter. Its last layer is a ReLU. What is wrong?
+    choices: ['ReLU on the output layer turns every negative prediction into 0, so the model cannot express below-freezing temperatures', 'The network needs more hidden layers', 'Temperatures cannot be predicted by networks', 'The learning rate is too high']
+    answer: A
+    mistakes:
+      B: 'More layers would not help, since the last ReLU still clips the output.'
+      C: 'Temperature prediction is a standard regression task.'
+      D: 'A high learning rate makes training unstable. It does not cap the output at 0.'
+    hint: |
+      What does $\max(0, z)$ do to a negative number?
+    solution: |
+      The output layer's activation sets the range of possible predictions. ReLU only outputs 0 or more, so no negative temperature can ever come out. For a regression target that can be any number, the final layer should have no activation at all. Matching the output layer to the target is one of the first things to check in any new network.
+
+      **Answer: (A) ReLU on the output layer turns every negative prediction into 0, so the model cannot express below-freezing temperatures**
+  - slug: d2-dead-relus
+    difficulty: medium
+    question: |
+      After training with a very high learning rate, 40% of a layer's ReLU neurons output 0 for every training example, and they never change again. What happened?
+    choices: ['Those neurons were deleted by the framework', 'They are working correctly and have learned to be quiet', 'Large updates pushed them to where their input is always negative, where ReLU''s slope is 0, so no gradient can bring them back', 'The data contained only zeros']
+    answer: C
+    mistakes:
+      A: 'Frameworks do not delete neurons on their own.'
+      B: 'A neuron that is silent for every input contributes nothing and cannot learn.'
+      D: 'The other 60% of neurons are active, so the data is not all zeros.'
+    hint: |
+      What is the gradient of ReLU when its input is negative?
+    solution: |
+      For negative inputs, ReLU outputs 0 and has slope 0. If an oversized update shifts a neuron's weights and bias so its input is negative for every example, no gradient ever flows through it again, and it stays stuck. These are "dead ReLUs." A lower learning rate, careful initialization, or Leaky ReLU, which keeps a small slope for negative inputs, prevents this.
+
+      **Answer: (C) Large updates pushed them to where their input is always negative, where ReLU's slope is 0, so no gradient can bring them back**
+  - slug: d3-cat-and-dog
+    difficulty: hard
+    question: |
+      A photo-tagging model uses softmax over its tags. For a photo showing both a cat and a dog, it outputs cat 0.5 and dog 0.5, and its confidence looks oddly low. What design change fits the task?
+    choices: ['Train for more epochs', 'Use one sigmoid per tag, so each tag gets its own independent probability and both can be near 1', 'Add more tags', 'Use ReLU on the outputs']
+    answer: B
+    mistakes:
+      A: 'Softmax will still force the two probabilities to share 1, however long you train.'
+      C: 'More tags would split the probability even further.'
+      D: 'ReLU outputs are not probabilities.'
+    hint: |
+      With softmax, the probabilities must add up to 1. Is that right when several tags can be true at once?
+    solution: |
+      Softmax assumes exactly one class is correct, so two true tags must share the probability. Tagging is a multi-label problem: each tag is its own yes-or-no question. One sigmoid per tag, trained with binary cross-entropy, lets the model say "cat 0.97, dog 0.95."
+
+      **Answer: (B) Use one sigmoid per tag, so each tag gets its own independent probability and both can be near 1**
+  - slug: d4-random-labels
+    difficulty: hard
+    question: |
+      Researchers trained a standard image network on photos whose labels were randomly shuffled. It still reached 100% training accuracy, though of course 10% on new data. What does this show?
+    choices: ['The network secretly understood the photos', 'Random labels make training impossible', 'The test set was mislabeled', 'Large networks can memorize any labels, so their ability to generalize on real data must come from the data''s structure and how training works, not from being unable to memorize']
+    answer: D
+    mistakes:
+      A: 'The labels were random, so there was nothing real to understand.'
+      B: 'It trained perfectly well, by memorizing.'
+      C: 'Random-label performance at chance level on new data is exactly what you would expect.'
+    hint: |
+      If a network can memorize nonsense, why doesn't it always memorize instead of learning patterns?
+    solution: |
+      The experiment shows these networks have enough capacity to memorize arbitrary labels. So the classical explanation, that small models generalize because they cannot memorize, does not explain deep learning. When labels follow real patterns, training finds those patterns first, and the network's structure favors simple, general solutions. Explaining this fully is still an open research question.
+
+      **Answer: (D) Large networks can memorize any labels, so their ability to generalize on real data must come from the data's structure and how training works, not from being unable to memorize**
+  - slug: d5-linear-collapse
+    difficulty: medium
+    question: |
+      A student builds a 5-layer network but forgets to add activation functions between the layers. It performs exactly as well as plain logistic regression. Why?
+    choices: ['Five layers is too few', 'The data must be linear', 'Without activations, the 5 linear layers combine into a single linear function, so the network is no more powerful than logistic regression', 'Logistic regression secretly uses 5 layers']
+    answer: C
+    mistakes:
+      A: 'Even 50 layers would collapse into one without activations.'
+      B: 'The data could be nonlinear. This network cannot model that either way.'
+      D: 'Logistic regression is a single linear layer with a sigmoid.'
+    hint: |
+      What is a linear function of a linear function?
+    solution: |
+      Each layer computes $Wx + b$. Chaining linear functions gives another linear function, so the whole stack equals one layer, and with a final sigmoid it is exactly logistic regression. Activations between layers are what let the network bend.
+
+      **Answer: (C) Without activations, the 5 linear layers combine into a single linear function, so the network is no more powerful than logistic regression**
+  - slug: d6-curves-from-lines
+    kind: open
+    difficulty: medium
+    question: |
+      Explain to a younger student how a network made only of ReLU units, which are straight lines with one bend, can draw a smooth-looking curve. What do more neurons add, and what do more layers add?
+    hint: |
+      Start with one hinge, then add a few hinges together. Then think about folding.
+    keyPoints:
+      - 'Each ReLU unit is a hinge: flat on one side and sloped on the other.'
+      - 'Adding hinges with different positions and slopes makes a bendy line made of straight pieces, and enough pieces look like a curve.'
+      - 'More neurons in a layer add more pieces.'
+      - 'More layers fold and reuse earlier pieces, so the number of pieces can grow much faster with depth than with width.'
+    solution: |
+      **A model answer.** Picture one ReLU unit as a hinge: a flat line that bends upward at one point. Now add a second hinge that bends at a different spot, and a third that bends downward. Their sum is a zig-zag made of straight segments. With hundreds of hinges at many positions, the segments get so short that the line looks like a smooth curve, the same way a circle drawn with many short straight lines looks round. More neurons in a layer give more hinges and so more segments. Extra layers do something stronger: each layer can fold the input space, so a pattern made by later layers gets repeated in every fold. That lets deep networks create huge numbers of segments with relatively few neurons.
+  - slug: d7-overbuilt
+    kind: open
+    difficulty: hard
+    question: |
+      You need a model for a table with 1,000 rows and 15 columns. A colleague proposes a network with 10 hidden layers of 1,000 neurons each. Critique the plan and suggest an alternative.
+    hint: |
+      Count the parameters roughly, and compare with the number of examples. What else would you try first?
+    keyPoints:
+      - 'The network would have roughly 9 million weights against 1,000 examples, so it can memorize the data easily.'
+      - 'It needs heavy regularization and tuning, and validation scores on so little data will be noisy.'
+      - 'Simpler models, such as regularized linear models or gradient-boosted trees, usually do as well or better on small tables.'
+      - 'Start simple, compare against a baseline with cross-validation, and only add complexity if it helps.'
+    solution: |
+      **A model answer.** Each 1,000-by-1,000 hidden connection has about a million weights, so the network has around 9 million parameters to learn from 1,000 rows. It can memorize the training set many times over, and with so little data the validation score will be noisy, so tuning dropout and weight decay well is hard. Deep networks earn their keep on images, audio, and text, where structure and huge datasets favor them. For a small table, I would start with a regularized logistic or linear regression and gradient-boosted trees, compare them with 5-fold cross-validation, and only try a small network, perhaps 2 layers of 64 units, if those leave room for improvement.

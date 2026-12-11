@@ -1,6 +1,7 @@
 ---
 import 'katex/dist/katex.min.css';
 import Base from '../../../../layouts/Base.astro';
+import OpenQuestion from '../../../../components/OpenQuestion.astro';
 import Problem from '../../../../components/Problem.astro';
 import ProgressBar from '../../../../components/ProgressBar.astro';
 import { getMlQuestions, getMlUnits, mlProgressKey, mlSets } from '../../../../lib/ml';
@@ -30,7 +31,8 @@ const practice = t(lang).practice;
 const questions = await getMlQuestions(lang, unit.slug, set);
 const key = mlProgressKey(unit.slug, set);
 const setName = text.setName[set];
-const other = mlSets.find((name) => name !== set)!;
+const others = mlSets.filter((name) => name !== set);
+const hasOpen = questions.some((question) => question.open);
 const title = text.setTitle(setName, unit.title);
 ---
 <Base title={title} description={text.setDescription(set, unit.title)} lang={lang} current="ml">
@@ -38,7 +40,7 @@ const title = text.setTitle(setName, unit.title);
     <p class="eyebrow"><a href={href(lang, `ml/#level-${unit.level}`)}>{text.eyebrow(unit.levelTitle)}</a></p>
     <h1>{title}</h1>
     <p>{text.setBlurb[set]} {text.intoTheSet}</p>
-    <noscript><p class="card">{practice.noScript}</p></noscript>
+    <noscript><p class="card">{practice.noScript}{hasOpen && <> {text.noScriptOpen}</>}</p></noscript>
     <p class="card" data-storage-note hidden>{practice.storageBlocked}</p>
     <p class="no-print"><a class="tap-link" href={href(lang, `ml/${unit.slug}/`)}>{text.backToTopic(unit.title)}</a></p>
 
@@ -60,13 +62,19 @@ const title = text.setTitle(setName, unit.title);
       <p class="muted needs-js" role="status" data-filter-status></p>
     </nav>
 
-    {questions.map((question, i) => <Problem lang={lang} number={i + 1} problem={question} />)}
+    {questions.map((question, i) =>
+      question.open ? (
+        <OpenQuestion lang={lang} number={i + 1} problem={question} />
+      ) : (
+        <Problem lang={lang} number={i + 1} problem={question} />
+      ),
+    )}
 
     <section class="card finished" data-finished hidden>
       <h2>{text.finishedTitle}</h2>
       <p>{text.finishedText}</p>
       <div class="btn-row">
-        <a class="btn" href={href(lang, `ml/${unit.slug}/${other}/`)}>{text.otherSet(text.setName[other])}</a>
+        {others.map((other) => <a class="btn" href={href(lang, `ml/${unit.slug}/${other}/`)}>{text.otherSet(text.setName[other])}</a>)}
         {next && <a class="btn btn-primary" href={href(lang, `ml/${next.slug}/`)}>{text.nextTopic(next.title)}</a>}
       </div>
     </section>

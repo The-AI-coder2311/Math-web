@@ -218,3 +218,112 @@ math:
       $$0.25 \times 2 = 0.5$$
 
       **Answer: (C) 0.5**
+deep:
+  - slug: d1-gradient-check-fails
+    difficulty: medium
+    question: |
+      You wrote the derivative code for a new layer by hand. A gradient check compares it with $\frac{f(w + h) - f(w - h)}{2h}$ at a few points, and the two disagree by about 50% everywhere. What is the most sensible conclusion?
+    choices: ['The step $h$ is always too small, so ignore the check', 'Numerical estimates are always unreliable', 'The hand-written derivative probably has a bug, such as a missing factor from the chain rule', 'The function has no derivative anywhere']
+    answer: C
+    mistakes:
+      A: 'A tiny $h$ can cause small rounding errors, but not a steady 50% gap at every point.'
+      B: 'The numerical estimate is very accurate for smooth functions. That is why it is used as a check.'
+      D: 'If the function had no derivative, the numerical estimate would jump around, not agree with a steady factor.'
+    hint: |
+      A consistent gap, the same everywhere, looks like a missing multiplier. Where do multipliers come from in derivatives?
+    solution: |
+      The centered estimate is usually accurate to many digits. A steady 50% disagreement points to a systematic mistake, such as forgetting the inner derivative in the chain rule. For example, writing $3u^2$ for the derivative of $(2x + 1)^3$ is off by a factor of 2. Gradient checks exist to catch exactly this kind of bug before it quietly ruins training.
+
+      **Answer: (C) The hand-written derivative probably has a bug, such as a missing factor from the chain rule**
+  - slug: d2-saturated-sigmoid
+    difficulty: medium
+    question: |
+      A neuron's sigmoid receives the input $z = 10$ for nearly every example. During training, the weights feeding that neuron barely change. Why?
+    choices: ['At $z = 10$ the sigmoid is almost flat, so its derivative, which the chain rule multiplies in, is close to 0', 'The learning rate is too large', 'The sigmoid has no derivative at 10', 'The loss is already 0']
+    answer: A
+    mistakes:
+      B: 'A large learning rate makes weights jump, not freeze.'
+      C: 'The sigmoid is smooth everywhere. Its slope at 10 exists, but it is tiny.'
+      D: 'Nothing says the loss is 0. The weights are stuck because the gradient cannot get through.'
+    hint: |
+      The sigmoid's slope is $\sigma(z)(1 - \sigma(z))$. What is $\sigma(10)$ roughly?
+    solution: |
+      $\sigma(10) \approx 0.99995$, so the slope is about $0.99995 \times 0.00005$, which is roughly 0.00005. Every gradient flowing back through this neuron is multiplied by that tiny number, so the weights before it hardly move. This is called saturation. It is one reason ReLU replaced sigmoid in hidden layers, and why the scale of a network's starting weights matters.
+
+      **Answer: (A) At $z = 10$ the sigmoid is almost flat, so its derivative, which the chain rule multiplies in, is close to 0**
+  - slug: d3-feature-scale-gradient
+    difficulty: hard
+    question: |
+      A linear model uses two features: income, around 50,000, and a rating between 0 and 1. The gradient for the income weight is thousands of times larger than the gradient for the rating weight. What problem does this cause for gradient descent?
+    choices: ['The rating weight trains too fast', 'Nothing, since both gradients point downhill', 'The model can no longer compute predictions', 'A learning rate small enough to keep the income weight stable makes the rating weight crawl, so training is very slow']
+    answer: D
+    mistakes:
+      A: 'The rating weight has the tiny gradient, so it is the slow one.'
+      B: 'Both point downhill, but one fixed step size cannot suit both scales at once.'
+      C: 'Predictions are unaffected. Only training speed suffers.'
+    hint: |
+      For squared error, $\frac{\partial L}{\partial w} = 2ex$. How does the size of $x$ affect each weight's gradient?
+    solution: |
+      Each weight's gradient is proportional to its feature's value, so the income weight gets gradients thousands of times larger. One learning rate must be small enough that the income weight doesn't overshoot, and at that size the rating weight barely moves. Standardizing features to similar scales fixes this, and optimizers like Adam soften it by giving each weight its own step size.
+
+      **Answer: (D) A learning rate small enough to keep the income weight stable makes the rating weight crawl, so training is very slow**
+  - slug: d4-relu-kink
+    difficulty: hard
+    question: |
+      ReLU, $\max(0, z)$, has a sharp corner at $z = 0$, where it has no derivative. Why doesn't this break gradient descent?
+    choices: ['Libraries replace ReLU with a smooth function during training', 'Inputs of exactly 0 are rare, libraries pick a value like 0 for that one point, and the slope is useful everywhere else', 'Gradient descent never uses derivatives of activations', 'The corner only exists at test time']
+    answer: B
+    mistakes:
+      A: 'Training uses ReLU exactly as written.'
+      C: 'The chain rule multiplies in every activation''s derivative.'
+      D: 'The function is the same at training and test time.'
+    hint: |
+      How often will a real number computed from data land on exactly 0.0?
+    solution: |
+      With real-valued inputs, landing on exactly 0 almost never happens, and when it does, libraries use a fixed value, usually 0, for the slope there. Everywhere else, the slope is a clean 0 or 1. Gradient descent only needs useful slopes almost everywhere, so a single corner causes no trouble in practice.
+
+      **Answer: (B) Inputs of exactly 0 are rare, libraries pick a value like 0 for that one point, and the slope is useful everywhere else**
+  - slug: d5-narrow-valley
+    difficulty: medium
+    question: |
+      You run gradient descent on $f(x, y) = x^2 + 100y^2$, starting at $(1, 1)$. The path zig-zags back and forth across the valley while creeping slowly along it. Why?
+    choices: ['The gradient points mostly across the steep $y$ direction, so steps overshoot in $y$ while barely moving in $x$', 'The function has no minimum', 'The gradient is zero along the whole path', 'Gradient descent always zig-zags on every function']
+    answer: A
+    mistakes:
+      B: 'The minimum is at $(0, 0)$.'
+      C: 'The gradient is far from zero. It points in an unhelpful direction.'
+      D: 'On a round bowl like $x^2 + y^2$, it heads straight for the minimum.'
+    hint: |
+      Compute the gradient at $(1, 1)$. Which part is bigger?
+    solution: |
+      The gradient is $(2x, 200y)$, which is $(2, 200)$ at the start. It points almost entirely in the steep $y$ direction. A learning rate small enough not to blow up in $y$ makes progress in $x$ tiny, and anything larger bounces across the valley. This is called poor conditioning. Momentum smooths out the zig-zag, and adaptive methods like Adam give each direction its own step size.
+
+      **Answer: (A) The gradient points mostly across the steep $y$ direction, so steps overshoot in $y$ while barely moving in $x$**
+  - slug: d6-why-backward
+    kind: open
+    difficulty: hard
+    question: |
+      A network has 100 layers and 50 million weights. Explain why the chain rule makes it possible to find the gradient for every weight, and why working backward from the loss is far cheaper than nudging each weight one at a time to see what happens.
+    hint: |
+      Count how many times you would need to run the network to nudge every weight separately. Then think about what the backward pass reuses.
+    keyPoints:
+      - 'The network is a chain of functions, so the loss depends on any weight through a product of local derivatives.'
+      - 'Nudging each weight separately needs an extra run of the network per weight, about 50 million runs.'
+      - 'Going backward, each layer receives one gradient from above and reuses it for all its own weights and for the gradient it passes further back.'
+      - 'So one backward pass, costing about as much as a forward pass, gives every gradient at once.'
+    solution: |
+      **A model answer.** Each layer feeds the next, so the loss is a function of a function of a function, 100 layers deep. The chain rule says the effect of a deep weight on the loss is the product of the local derivatives along the path from that weight to the loss. Measuring it by nudging would need one extra forward run per weight, around 50 million runs per training step, which is hopeless. Instead, start at the loss and move backward. Each layer receives one number per output, how much the loss changes with that output, and uses it twice: to compute its own weights' gradients, and to compute the gradient it hands to the layer before. Nothing is recomputed, so the whole backward pass costs about the same as the forward pass. That reuse is backpropagation, and it is what makes training huge networks feasible.
+  - slug: d7-flat-points
+    kind: open
+    difficulty: medium
+    question: |
+      Training stalls, and the gradient is almost exactly zero. Describe three different kinds of places the weights could be, how you might tell them apart, and which ones are a real problem.
+    hint: |
+      Think of a valley, a hilltop, and a mountain pass. What does the loss do if you step a little in different directions?
+    keyPoints:
+      - 'A minimum: the loss rises in every direction. If the loss is low, training is done.'
+      - 'A maximum: the loss falls in every direction. It is rare and unstable, so any noise pushes training off it.'
+      - 'A saddle point or plateau: up in some directions and down or flat in others. It slows training but can be escaped.'
+      - 'You can tell them apart by trying small steps in many directions, or by looking at the curvature, and by checking whether the loss is actually low.'
+    solution: |
+      **A model answer.** A zero gradient only means the surface is flat right here. At a minimum, every small step raises the loss. If the loss is also low on validation data, that is success. At a maximum, every step lowers the loss. That is unstable, and the noise from mini-batches pushes training away almost at once. At a saddle point, or on a wide plateau, some directions go down while others go up or stay flat. Saddles are extremely common in networks with millions of weights, and they slow training rather than trap it. Momentum, noisy mini-batches, and a warmer learning rate help roll through them. To tell the cases apart, check whether the loss is low, try small random steps and watch the loss, or measure the curvature in a few directions.

@@ -473,6 +473,9 @@ function checkFormulas(file) {
 // Each topic has a lesson.md and a questions.yaml with two sets, `concepts` and `math`.
 // Math questions need verify code. Concept questions are checked by a person.
 const ML_MIN_QUESTIONS = 6;
+// The deep-thinking set mixes scenario questions with choices and open questions with a model answer.
+const ML_DEEP_CHOICE = 5;
+const ML_DEEP_OPEN = 2;
 
 function checkMlLesson(file) {
   const where = relative('.', file);
@@ -486,12 +489,13 @@ function checkMlLesson(file) {
   checkArithmetic(source, where);
   errors.push(...checkAllWriting(source, where));
   const words = readableText(source).split(/\s+/).filter(Boolean).length;
-  if (words < 500 || words > 1500) errors.push(where + ': has ' + words + ' words, and an ML lesson should have 500 to 1,500');
+  if (words < 1000 || words > 2000) errors.push(where + ': has ' + words + ' words, and an ML lesson should have 1,000 to 2,000');
   if (!/\*\*The big idea/.test(source)) errors.push(where + ': needs a "**The big idea" statement');
   if (!/<details class="check">/.test(source)) errors.push(where + ': needs a check-yourself question');
-  for (const box of ['traps', 'summary']) {
+  for (const box of ['deeper', 'traps', 'connections', 'summary']) {
     if (!source.includes('<section data-box="' + box + '">')) errors.push(where + ': needs a <section data-box="' + box + '">');
   }
+  if ((source.match(/<details class="check">/g) || []).length < 2) errors.push(where + ': needs at least 2 check-yourself questions');
 }
 
 function checkMlQuestions(file) {
@@ -502,20 +506,41 @@ function checkMlQuestions(file) {
   if (!existsSync(file.replace(/questions\.ya?ml$/, 'lesson.md'))) errors.push(where + ': the topic needs a lesson.md next to it');
   const slugs = new Set();
   const letters = 'ABCDEF';
-  for (const set of ['concepts', 'math']) {
-    const questions = data[set] || [];
-    if (questions.length < ML_MIN_QUESTIONS) errors.push(where + ': the ' + set + ' set has ' + questions.length + ' questions, and needs at least ' + ML_MIN_QUESTIONS);
-    for (const level of ['easy', 'medium', 'hard']) {
-      if (!questions.some((question) => question.difficulty === level)) errors.push(where + ': the ' + set + ' set needs at least one ' + level + ' question');
+  for (const set of ['concepts', 'math', 'deep']) {
+    const all = data[set] || [];
+    const isOpen = (question) => question.kind === 'open';
+    const questions = all.filter((question) => !isOpen(question));
+    if (set === 'deep') {
+      const open = all.length - questions.length;
+      if (questions.length < ML_DEEP_CHOICE) errors.push(where + ': the deep set has ' + questions.length + ' scenario questions, and needs at least ' + ML_DEEP_CHOICE);
+      if (open < ML_DEEP_OPEN) errors.push(where + ': the deep set has ' + open + ' open questions, and needs at least ' + ML_DEEP_OPEN);
+      if (all.some((question) => question.difficulty === 'easy')) errors.push(where + ': deep questions should be medium or hard');
+      if (all.filter((question) => question.difficulty === 'hard').length < 2) errors.push(where + ': the deep set needs at least 2 hard questions');
+    } else {
+      if (all.length < ML_MIN_QUESTIONS) errors.push(where + ': the ' + set + ' set has ' + all.length + ' questions, and needs at least ' + ML_MIN_QUESTIONS);
+      for (const level of ['easy', 'medium', 'hard']) {
+        if (!all.some((question) => question.difficulty === level)) errors.push(where + ': the ' + set + ' set needs at least one ' + level + ' question');
+      }
+      if (all.some(isOpen)) errors.push(where + ': only the deep set can have open questions');
     }
     checkAnswerSpread(where + ' ' + set, questions);
-    questions.forEach((question, i) => {
+    all.forEach((question, i) => {
       const label = where + ' ' + set + ' question ' + (i + 1);
       if (!question.slug) errors.push(label + ': needs a slug');
       else if (slugs.has(question.slug)) errors.push(label + ': slug "' + question.slug + '" is used twice');
       slugs.add(question.slug);
       for (const field of ['question', 'hint', 'solution']) {
         if (!String(question[field] ?? '').trim()) errors.push(label + ': needs a ' + field);
+      }
+      if (isOpen(question)) {
+        // An open question has a model answer and its key points instead of choices.
+        if ((question.keyPoints || []).length < 2) errors.push(label + ': an open question needs at least 2 keyPoints');
+        if (question.choices || question.answer) errors.push(label + ': an open question has no choices or answer');
+        for (const field of ['question', 'hint', 'hint2', 'solution']) {
+          if (question[field]) checkArithmetic(question[field], label);
+        }
+        (question.keyPoints || []).forEach((point) => checkArithmetic(point, label));
+        return;
       }
       const choices = (question.choices || []).map(normalize);
       checkChoiceOrder(question.choices, label);
@@ -576,6 +601,11 @@ for (const file of walk(root)) {
   } else if (/\/ml\/path\.ya?ml$/.test(path)) {
     const source = readFileSync(file, 'utf8');
     errors.push(...checkAllWriting(source, relative('.', file)));
+    try {
+      parse(source);
+    } catch (error) {
+      errors.push(relative('.', file) + ': is not valid YAML (' + error.message.split('\n')[0] + ')');
+    }
   } else if (inContest) {
     checkContestProblem(file, inContest[1]);
   } else if (inUnit && inUnit[2] === 'lessons') {

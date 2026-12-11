@@ -206,3 +206,112 @@ math:
       One layer sees 3 pixels across. Each extra layer adds $3 - 1 = 2$, so three layers see $3 + 2 + 2 = 7$ pixels across.
 
       **Answer: (D) 7**
+deep:
+  - slug: d1-cow-on-beach
+    difficulty: medium
+    question: |
+      An image classifier recognizes cows almost perfectly in the test set, but labels a photo of a cow on a beach as "boat." What is the most likely explanation?
+    choices: ['The convolution filters are too small', 'Beaches cannot be photographed well', 'In the training data, cows nearly always appeared on grass, so the model learned to rely on the background instead of the animal', 'The model has too few classes']
+    answer: C
+    mistakes:
+      A: 'Filter size is not the issue. The model learned the wrong clue.'
+      B: 'The photo is fine. The model is relying on the wrong part of it.'
+      D: 'More classes would not stop it from relying on the background.'
+    hint: |
+      What else was in nearly every cow photo during training?
+    solution: |
+      A model learns whatever pattern most easily predicts the label in its training data. If cows are always on grass, "green background" works as well as "cow shape," and it is easier to learn. This is called shortcut learning, or a spurious correlation. More varied data, augmentation that changes backgrounds, and tools like Grad-CAM that show where the model looks all help find and fix it.
+
+      **Answer: (C) In the training data, cows nearly always appeared on grass, so the model learned to rely on the background instead of the animal**
+  - slug: d2-small-xray-set
+    difficulty: medium
+    question: |
+      A clinic has only 1,000 labeled X-rays. Which plan will most likely give the best classifier?
+    choices: ['Start from a CNN pretrained on millions of general images and fine-tune it on the X-rays', 'Train a large CNN from random weights on the 1,000 X-rays', 'Use a fully connected network on the raw pixels', 'Wait until the clinic has a million X-rays']
+    answer: A
+    mistakes:
+      B: 'A large network trained from scratch on 1,000 images will mostly memorize them.'
+      C: 'Fully connected layers on raw pixels need even more data and ignore image structure.'
+      D: 'Waiting is not necessary. Transfer learning works well with small datasets.'
+    hint: |
+      Do edges, textures, and shapes need to be learned again for every new image task?
+    solution: |
+      Early layers of a pretrained CNN detect general features like edges and textures, which are useful for X-rays too. Fine-tuning reuses them and only adapts the later layers to the new task, so it needs far less data. This is transfer learning, and it is the standard approach whenever labeled images are scarce.
+
+      **Answer: (A) Start from a CNN pretrained on millions of general images and fine-tune it on the X-rays**
+  - slug: d3-any-size
+    difficulty: hard
+    question: |
+      A CNN flattens its last feature map into a vector and feeds it to a fully connected layer. It crashes on images of a new size. Replacing the flatten step with global average pooling fixes this. Why?
+    choices: ['Average pooling makes the images smaller before the network', 'Average pooling adds more parameters', 'Global average pooling removes all convolution layers', 'Global average pooling averages each channel to one number, so the vector length depends only on the number of channels, not on the image size']
+    answer: D
+    mistakes:
+      A: 'It acts at the end of the network, not on the input image.'
+      B: 'Global average pooling has no parameters at all.'
+      C: 'All the convolution layers remain.'
+    hint: |
+      A bigger image gives a bigger final feature map. What does flattening do with that, and what does averaging do?
+    solution: |
+      Convolution layers handle any image size, but flattening a bigger map gives a longer vector, which no longer matches the dense layer's weights. Global average pooling turns each of the $C$ channels into a single number, so the output always has length $C$. It also uses fewer parameters and acts as a mild regularizer, which is why modern CNNs use it.
+
+      **Answer: (D) Global average pooling averages each channel to one number, so the vector length depends only on the number of channels, not on the image size**
+  - slug: d4-small-receptive-field
+    difficulty: hard
+    question: |
+      A shallow CNN with three $3 \times 3$ layers and no pooling detects small cars in satellite photos well but misses large buildings that span about 100 pixels. What is the main limitation?
+    choices: ['The filters cannot detect edges', 'Each output neuron sees only a 7-by-7 patch, far smaller than a building, so it never sees a whole building at once', 'Buildings are not allowed in satellite photos', 'The network has too many layers']
+    answer: B
+    mistakes:
+      A: 'Small filters are good at edges. The problem is how much of the image each neuron sees.'
+      C: 'Satellite photos are full of buildings.'
+      D: 'It has too few layers, if anything, or too little downsampling.'
+    hint: |
+      Work out the receptive field of three stacked $3 \times 3$ layers.
+    solution: |
+      Three $3 \times 3$ layers give a receptive field of only $7 \times 7$ pixels, so no neuron can take in a 100-pixel building's overall shape. Pooling, strided convolutions, dilated convolutions, or more layers grow the receptive field so later layers can respond to large objects. Matching the receptive field to the size of what you want to detect is a key design choice.
+
+      **Answer: (B) Each output neuron sees only a 7-by-7 patch, far smaller than a building, so it never sees a whole building at once**
+  - slug: d5-one-by-one
+    difficulty: medium
+    question: |
+      A $1 \times 1$ convolution looks at a single pixel position. Why would a network use one?
+    choices: ['To blur the image', 'To detect edges', 'To make the image larger', 'To mix and reduce the channels at each position cheaply, for example turning 256 channels into 64']
+    answer: D
+    mistakes:
+      A: 'A $1 \times 1$ filter never looks at neighboring pixels, so it cannot blur.'
+      B: 'Edges need neighboring pixels, which a $1 \times 1$ filter does not see.'
+      C: 'It keeps the width and height the same.'
+    hint: |
+      A $1 \times 1$ filter still covers every input channel.
+    solution: |
+      At each pixel, a $1 \times 1$ convolution takes a weighted combination of all the channels, like a small fully connected layer applied everywhere. Using fewer filters than input channels shrinks the channel count, which makes the following $3 \times 3$ layers much cheaper. Many famous architectures use this "bottleneck" trick.
+
+      **Answer: (D) To mix and reduce the channels at each position cheaply, for example turning 256 channels into 64**
+  - slug: d6-why-cnns-won
+    kind: open
+    difficulty: medium
+    question: |
+      Why did convolutional networks beat fully connected networks on images? Give at least three reasons, each tied to a property of images.
+    hint: |
+      Think about where patterns appear in a photo, which pixels relate to each other, and how objects are built from parts.
+    keyPoints:
+      - 'Locality: nearby pixels are strongly related, so small filters that look at neighborhoods fit how images work.'
+      - 'Patterns can appear anywhere, so sharing one filter across all positions detects them everywhere with few parameters.'
+      - 'Objects are built from parts, so stacking layers builds edges into textures, parts, and whole objects.'
+      - 'Far fewer parameters means less data is needed and less overfitting.'
+    solution: |
+      **A model answer.** Images have structure that CNNs build in. First, locality: a pixel is mostly related to its neighbors, so a small filter over a neighborhood captures the useful relationships, while a dense layer wastes weights connecting distant, unrelated pixels. Second, the same pattern, like an eye or a wheel, can appear anywhere, so one shared filter slid across the image detects it everywhere, using a tiny number of weights. Third, images are hierarchical: edges form textures, textures form parts, and parts form objects, which matches a stack of layers with growing receptive fields. The result is a model with far fewer parameters, which learns from much less data and generalizes better.
+  - slug: d7-hospital-marker
+    kind: open
+    difficulty: hard
+    question: |
+      A pneumonia detector trained on X-rays from two hospitals turned out to rely on a text marker that one hospital prints on its images, and that hospital had more pneumonia patients. How could you discover a shortcut like this, and how would you prevent it?
+    hint: |
+      Think about tools that show where a model looks, about testing on data from somewhere new, and about how the data was collected.
+    keyPoints:
+      - 'Use explanation tools such as Grad-CAM or saliency maps and check whether the model focuses on the lungs or on markers and edges.'
+      - 'Test on data from a hospital the model never saw, and report results per hospital.'
+      - 'Prevent it with data choices: balance the classes per hospital, crop or mask markers, and augment away irrelevant cues.'
+      - 'Treat surprising accuracy as a warning sign, and involve doctors who know what the model should be using.'
+    solution: |
+      **A model answer.** Two clues reveal shortcuts. First, look at where the model is looking: Grad-CAM heat maps on many X-rays would show attention on the corner marker instead of the lungs. Second, test on a third hospital, and check accuracy separately for each source; a shortcut model drops sharply on new hospitals. To prevent it, fix the data: crop or mask the markers, balance how common pneumonia is across hospitals so the source cannot predict the label, and use augmentation that varies brightness and borders. Doctors should review the heat maps, because they know which features are medically meaningful. And a suspiciously high score should trigger these checks, not celebration.

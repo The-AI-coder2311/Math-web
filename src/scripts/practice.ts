@@ -91,8 +91,23 @@ document.querySelectorAll<HTMLElement>('[data-practice]').forEach((page) => {
   };
 
   cards.forEach((card) => {
-    const form = card.querySelector('form') as HTMLFormElement;
     const feedback = card.querySelector('[data-feedback]') as HTMLElement;
+
+    // An open question (in an ML "deep thinking" set) has no choices: the student marks it done.
+    if (card.dataset.open !== undefined) {
+      card.querySelector('[data-mark-done]')?.addEventListener('click', () => {
+        markSolved(unit, card.dataset.slug as string);
+        showSolved(card, card.dataset.doneFeedback as string);
+        offerNext(card);
+        updateBars();
+        refreshFinished();
+        refreshNav();
+        applyFilter(card);
+      });
+      return;
+    }
+
+    const form = card.querySelector('form') as HTMLFormElement;
 
     form.addEventListener('submit', (event) => {
       event.preventDefault();
@@ -137,7 +152,7 @@ document.querySelectorAll<HTMLElement>('[data-practice]').forEach((page) => {
     const solved = getSolved(unit);
     cards
       .filter((card) => solved.includes(card.dataset.slug as string))
-      .forEach((card) => showSolved(card, text.alreadySolved));
+      .forEach((card) => showSolved(card, card.dataset.open !== undefined ? (card.dataset.alreadyDone as string) : text.alreadySolved));
     updateBars();
     refreshFinished();
     refreshNav();
@@ -149,7 +164,7 @@ document.querySelectorAll<HTMLElement>('[data-practice]').forEach((page) => {
     resetUnit(unit);
     cards.forEach((card) => {
       card.classList.remove('is-solved', 'is-wrong');
-      (card.querySelector('form') as HTMLFormElement).reset();
+      card.querySelector('form')?.reset();
       hideMistakes(card);
       hideNext(card);
       (card.querySelector('[data-solved-badge]') as HTMLElement).hidden = true;

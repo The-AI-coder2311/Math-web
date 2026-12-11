@@ -202,3 +202,112 @@ math:
       $$165 + (-1.25) \times 8 = 165 - 10 = 155$$
 
       **Answer: (A) 155**
+deep:
+  - slug: d1-too-good-churn
+    difficulty: medium
+    question: |
+      A model predicting which customers will cancel their subscription scores 99.8% on the test set. One feature is "cancellation reason," a field that support staff fill in during the cancellation call. What is going on?
+    choices: ['The feature is only filled in after a customer cancels, so it leaks the answer and the score is meaningless', 'The model is excellent and ready to launch', 'The test set is too large', 'Text features always give high accuracy']
+    answer: A
+    mistakes:
+      B: 'In real use, the model must predict before anyone calls to cancel, when this field is always empty.'
+      C: 'A large test set makes scores more reliable, not less.'
+      D: 'Text features are not magic. This one contains the answer.'
+    hint: |
+      When does this field get its value, compared with when the model needs to make its prediction?
+    solution: |
+      The field only exists for customers who already cancelled, so "is it filled in?" is almost the same as the label. That is target leakage: information from after the event sneaks into the features. At prediction time the field is always blank, and the real accuracy could be far lower. For every feature, ask: "Would I know this at the moment I need to predict?"
+
+      **Answer: (A) The feature is only filled in after a customer cancels, so it leaks the answer and the score is meaningless**
+  - slug: d2-informative-missing
+    difficulty: medium
+    question: |
+      In loan data, the "previous loan amount" field is blank for applicants who never had a loan. A teammate fills every blank with the average loan amount. What useful information might be lost?
+    choices: ['None, since averages are always safe', 'The loan amounts become negative', 'The fact that the field was blank, which means "no previous loan" and may matter a lot, now looks like an ordinary average borrower', 'The model can no longer train']
+    answer: C
+    mistakes:
+      A: 'Averages are a reasonable default, but they erase the pattern of who is missing.'
+      B: 'An average of positive amounts is positive.'
+      D: 'Training works. It loses a signal.'
+    hint: |
+      Is a blank here a random accident, or does it mean something?
+    solution: |
+      Here, missing means something specific: no loan history. Replacing it with the average makes first-time borrowers look like typical borrowers. A better approach is to add a yes-or-no feature "had a previous loan," and fill the amount with 0 or the median. Before imputing, always ask why a value is missing.
+
+      **Answer: (C) The fact that the field was blank, which means "no previous loan" and may matter a lot, now looks like an ordinary average borrower**
+  - slug: d3-time-split
+    difficulty: hard
+    question: |
+      A model predicts whether a stock will rise tomorrow. With a random split, it scores 70%. With a split where it trains on 2020 to 2023 and tests on 2024, it scores 51%. Which number should you trust, and why?
+    choices: ['70%, because random splits are standard', 'Their average, 60.5%', 'Neither, because stock data cannot be split', '51%, because the random split let the model learn from days after the ones it was tested on, which is impossible in real use']
+    answer: D
+    mistakes:
+      A: 'Random splits are standard for independent examples. Neighboring days are not independent, and the future leaks in.'
+      B: 'Averaging an honest score with a leaky one gives a number that means nothing.'
+      C: 'It can be split, by time.'
+    hint: |
+      In real use, does the model ever get to see tomorrow's prices before predicting?
+    solution: |
+      With a random split, test days are surrounded by training days, so the model learns from the future and from nearly identical neighboring days. The time-based split matches real use: learn from the past, predict the future. A score near 51% says the model has little real predictive power, which is typical for stock prices.
+
+      **Answer: (D) 51%, because the random split let the model learn from days after the ones it was tested on, which is impossible in real use**
+  - slug: d4-bad-augmentation
+    difficulty: hard
+    question: |
+      To get more training data for a handwritten-digit recognizer, a team adds copies of every image rotated by 180 degrees. Accuracy drops, mostly on 6s and 9s. Why?
+    choices: ['Rotated images are too large', 'A 6 rotated by 180 degrees looks like a 9, so the new copies carry labels that contradict what they show', 'Augmentation always hurts accuracy', 'The model cannot read rotated images at all']
+    answer: B
+    mistakes:
+      A: 'Rotation keeps the image the same size.'
+      C: 'Well-chosen augmentation usually helps a lot.'
+      D: 'The model reads them. Some of them now teach it the wrong thing.'
+    hint: |
+      Augmentation must keep the label correct. Picture a 6 upside down.
+    solution: |
+      Augmentation only helps when the change keeps the label true. Turning a 6 upside down gives something that looks like a 9 but is still labeled 6, so the model is taught contradictory examples. Small rotations, shifts, and thickness changes are safe for digits. Large rotations are safe for photos of cells under a microscope, where there is no "up."
+
+      **Answer: (B) A 6 rotated by 180 degrees looks like a 9, so the new copies carry labels that contradict what they show**
+  - slug: d5-oversample-before-split
+    difficulty: medium
+    question: |
+      A team oversamples a rare class by copying each rare example 20 times, then splits the data into training and test sets. The test recall on the rare class is excellent. Why should they be suspicious?
+    choices: ['Oversampling always lowers recall', 'Copies are never allowed in training data', 'Copies of the same rare examples landed in both sets, so the model is tested on examples it memorized', 'Recall cannot be measured on rare classes']
+    answer: C
+    mistakes:
+      A: 'Oversampling usually raises recall on the rare class.'
+      B: 'Copies are fine inside the training set. The problem is where they ended up.'
+      D: 'It can, and it is often the most important number.'
+    hint: |
+      Copy first, then split. Where do the 20 copies of one example end up?
+    solution: |
+      Copying before splitting scatters copies of each rare example across both sets, so the test set is full of examples the model saw during training. Always split first, then oversample only the training set. The same rule applies to any step that uses the data: scaling, imputation, feature selection, and augmentation.
+
+      **Answer: (C) Copies of the same rare examples landed in both sets, so the model is tested on examples it memorized**
+  - slug: d6-store-sales-split
+    kind: open
+    difficulty: hard
+    question: |
+      You must predict next month's sales for each of 200 stores, using three years of monthly data. Describe how you would split the data for training, validation, and testing, and what could leak if you were careless.
+    hint: |
+      Think about time, about stores that share a region, and about features that are only known after the month ends.
+    keyPoints:
+      - 'Split by time: train on the earliest months, validate on later ones, and test on the most recent months, never the other way around.'
+      - 'Features must only use information available before the month being predicted, such as last month''s sales, not this month''s.'
+      - 'Statistics such as averages for scaling must come from the training months only.'
+      - 'If the model will also serve new stores, hold out some whole stores to test that case separately.'
+    solution: |
+      **A model answer.** Because the goal is to predict the future, the split should follow time: for example, train on the first 24 months, validate on the next 6, and test on the last 6. A "rolling" version repeats this with several cut-off dates to check stability. Every feature has to be computed as of the start of the month being predicted, so "sales so far this month," a holiday flag known in advance, and last year's sales are fine, while anything recorded during or after the month is leakage. Scaling and averages must come from training months only. If the model will also be used for stores that open later, hold out some whole stores, because a model can secretly lean on each store's identity. Finally, compare against simple baselines, such as "same as last year" or "same as last month," which are surprisingly hard to beat.
+  - slug: d7-zip-code
+    kind: open
+    difficulty: hard
+    question: |
+      A model that screens job applications has a "zip code" feature. Explain why it might improve accuracy, why it might also cause unfair outcomes even though the model never sees race or income, and what you would do about it.
+    hint: |
+      What else does a zip code tell you about a person? What patterns in past hiring might the model copy?
+    keyPoints:
+      - 'Zip code carries real information, such as commute distance, which can genuinely relate to outcomes.'
+      - 'It is also a proxy for race and income, because neighborhoods are segregated, so removing those features does not remove their influence.'
+      - 'If past hiring decisions were biased, the model learns to repeat that bias through the proxy.'
+      - 'Responses include removing or coarsening the feature, measuring outcomes for different groups, and questioning whether the label itself is fair.'
+    solution: |
+      **A model answer.** Zip code may help predictions honestly, for example by capturing commute distance. But neighborhoods often reflect race and income, so the model can learn those patterns through zip code even though it never sees them directly. That is a proxy variable. If the training labels are past hiring decisions, and those decisions disadvantaged certain neighborhoods, the model will learn to repeat that unfairness, and it will look "accurate" while doing so. I would measure the model's selection rates and error rates across groups, try removing zip code or replacing it with the one property I actually care about, such as distance, and compare the results. I would also ask whether "was hired in the past" is the right label at all, since a model can only be as fair as what it is trained to copy.
