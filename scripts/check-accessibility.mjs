@@ -44,7 +44,7 @@ const origin = `http://localhost:${server.address().port}`;
 const launch = async () => {
   for (const channel of ['chrome', 'msedge']) {
     try {
-      return await chromium.launch({ channel });
+      return await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel });
     } catch {
       // Not installed: try the next one.
     }

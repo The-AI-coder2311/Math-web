@@ -37,7 +37,7 @@ Then open <http://localhost:4321>. The page updates as you save files.
 | `npm run build` | Checks answers, builds the final site into `dist/`, checks every page's title, description, and heading, and writes `sitemap.xml` and `robots.txt` |
 | `npm run preview` | Shows the built site, after you run `npm run build` |
 | `npm run videos` | Checks that every lesson video is still on YouTube. Run it once a year |
-| `npm run a11y` | Checks every built page for accessibility problems, after you run `npm run build`. It needs Chrome or Edge installed |
+| `npm run a11y` | Checks every built page for accessibility problems, after you run `npm run build`. It needs Chrome or Edge installed, or the path to a Chromium browser in `CHROME_PATH` |
 
 **Tip:** if this folder is in OneDrive or Dropbox, installs and builds can be slow or fail with "file busy" errors. Moving the project to a folder that doesn't sync will fix it.
 
