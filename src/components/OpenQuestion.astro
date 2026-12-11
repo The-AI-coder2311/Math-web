@@ -1,0 +1,73 @@
+---
+// An open question in a Machine Learning "deep thinking" set: no choices, a place to
+// think, a hint, and a model answer with its key points. The student marks it done.
+// It shares data-problem with the Problem card, so src/scripts/practice.ts counts it too.
+import { t, type Locale } from '../i18n/config';
+import { mlText } from '../i18n/ml';
+
+interface Props {
+  lang: Locale;
+  number: number;
+  problem: {
+    slug: string;
+    difficulty: 'easy' | 'medium' | 'hard';
+    question: string;
+    hint: string;
+    hint2: string;
+    solution: string;
+    keyPoints: string[];
+  };
+}
+
+const { lang, number, problem } = Astro.props;
+const text = t(lang).practice;
+const open = mlText.open;
+const notesId = `notes-${problem.slug}`;
+---
+<article class="card problem open-question" id={`p-${problem.slug}`} tabindex="-1" data-problem data-open data-number={number} data-slug={problem.slug} data-done-feedback={open.doneFeedback} data-already-done={open.alreadyDone}>
+  <div class="problem-head">
+    <h2>{`${text.problem} ${number}`}</h2>
+    <span class="pill">{open.pill}</span>
+    <span class="pill">{text.difficulty[problem.difficulty]}</span>
+    <span class="solved-badge" data-solved-badge hidden>&#10003; {open.done}</span>
+  </div>
+  <div class="prose" set:html={problem.question} />
+  <label class="field-label" for={notesId}>{open.notesLabel}</label>
+  <textarea id={notesId} class="open-notes" rows="4"></textarea>
+  <div class="reveals">
+    <details class="reveal" data-reveal="hint">
+      <summary><span class="when-closed">{text.showHint}</span><span class="when-open">{text.hideHint}</span></summary>
+      <div class="reveal-body prose" set:html={problem.hint} />
+      {problem.hint2 && (
+        <details class="reveal" data-reveal="hint2">
+          <summary><span class="when-closed">{text.showHint2}</span><span class="when-open">{text.hideHint2}</span></summary>
+          <div class="reveal-body prose" set:html={problem.hint2} />
+        </details>
+      )}
+    </details>
+    <details class="reveal" data-reveal="solution">
+      <summary><span class="when-closed">{open.showAnswer}</span><span class="when-open">{open.hideAnswer}</span></summary>
+      <div class="reveal-body prose">
+        <p><strong>{open.keyPoints}</strong></p>
+        <ul>
+          {problem.keyPoints.map((point) => <li set:html={point} />)}
+        </ul>
+        <Fragment set:html={problem.solution} />
+      </div>
+    </details>
+  </div>
+  <div class="needs-js">
+    <button class="btn btn-primary" type="button" data-mark-done>{open.markDone}</button>
+    <p class="feedback" role="status" data-feedback></p>
+    <p class="next-unsolved" data-next hidden><a class="tap-link" href="#" data-next-link></a></p>
+  </div>
+</article>
+
+<style>
+  .open-notes {
+    max-width: none;
+    font-family: inherit;
+    font-size: 1rem;
+    word-break: normal;
+  }
+</style>

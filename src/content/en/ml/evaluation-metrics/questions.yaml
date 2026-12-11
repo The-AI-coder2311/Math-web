@@ -206,3 +206,112 @@ math:
       The micro average, $\frac{83}{100} = 0.83$, hides how badly the rare class is doing.
 
       **Answer: (B) 0.55**
+deep:
+  - slug: d1-auc-vs-threshold
+    difficulty: medium
+    question: |
+      A fraud model has an ROC AUC of 0.95, which sounds excellent. But at the threshold it was launched with, it catches only 30% of fraud. How can both be true?
+    choices: ['AUC is computed on the training set only', 'AUC measures how well the model ranks cases across all thresholds, and the launch threshold was set far too high', 'An AUC of 0.95 means 95% of fraud is caught', 'The model must be broken']
+    answer: B
+    mistakes:
+      A: 'AUC can be computed on any labeled set, and should be measured on held-out data.'
+      C: 'That is recall at one threshold. AUC summarizes the ranking over every threshold.'
+      D: 'Its ranking is good. Only the cutoff is poorly chosen.'
+    hint: |
+      Does AUC depend on where you put the threshold?
+    solution: |
+      AUC says that fraud is usually scored above normal transactions, which is about ranking. Recall depends on the threshold actually used. Set it very high and only the most obvious fraud gets flagged. Choosing the threshold from the precision-recall trade-off and the costs involved would catch far more fraud with the same model.
+
+      **Answer: (B) AUC measures how well the model ranks cases across all thresholds, and the launch threshold was set far too high**
+  - slug: d2-98-percent
+    difficulty: medium
+    question: |
+      Positives are 2% of a dataset. Your old model had 97% accuracy, and the new one has 98%. A teammate is thrilled. What should you check before agreeing?
+    choices: ['Whether 98 is an even number', 'Whether the new model used a GPU', 'Nothing, since higher accuracy is always better', 'Whether the new model is now predicting "negative" for nearly everything, since that alone scores 98%']
+    answer: D
+    mistakes:
+      A: 'Whether a score is even says nothing about the model.'
+      B: 'Hardware has no effect on what the model predicts.'
+      C: 'On imbalanced data, accuracy can rise while the model gets worse at the thing that matters.'
+    hint: |
+      What does a model that never predicts "positive" score here?
+    solution: |
+      Always saying "negative" gets exactly 98%, so the new model may have learned to give up on positives completely. Check recall and precision for the positive class, or the confusion matrix. On imbalanced data, a rise in accuracy can hide a collapse in what matters.
+
+      **Answer: (D) Whether the new model is now predicting "negative" for nearly everything, since that alone scores 98%**
+  - slug: d3-near-duplicates
+    difficulty: hard
+    question: |
+      A product-photo classifier scores 97% on its test set. Later, the team finds that many products were photographed several times, and copies of the same product appear in both the training and test sets. What does this mean for the 97%?
+    choices: ['It is probably too high, since the model may be recognizing specific products it already saw rather than generalizing', 'It is probably too low', 'It is unaffected, since the photos are not identical', 'It means the model is underfitting']
+    answer: A
+    mistakes:
+      B: 'Seeing nearly the same images in training makes the test easier, not harder.'
+      C: 'Near-duplicates are close enough for a model to memorize.'
+      D: 'A very high score with leaky data points the other way.'
+    hint: |
+      Is a photo of the same product from a slightly different angle really "new data"?
+    solution: |
+      Near-duplicates let the model match test photos to training photos of the same item, which inflates the score. For new products, the true accuracy could be much lower. Splitting by product, so all photos of one product land on the same side, gives an honest estimate.
+
+      **Answer: (A) It is probably too high, since the model may be recognizing specific products it already saw rather than generalizing**
+  - slug: d4-group-gap
+    difficulty: hard
+    question: |
+      A skin-cancer model has 90% recall overall, but only 70% recall for patients with darker skin, who make up 10% of the test set. What is the most important lesson?
+    choices: ['The overall recall is what matters, so the model is fine', 'Recall cannot be compared across groups', 'An overall metric can hide much worse performance for a smaller group, so results must be reported for each group', 'The test set is too large']
+    answer: C
+    mistakes:
+      A: 'Patients in the smaller group face nearly three times the miss rate, which is a serious harm.'
+      B: 'Recall is computed the same way for each group, so it can be compared.'
+      D: 'Larger test sets make group-level numbers more reliable.'
+    hint: |
+      How can the overall number stay high when one group is doing badly?
+    solution: |
+      Because the group is only 10% of the data, its poor recall barely moves the overall number. Missing 30% of cancers instead of about 10% is a major failure for those patients. Reporting metrics per group, collecting more representative training data, and checking group results before launch are basic parts of responsible evaluation.
+
+      **Answer: (C) An overall metric can hide much worse performance for a smaller group, so results must be reported for each group**
+  - slug: d5-ranking-not-enough
+    difficulty: medium
+    question: |
+      An insurance company uses a model's predicted probability of a claim to set prices. The model has a high AUC of 0.9, but its probabilities are about twice the true rates. Why is this a problem even though the ranking is good?
+    choices: ['AUC must be exactly 1 for pricing', 'Prices depend on the actual probabilities, so poorly calibrated numbers overcharge customers even though the ranking is right', 'A high AUC means probabilities are always correct', 'Ranking is never useful']
+    answer: B
+    mistakes:
+      A: 'No real model reaches an AUC of 1.'
+      C: 'AUC ignores the scale of the probabilities completely.'
+      D: 'Ranking is useful for deciding who to check first, but not for setting a price from a probability.'
+    hint: |
+      Would doubling every probability change the order of customers?
+    solution: |
+      AUC only depends on the order of the scores, so doubling every probability leaves it unchanged. Pricing uses the probability itself, so twice-too-high probabilities mean prices that are too high. Checking calibration, and fixing it with a method such as Platt scaling or isotonic regression on validation data, is essential whenever probabilities drive decisions.
+
+      **Answer: (B) Prices depend on the actual probabilities, so poorly calibrated numbers overcharge customers even though the ranking is right**
+  - slug: d6-f1-done
+    kind: open
+    difficulty: medium
+    question: |
+      A team says, "Our F1 score is 0.85, so we're done." What questions would you ask before agreeing?
+    hint: |
+      Think about baselines, about the test data, about what F1 hides, and about who uses the predictions.
+    keyPoints:
+      - 'What a simple baseline and the previous system score, so 0.85 has something to be compared to.'
+      - 'Whether the test set is honest: held out properly, large enough, and like the real data.'
+      - 'What F1 hides: the separate precision and recall, the threshold, and the costs of each kind of error.'
+      - 'How the model does for different groups and for important special cases, not only on average.'
+    solution: |
+      **A model answer.** First, compared to what? What does a simple rule score, and what does the current process score? Second, measured on what? Was the test set held out properly, with no leakage, is it big enough that 0.85 is not luck, and does it look like the data the model will see? Third, what does F1 hide? It blends precision and recall equally, but the business may care much more about one of them, and both depend on the threshold. Fourth, for whom? Check the scores for different groups and for the cases that matter most. Finally, ask how the model will be monitored after launch, since a score at one moment is not a guarantee.
+  - slug: d7-roc-vs-pr
+    kind: open
+    difficulty: hard
+    question: |
+      Explain the difference between the ROC curve and the precision-recall curve to a manager with no math background, and say when you would show each one.
+    hint: |
+      Explain what each curve's axes ask about. Then picture a problem where positives are very rare.
+    keyPoints:
+      - 'The ROC curve asks: as we flag more cases, how many real positives do we catch versus how many negatives do we wrongly flag, as a share of all negatives?'
+      - 'The precision-recall curve asks: as we catch more positives, how many of our alarms are real?'
+      - 'When positives are rare, the huge number of negatives makes false alarms look tiny on the ROC curve, while precision shows them honestly.'
+      - 'Show ROC for balanced problems or overall ranking quality, and precision-recall for rare-event problems like fraud or disease screening.'
+    solution: |
+      **A model answer.** Both curves show what happens as we make the model more or less willing to say "yes." The ROC curve plots how many real cases we catch against what share of the innocent cases we wrongly flag. The precision-recall curve plots how many real cases we catch against what fraction of our alarms are real. When positives are common, both tell a similar story. When they are rare, say 10 frauds in 10,000 transactions, flagging 100 innocent ones is only 1% of all innocent cases, so the ROC curve looks great, but 90% of our alarms would be false, and the precision-recall curve shows that. So for rare events like fraud or disease screening, I would lead with precision-recall, because it answers the manager's real question: "When the model raises an alarm, how often is it right?"

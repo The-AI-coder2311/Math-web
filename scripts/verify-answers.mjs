@@ -418,6 +418,9 @@ function checkFormulas(file) {
 // Each topic has a lesson.md and a questions.yaml with two sets, `concepts` and `math`.
 // Math questions need verify code. Concept questions are checked by a person.
 const ML_MIN_QUESTIONS = 6;
+// The deep-thinking set mixes scenario questions with choices and open questions with a model answer.
+const ML_DEEP_CHOICE = 5;
+const ML_DEEP_OPEN = 2;
 
 function checkMlLesson(file) {
   const where = relative('.', file);
@@ -448,20 +451,41 @@ function checkMlQuestions(file) {
   if (!existsSync(file.replace(/questions\.ya?ml$/, 'lesson.md'))) errors.push(where + ': the topic needs a lesson.md next to it');
   const slugs = new Set();
   const letters = 'ABCDEF';
-  for (const set of ['concepts', 'math']) {
-    const questions = data[set] || [];
-    if (questions.length < ML_MIN_QUESTIONS) errors.push(where + ': the ' + set + ' set has ' + questions.length + ' questions, and needs at least ' + ML_MIN_QUESTIONS);
-    for (const level of ['easy', 'medium', 'hard']) {
-      if (!questions.some((question) => question.difficulty === level)) errors.push(where + ': the ' + set + ' set needs at least one ' + level + ' question');
+  for (const set of ['concepts', 'math', 'deep']) {
+    const all = data[set] || [];
+    const isOpen = (question) => question.kind === 'open';
+    const questions = all.filter((question) => !isOpen(question));
+    if (set === 'deep') {
+      const open = all.length - questions.length;
+      if (questions.length < ML_DEEP_CHOICE) errors.push(where + ': the deep set has ' + questions.length + ' scenario questions, and needs at least ' + ML_DEEP_CHOICE);
+      if (open < ML_DEEP_OPEN) errors.push(where + ': the deep set has ' + open + ' open questions, and needs at least ' + ML_DEEP_OPEN);
+      if (all.some((question) => question.difficulty === 'easy')) errors.push(where + ': deep questions should be medium or hard');
+      if (all.filter((question) => question.difficulty === 'hard').length < 2) errors.push(where + ': the deep set needs at least 2 hard questions');
+    } else {
+      if (all.length < ML_MIN_QUESTIONS) errors.push(where + ': the ' + set + ' set has ' + all.length + ' questions, and needs at least ' + ML_MIN_QUESTIONS);
+      for (const level of ['easy', 'medium', 'hard']) {
+        if (!all.some((question) => question.difficulty === level)) errors.push(where + ': the ' + set + ' set needs at least one ' + level + ' question');
+      }
+      if (all.some(isOpen)) errors.push(where + ': only the deep set can have open questions');
     }
     checkAnswerSpread(where + ' ' + set, questions);
-    questions.forEach((question, i) => {
+    all.forEach((question, i) => {
       const label = where + ' ' + set + ' question ' + (i + 1);
       if (!question.slug) errors.push(label + ': needs a slug');
       else if (slugs.has(question.slug)) errors.push(label + ': slug "' + question.slug + '" is used twice');
       slugs.add(question.slug);
       for (const field of ['question', 'hint', 'solution']) {
         if (!String(question[field] ?? '').trim()) errors.push(label + ': needs a ' + field);
+      }
+      if (isOpen(question)) {
+        // An open question has a model answer and its key points instead of choices.
+        if ((question.keyPoints || []).length < 2) errors.push(label + ': an open question needs at least 2 keyPoints');
+        if (question.choices || question.answer) errors.push(label + ': an open question has no choices or answer');
+        for (const field of ['question', 'hint', 'hint2', 'solution']) {
+          if (question[field]) checkArithmetic(question[field], label);
+        }
+        (question.keyPoints || []).forEach((point) => checkArithmetic(point, label));
+        return;
       }
       const choices = (question.choices || []).map(normalize);
       checkChoiceOrder(question.choices, label);

@@ -208,3 +208,112 @@ math:
       A policy gradient method would push the probability of "left" up, since it pays more.
 
       **Answer: (C) 4.4**
+deep:
+  - slug: d1-cover-camera
+    difficulty: medium
+    question: |
+      A cleaning robot is rewarded whenever its camera sees no mess on the floor. After training, it has learned to park facing a blank wall. What went wrong?
+    choices: ['The reward measured what the camera sees, not whether the room is clean, and the agent found an easier way to maximize it', 'The discount factor was too high', 'The robot is broken', 'It needed more exploration']
+    answer: A
+    mistakes:
+      B: 'The discount factor sets how much future rewards count, not what the reward means.'
+      C: 'The robot is doing exactly what it was rewarded for.'
+      D: 'More exploration would help it find this trick even faster.'
+    hint: |
+      Did the reward describe the goal, or something that usually goes along with the goal?
+    solution: |
+      This is reward hacking. "No mess in view" was meant as a stand-in for "the room is clean," but staring at a wall satisfies the stand-in with far less effort. Agents optimize exactly what is measured. Better rewards measure the goal more directly, combine several signals, and are tested by actively searching for loopholes before deployment.
+
+      **Answer: (A) The reward measured what the camera sees, not whether the room is clean, and the agent found an easier way to maximize it**
+  - slug: d2-sparse-maze
+    difficulty: medium
+    question: |
+      An agent in a large maze gets a reward only when it reaches the exit. After a million steps of random exploration, it has never found the exit and has learned nothing. What is the core problem?
+    choices: ['The maze is impossible', 'The discount factor is too low', 'The reward is so sparse that random exploration almost never reaches it, so there is no signal to learn from', 'Q-learning cannot handle mazes']
+    answer: C
+    mistakes:
+      A: 'Nothing says the maze has no exit.'
+      B: 'Even with a perfect discount factor, a reward that never arrives teaches nothing.'
+      D: 'Q-learning works on mazes once rewards are found.'
+    hint: |
+      What does a Q-learning update do if every reward it ever sees is 0?
+    solution: |
+      With every observed reward equal to 0, every Q-value stays 0, and nothing is learned. Fixes include reward shaping, such as small rewards for reaching new areas, curiosity bonuses that reward visiting unfamiliar states, and starting the agent closer to the exit and moving the start farther away over time.
+
+      **Answer: (C) The reward is so sparse that random exploration almost never reaches it, so there is no signal to learn from**
+  - slug: d3-short-sighted
+    difficulty: hard
+    question: |
+      An agent manages a savings plan over 30 years, earning a small reward each month. It is trained with $\gamma = 0.5$ and keeps choosing options that pay a little now and lose a lot later. Why?
+    choices: ['The learning rate is too small', 'The reward is too large', 'The agent explores too much', 'With $\gamma = 0.5$, a reward a year away is multiplied by $0.5^{12}$, about 0.0002, so long-term effects barely count']
+    answer: D
+    mistakes:
+      A: 'The learning rate affects how fast values are learned, not what the agent values.'
+      B: 'The reward size does not make it short-sighted.'
+      C: 'Exploring would show it the long-term options. The problem is that it doesn''t care about them.'
+    hint: |
+      Work out how much a reward 12 months away is worth today.
+    solution: |
+      Discounting multiplies a reward $k$ steps away by $\gamma^k$. With $\gamma = 0.5$, a reward one year away is worth $0.5^{12} \approx 0.00024$ of the same reward now. So the agent is effectively blind beyond a few months. Long-horizon tasks need $\gamma$ close to 1, such as 0.99 or 0.999, or a coarser time step.
+
+      **Answer: (D) With $\gamma = 0.5$, a reward a year away is multiplied by $0.5^{12}$, about 0.0002, so long-term effects barely count**
+  - slug: d4-sim-to-real
+    difficulty: hard
+    question: |
+      A walking robot learns to walk perfectly in a physics simulator, then falls over on its first step in the real world. Which approach best addresses this?
+    choices: ['Train in the simulator for longer', 'Randomize the simulator''s physics, such as friction, weight, and motor strength, during training, so the policy learns to handle a range of conditions that includes reality', 'Lower the discount factor', 'Remove the reward']
+    answer: B
+    mistakes:
+      A: 'More training on the same simulator makes the policy even more tuned to its quirks.'
+      C: 'A short-sighted agent would walk worse, not better.'
+      D: 'Without a reward, there is nothing to learn.'
+    hint: |
+      The simulator is never exactly right. How could the policy become robust to the differences?
+    solution: |
+      The policy exploited details of the simulator that do not match reality. Domain randomization trains across many randomized versions of the physics, so the policy cannot rely on any single setting and learns behavior that works across a range, hopefully including the real world. Fine-tuning with a small amount of real-world experience helps further.
+
+      **Answer: (B) Randomize the simulator's physics, such as friction, weight, and motor strength, during training, so the policy learns to handle a range of conditions that includes reality**
+  - slug: d5-no-exploration
+    difficulty: medium
+    question: |
+      A delivery agent always takes the route with the highest current Q-value, starting from the first route that happened to work. A much faster route exists that it has never tried. What change helps most?
+    choices: ['Set the discount factor to 0', 'Remove the rewards for slow routes', 'Add exploration, such as epsilon-greedy, so it sometimes tries other routes and can discover the faster one', 'Train on fewer days']
+    answer: C
+    mistakes:
+      A: 'That would make it ignore the future, not explore.'
+      B: 'It still would never try the fast route.'
+      D: 'Less experience means less chance of discovery.'
+    hint: |
+      How can it learn the value of a route it never takes?
+    solution: |
+      Pure exploitation only refines the estimates for routes it already uses. With epsilon-greedy, it sometimes picks a random route, gets to experience the fast one, and its Q-value rises until the agent prefers it. Decaying $\epsilon$ over time explores early and exploits later. Starting with optimistic Q-values also encourages trying everything once.
+
+      **Answer: (C) Add exploration, such as epsilon-greedy, so it sometimes tries other routes and can discover the faster one**
+  - slug: d6-rl-is-harder
+    kind: open
+    difficulty: medium
+    question: |
+      Why is reinforcement learning usually harder than supervised learning? Discuss at least three differences.
+    hint: |
+      Compare where the feedback comes from, when it arrives, and where the data comes from.
+    keyPoints:
+      - 'No correct answers: the agent only gets rewards, not the right action to copy.'
+      - 'Delayed credit: a reward may come long after the actions that caused it, so it is hard to tell which actions deserve credit.'
+      - 'The agent''s own behavior decides what data it sees, so it must balance exploring and exploiting, and the data keeps changing.'
+      - 'Training is often unstable and sample-hungry, and trying things can be costly or unsafe in the real world.'
+    solution: |
+      **A model answer.** In supervised learning, every example comes with the correct answer. In reinforcement learning, the agent only learns how good the outcome was, not what it should have done. Rewards are often delayed: a chess win comes after 40 moves, and the agent must work out which moves mattered, the credit assignment problem. The data is not fixed either. The agent's own policy decides which situations it encounters, so a poor early policy may never see good states, and as the policy improves, the data shifts. That is why exploration matters and why training can be unstable. Finally, collecting experience can be slow, expensive, or dangerous in the real world, which is why simulators are so common.
+  - slug: d7-tutor-reward
+    kind: open
+    difficulty: hard
+    question: |
+      An AI tutoring app uses reinforcement learning to pick the next practice problem for each student. What could go wrong with the reward "number of problems answered correctly"? Propose a better reward design.
+    hint: |
+      What is the easiest way for the agent to get lots of correct answers? Is that what the students need?
+    keyPoints:
+      - 'The naive reward invites hacking: the agent can serve easy problems the student already knows, maximizing correct answers while teaching nothing.'
+      - 'The real goal is learning over time, which shows up later, for example on harder problems or delayed review.'
+      - 'Better designs reward improvement on later assessments, appropriate challenge, and long-term retention, possibly combined with engagement limits.'
+      - 'Test the reward for loopholes, monitor student outcomes, and keep teachers able to override it.'
+    solution: |
+      **A model answer.** The easiest way to maximize correct answers is to keep giving students problems they can already solve, so the agent would learn to avoid anything challenging and students would stop improving. That is reward hacking. The goal is learning, which shows up later, so a better reward could be improvement on periodic check-in quizzes the agent does not choose, success on problems slightly above the student's current level, and correct answers on review problems days later, which measures retention. I would add small penalties for frustration signals, such as many wrong answers in a row, and test the design in simulation and in a small pilot, looking for loopholes. Teachers should see the agent's choices and be able to override them, and the real outcome, student learning, should be measured independently of the reward.

@@ -204,3 +204,112 @@ math:
       A's loss is $-\log_2 \frac{1}{2} = 1$. B's loss is $-\log_2 \frac{1}{1024} = 10$, since $2^{10} = 1024$. So B's loss is 10 times larger. Logs grow slowly, so the loss is large but not as extreme as the 512-to-1 ratio between the probabilities.
 
       **Answer: (B) 10**
+deep:
+  - slug: d1-late-worse-than-early
+    difficulty: medium
+    question: |
+      A food delivery app predicts arrival times. Customers get angry when food arrives later than predicted, but barely care when it arrives early. The model is trained with mean squared error. What is a better approach?
+    choices: ['Keep mean squared error, since it treats late and early equally', 'Use accuracy as the loss', 'Use a loss that penalizes predicting too early more than predicting too late, so the model learns to add a safety margin', 'Remove all late deliveries from the training data']
+    answer: C
+    mistakes:
+      A: 'Treating them equally is exactly the problem, since the costs are not equal.'
+      B: 'Accuracy has no useful gradient and ignores how late a delivery is.'
+      D: 'That hides the very cases the model needs to learn from.'
+    hint: |
+      A loss should reflect what each mistake costs. Which mistake is worse here?
+    solution: |
+      Squared error is symmetric, so it aims at the average arrival time and is late about half the time. An asymmetric loss, such as the quantile or "pinball" loss, charges more for predicting too early than for predicting too late, so the model learns to predict a time it beats most of the time, such as the 90th percentile. The best loss encodes the real cost of mistakes.
+
+      **Answer: (C) Use a loss that penalizes predicting too early more than predicting too late, so the model learns to add a safety margin**
+  - slug: d2-mislabeled
+    difficulty: medium
+    question: |
+      A few images in a training set are mislabeled, for example a dog labeled "cat." Late in training, these few examples have by far the largest cross-entropy losses. What tends to happen if training continues for a long time?
+    choices: ['The model ignores them automatically', 'The large losses push the model to memorize the wrong labels, which can hurt it on similar new images', 'Cross-entropy cannot be computed for wrong labels', 'The loss of every example becomes equal']
+    answer: B
+    mistakes:
+      A: 'Cross-entropy gives the worst-fitting examples the biggest gradients, the opposite of ignoring them.'
+      C: 'It is computed the same way. It is large because the model disagrees with the label.'
+      D: 'Losses vary by example throughout training.'
+    hint: |
+      Which examples produce the largest gradients under cross-entropy?
+    solution: |
+      Cross-entropy grows without limit as the model's probability for the given label falls, so the mislabeled examples dominate the gradient. With enough training, a large network will bend itself to fit them, which is memorizing noise. Early stopping, label smoothing, and finding and fixing high-loss examples all help. Looking at the highest-loss training examples is a classic way to find labeling errors.
+
+      **Answer: (B) The large losses push the model to memorize the wrong labels, which can hurt it on similar new images**
+  - slug: d3-loss-up-accuracy-flat
+    difficulty: hard
+    question: |
+      During training, validation accuracy stays at about 90%, but validation cross-entropy loss starts rising. What is most likely happening?
+    choices: ['The model is getting more confident, including on the examples it gets wrong, so those cost more and more', 'Accuracy and loss are measuring different datasets', 'The model is underfitting', 'The loss is computed incorrectly']
+    answer: A
+    mistakes:
+      B: 'Both are measured on the same validation set.'
+      C: 'Underfitting would show high training loss too. This is a sign of overconfidence, a form of overfitting.'
+      D: 'This pattern is common and real.'
+    hint: |
+      Accuracy only checks which class wins. Cross-entropy also cares how confident the model is.
+    solution: |
+      The same 10% are still wrong, but the model has grown more certain about everything, so its wrong answers now carry probabilities like 0.99, and each one costs a lot. Accuracy cannot see this, but loss can. It means the model is becoming overconfident and poorly calibrated, which matters whenever its probabilities are used to make decisions. Early stopping on validation loss would catch it.
+
+      **Answer: (A) The model is getting more confident, including on the examples it gets wrong, so those cost more and more**
+  - slug: d4-unbalanced-tasks
+    difficulty: hard
+    question: |
+      A model predicts both a house's price, using squared error in dollars, and its building type, using cross-entropy. The total loss is their sum. The price loss is in the millions and the cross-entropy is around 0.7. What happens to the building-type predictions?
+    choices: ['They improve faster, since their loss is smaller', 'Nothing, since the two losses are independent', 'The model drops the price prediction', 'They are almost ignored, because nearly all of the gradient comes from the much larger price loss']
+    answer: D
+    mistakes:
+      A: 'A smaller loss gives smaller gradients, so it gets less attention, not more.'
+      B: 'They share the same network, so they compete for its weights.'
+      C: 'The price loss dominates, so the price is what the model focuses on.'
+    hint: |
+      Gradient descent follows the gradient of the sum. Which term contributes most of it?
+    solution: |
+      The gradient of the sum is the sum of the gradients, and the price term is millions of times larger, so the shared weights move almost entirely to reduce price errors. Fixes include scaling the target (predicting price in thousands or its log), weighting each loss, or balancing the weights automatically during training.
+
+      **Answer: (D) They are almost ignored, because nearly all of the gradient comes from the much larger price loss**
+  - slug: d5-rare-fraud
+    difficulty: medium
+    question: |
+      Fraud is 1% of transactions. A model trained with plain cross-entropy predicts "not fraud" for nearly everything and still gets a low average loss. What is the most direct fix in the loss itself?
+    choices: ['Remove the cross-entropy and use accuracy', 'Weight the loss on fraud examples more heavily, so missing fraud costs more', 'Train on fraud examples only', 'Lower the learning rate']
+    answer: B
+    mistakes:
+      A: 'Accuracy would reward the same "never fraud" behavior even more.'
+      C: 'The model would then never learn what normal transactions look like.'
+      D: 'A slower learning rate reaches the same lazy solution, only later.'
+    hint: |
+      The average loss is dominated by the 99% normal examples. How could you make the 1% count for more?
+    solution: |
+      With 99 normal examples for every fraud, the average loss mostly reflects the normal ones, so ignoring fraud costs little. A class-weighted loss multiplies each fraud example's loss by a weight, say 20 or 99, so missing fraud matters as much as it should. Oversampling the rare class and adjusting the threshold afterwards are related fixes.
+
+      **Answer: (B) Weight the loss on fraud examples more heavily, so missing fraud costs more**
+  - slug: d6-average-is-bad
+    kind: open
+    difficulty: hard
+    question: |
+      Explain why a model trained with squared error predicts the average of the possible answers for a given input. Then describe a situation where predicting the average is a dangerous idea.
+    hint: |
+      Picture an input where the right answer is sometimes one value and sometimes a very different one. Where does the average land?
+    keyPoints:
+      - 'For a fixed input, the single prediction that minimizes the expected squared error is the mean of the possible targets.'
+      - 'When the possible answers form two or more separate groups, the mean can fall between them, at a value that never actually happens.'
+      - 'A concrete example, such as a car that can steer left or right around an obstacle, where the average is to drive straight into it.'
+      - 'Fixes include predicting a whole distribution, a mixture of options, or choosing one option, as classification or generative models do.'
+    solution: |
+      **A model answer.** For one input, imagine all the targets that could go with it. Squared error is smallest when the prediction sits at their mean, because moving toward any group of targets lowers their errors faster than it raises the others'. That is fine when the possible answers form one cluster. But suppose a self-driving car sees an obstacle and human drivers in the data steer left half the time and right half the time. The average steering angle is straight ahead, into the obstacle, a choice no human made. The same issue blurs images generated with squared error, since the average of many sharp possibilities is a blur. The fix is to predict a distribution instead of one number: a mixture of options, classification over discrete choices, or a generative model that picks one plausible answer.
+  - slug: d7-costly-misses
+    kind: open
+    difficulty: hard
+    question: |
+      A model decides whether a patient should get a follow-up scan. Missing a sick patient is about 20 times worse than an unnecessary scan. How would you build that into the loss, and how does it affect the decision threshold?
+    hint: |
+      You can change how much each kind of mistake costs during training, or change the cutoff afterwards. Compare the two.
+    keyPoints:
+      - 'Weight the loss so errors on sick patients count about 20 times more, pushing the model to catch them.'
+      - 'Alternatively, keep a well-calibrated model and choose the threshold from the costs: scan when the expected cost of not scanning is higher.'
+      - 'With a 20-to-1 cost ratio, scanning is worth it once the chance of disease is above about $\frac{1}{21}$, roughly 5%.'
+      - 'Check the result with recall and the number of scans on validation data, and with doctors, since the 20-to-1 figure is itself a judgment.'
+    solution: |
+      **A model answer.** One option is a weighted cross-entropy that multiplies the loss on sick patients by about 20, so the model leans toward flagging them. Another, often cleaner, option is to train an ordinary, well-calibrated model and use the costs in the decision. If $p$ is the chance a patient is sick, not scanning costs about $20p$ and scanning costs about $1 - p$, so scanning is better when $20p > 1 - p$, which is when $p > \frac{1}{21}$, roughly 5%. So the threshold drops from 0.5 to about 0.05. Either way, I would check recall and the number of extra scans on validation data, and review the 20-to-1 ratio with clinicians, since that number is a value judgment, not a fact the data can supply.

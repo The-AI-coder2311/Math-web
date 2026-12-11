@@ -200,3 +200,112 @@ math:
       The scores go from $1000^2$ to $4000^2$, a factor of $4^2 = 16$. That is why long contexts are expensive.
 
       **Answer: (D) 16**
+deep:
+  - slug: d1-long-reports
+    difficulty: medium
+    question: |
+      A transformer summarizer works well on short reports, but its summaries of long reports never mention anything from the final sections. What is the most likely reason?
+    choices: ['The model dislikes conclusions', 'The long reports exceed the context window, so the text past the limit is cut off before the model ever sees it', 'Attention only works from left to right', 'Long reports have no important content at the end']
+    answer: B
+    mistakes:
+      A: 'Models have no preferences about sections. They can only use what they receive.'
+      C: 'Even with a causal mask, later tokens can see earlier ones. The question is whether the end of the text arrives at all.'
+      D: 'The final sections often contain the conclusions.'
+    hint: |
+      How many tokens can the model consider at once, and how long are the reports?
+    solution: |
+      A transformer can only attend to tokens inside its context window. When a document is longer, the extra text is usually truncated, so the model never sees the end. Fixes include splitting the document into chunks and summarizing each, using a model with a longer context, or retrieving the most relevant passages.
+
+      **Answer: (B) The long reports exceed the context window, so the text past the limit is cut off before the model ever sees it**
+  - slug: d2-no-positions
+    difficulty: medium
+    question: |
+      A team accidentally removes the positional encoding from a text classifier. Afterwards, "the dog bit the man" and "the man bit the dog" get exactly the same prediction. Why?
+    choices: ['The two sentences have different words', 'The model is overfitting', 'The tokenizer merged the sentences', 'Without positions, self-attention treats the input as a set of tokens, so any reordering gives the same result']
+    answer: D
+    mistakes:
+      A: 'They have exactly the same words, only in a different order.'
+      B: 'Overfitting does not make reordered sentences identical.'
+      C: 'The tokenizer turns each sentence into the same tokens in different orders.'
+    hint: |
+      Does a dot product between two token vectors know where the tokens sit in the sentence?
+    solution: |
+      Attention scores depend only on the token vectors, not on where the tokens are. If you shuffle the tokens, every token gets the same mixture of the others, only listed in a different order, and pooling the outputs gives the same answer. Positional encodings add each token's position to its vector so order can matter.
+
+      **Answer: (D) Without positions, self-attention treats the input as a set of tokens, so any reordering gives the same result**
+  - slug: d3-long-range
+    difficulty: hard
+    question: |
+      Why do transformers handle connections between words far apart in a text better than older recurrent networks?
+    choices: ['Transformers use larger vocabularies', 'Recurrent networks cannot process text', 'Attention connects any two tokens in a single step, while a recurrent network must pass information through every step in between, where it can fade', 'Transformers ignore distant words']
+    answer: C
+    mistakes:
+      A: 'Vocabulary size has nothing to do with how information travels between positions.'
+      B: 'They processed text for years before transformers.'
+      D: 'It is the reverse. Attention can connect distant words directly.'
+    hint: |
+      Count the steps information must take to get from word 1 to word 500 in each design.
+    solution: |
+      A recurrent network carries information forward one step at a time through its hidden state, so a fact from word 1 must survive 499 updates, and gradients must travel back the same distance. Attention links every pair of tokens directly, in one layer. It also processes all positions in parallel during training, which made training on huge datasets practical.
+
+      **Answer: (C) Attention connects any two tokens in a single step, while a recurrent network must pass information through every step in between, where it can fade**
+  - slug: d4-reading-attention
+    difficulty: hard
+    question: |
+      In a trained model, one attention head sends each pronoun's attention mostly to the noun it refers to. A blog post claims this proves the model "understands" pronouns. What is the most careful view?
+    choices: ['It is suggestive but not proof, since the output depends on the values and on many other heads and layers, so you need experiments that change the model', 'It proves the model understands language exactly like people', 'Attention weights are random and mean nothing', 'Only the first layer''s attention matters']
+    answer: A
+    mistakes:
+      B: 'One pattern in one head cannot establish human-like understanding.'
+      C: 'Attention patterns are learned and often meaningful, but they are not the whole story.'
+      D: 'Every layer contributes to the final output.'
+    hint: |
+      Attention weights say where a head looks. Do they tell you how the result is used?
+    solution: |
+      The pattern is interesting evidence, but attention weights only show where a head looks. What gets passed on depends on the values, and other heads and layers may do the real work. Stronger evidence comes from interventions: disable the head, or edit what it passes, and check whether pronoun handling breaks. This kind of careful testing is the goal of mechanistic interpretability.
+
+      **Answer: (A) It is suggestive but not proof, since the output depends on the values and on many other heads and layers, so you need experiments that change the model**
+  - slug: d5-counting-letters
+    difficulty: medium
+    question: |
+      A language model often miscounts how many times the letter "r" appears in a word, even though it writes fluent essays. What is a likely reason?
+    choices: ['The model never saw the letter "r"', 'Words are split into multi-letter tokens, so the model does not directly see individual letters', 'Counting is impossible for neural networks', 'The context window is too short for one word']
+    answer: B
+    mistakes:
+      A: 'The letter appears constantly in its training data, inside tokens.'
+      C: 'Networks can count, given the right input and training.'
+      D: 'A single word easily fits in any context window.'
+    hint: |
+      What does the model actually receive: letters, or tokens?
+    solution: |
+      A tokenizer might turn "strawberry" into pieces like "straw" and "berry," each a single ID. The model never sees the letters inside a token directly, so spelling-level questions are surprisingly hard for it. Many quirks of language models come from tokenization, which is a good reminder that the model's view of text differs from ours.
+
+      **Answer: (B) Words are split into multi-letter tokens, so the model does not directly see individual letters**
+  - slug: d6-attention-analogy
+    kind: open
+    difficulty: medium
+    question: |
+      Explain self-attention using an analogy from everyday life, such as a classroom discussion. Then explain where your analogy breaks down.
+    hint: |
+      Who is asking, what are they looking for, and what do they take away from each person? Then compare that with queries, keys, and values.
+    keyPoints:
+      - 'Each token asks a question (query), every token advertises what it has (key), and each shares its information (value).'
+      - 'Each token updates itself with a weighted mix of the others'' information, weighted by how well the keys match its query.'
+      - 'Every token does this at the same time, and multiple heads ask different kinds of questions.'
+      - 'The analogy breaks down because the questions and answers are learned vectors, not words, and the "listening" is a fixed computation repeated in many layers.'
+    solution: |
+      **A model answer.** Picture a class where every student is working on their own question. Each student holds up a sign saying what they're looking for, which is the query. Each student also wears a badge describing what they know, the key, and has notes to share, the value. Every student compares their question with everyone's badges, pays more attention to the best matches, and updates their own understanding with a weighted mix of those students' notes. Everyone does this at the same time, and with several heads, each student can ask several kinds of questions at once. The analogy breaks down in places. The "questions" and "badges" are vectors of numbers that training shapes, not readable topics, and the process is a fixed calculation repeated in dozens of layers, not a conversation where anyone decides anything.
+  - slug: d7-why-scale
+    kind: open
+    difficulty: hard
+    question: |
+      Why were transformers so much easier than recurrent networks to scale up to enormous datasets and models? Discuss both the computation and the learning.
+    hint: |
+      Think about what can run in parallel during training, and about how far information and gradients must travel.
+    keyPoints:
+      - 'A recurrent network processes a sequence one step at a time, but a transformer processes every position of a training sequence at once, which suits GPUs.'
+      - 'With a causal mask, one sequence provides a training example at every position in a single pass.'
+      - 'Attention gives short paths between any two positions, so information and gradients do not fade over long distances.'
+      - 'Residual connections and layer normalization keep very deep stacks stable, and performance kept improving predictably as size and data grew.'
+    solution: |
+      **A model answer.** On the computing side, a recurrent network must finish step 99 before starting step 100, so training on a long sequence is a slow chain. A transformer computes attention for all positions with a few large matrix multiplications, which GPUs do in parallel, and the causal mask turns one sequence into a prediction at every position in a single pass. On the learning side, attention connects any two tokens directly, so information and gradients don't fade across hundreds of steps the way they do in a recurrent network. Residual connections and layer normalization keep stacks of dozens of layers stable. Together, these let researchers spend more computing power productively, and performance kept improving smoothly as models and datasets grew, which is the pattern scaling laws describe.

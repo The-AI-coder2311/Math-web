@@ -1,9 +1,9 @@
 import { getCollection } from 'astro:content';
-import { renderMarkdown } from './markdown';
+import { renderInline, renderMarkdown } from './markdown';
 import type { Locale } from '../i18n/config';
 
-/** The two question sets every Machine Learning topic has. */
-export const mlSets = ['concepts', 'math'] as const;
+/** The three question sets every Machine Learning topic has. */
+export const mlSets = ['concepts', 'math', 'deep'] as const;
 export type MlSet = (typeof mlSets)[number];
 
 /** The key a set's progress is saved under, next to the math units, such as "ml-loss-functions-math". */
@@ -24,17 +24,17 @@ export async function getMlLevels(lang: Locale) {
     units: level.units.map((unit) => {
       const lesson = lessons.find((entry) => unitOf(entry.id) === unit.slug);
       const sets = questions.find((entry) => unitOf(entry.id) === unit.slug)?.data;
+      // The slug of every question in each set, for progress bars.
+      const slugs = Object.fromEntries(
+        mlSets.map((set) => [set, (sets?.[set] ?? []).map((question) => question.slug)]),
+      ) as Record<MlSet, string[]>;
       return {
         ...unit,
         level: index + 1,
         levelTitle: level.title,
         available: Boolean(lesson),
         lesson: lesson && { ...lesson.data, html: lesson.rendered?.html ?? '' },
-        // The slug of every question in each set, for progress bars.
-        slugs: {
-          concepts: (sets?.concepts ?? []).map((question) => question.slug),
-          math: (sets?.math ?? []).map((question) => question.slug),
-        },
+        slugs,
       };
     }),
   }));
@@ -45,11 +45,18 @@ export async function getMlUnits(lang: Locale) {
   return (await getMlLevels(lang)).flatMap((level) => level.units).filter((unit) => unit.available);
 }
 
-/** One question set, shaped like a unit's practice problems so the same Problem card can show it. */
+/**
+ * One question set, shaped like a unit's practice problems so the same Problem card can show it.
+ * Open questions (only in the deep set) have no choices. They carry `open: true` and their key points.
+ */
 export async function getMlQuestions(lang: Locale, unit: string, set: MlSet) {
   const file = (await getCollection('mlQuestions')).find((entry) => entry.id === `${lang}/ml/${unit}/questions`);
   return (file?.data[set] ?? []).map((question) => ({
     ...question,
+    open: 'kind' in question && question.kind === 'open',
+    choices: question.choices ?? [],
+    answer: question.answer ?? '',
+    keyPoints: ('keyPoints' in question ? question.keyPoints ?? [] : []).map((point) => renderInline(point)),
     question: renderMarkdown(question.question),
     hint: renderMarkdown(question.hint),
     hint2: question.hint2 ? renderMarkdown(question.hint2) : '',
