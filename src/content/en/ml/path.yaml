@@ -31,6 +31,16 @@ levels:
       - slug: classical-algorithms
         title: Classical Algorithms
         blurb: Nearest neighbors, decision trees, k-means, Naive Bayes, and PCA.
+      - slug: svm-kernels
+        title: Support Vector Machines & Kernels
+        blurb: The widest-margin boundary, the hinge loss, and the kernel trick for curved boundaries.
+      - slug: ensembles-boosting
+        title: Ensembles & Boosting
+        blurb: Why many weak models beat one strong one, from bagging and random forests to gradient boosting.
+      - slug: unsupervised-learning
+        title: Clustering & Dimensionality Reduction
+        blurb: Finding structure without labels, with k-means, Gaussian mixtures, DBSCAN, PCA, and anomaly detection.
+        reading: Understanding Deep Learning, chapter 14 (unsupervised learning).
       - slug: loss-functions
         title: Loss Functions
         blurb: One number for how wrong a model is, from squared error to cross-entropy.
@@ -57,14 +67,28 @@ levels:
         title: Backpropagation & Training Deep Networks
         blurb: The chain rule on a whole network, vanishing gradients, initialization, and residual connections.
         reading: Understanding Deep Learning, chapters 7 and 11 (gradients and initialization, residual networks).
+      - slug: optimization-landscape
+        title: Loss Landscapes & Optimization
+        blurb: Convexity, curvature, saddle points, sharp and flat minima, and why some problems are hard to optimize.
+        reading: Understanding Deep Learning, chapters 6 and 20 (fitting models, and why deep learning works).
       - slug: convolutional-networks
         title: Convolutional Networks
         blurb: Filters that slide over images, output sizes, pooling, and why weight sharing saves parameters.
         reading: Understanding Deep Learning, chapter 10 (convolutional networks).
+      - slug: recurrent-networks
+        title: Recurrent Networks & LSTMs
+        blurb: Networks with memory for sequences, why they forget, and how gates fix it.
+      - slug: embeddings
+        title: Embeddings & Representation Learning
+        blurb: Turning words, images, and items into useful vectors, contrastive learning, and transfer learning.
       - slug: transformers
         title: Attention & Transformers
         blurb: Tokens, embeddings, queries, keys and values, and the layers inside modern language models.
         reading: Understanding Deep Learning, chapter 12 (transformers).
+      - slug: graph-neural-networks
+        title: Graph Neural Networks
+        blurb: Learning from molecules, social networks, and maps by passing messages between neighbors.
+        reading: Understanding Deep Learning, chapter 13 (graph neural networks).
   - title: "Level 4: Advanced Topics"
     blurb: Models that create new data, agents that learn from rewards, and large language models in the real world.
     units:
@@ -80,3 +104,14 @@ levels:
         title: Large Language Models in Practice
         blurb: Pretraining, fine-tuning, LoRA, sampling, quantization, and deploying models responsibly.
         reading: Understanding Deep Learning, chapters 12 and 21 (transformers, and deep learning and ethics).
+      - slug: why-deep-learning-works
+        title: Why Deep Learning Works
+        blurb: Overparameterization, implicit regularization, double descent, and the open questions that remain.
+        reading: Understanding Deep Learning, chapter 20 (why does deep learning work?).
+      - slug: interpretability-fairness
+        title: Interpretability, Fairness & Robustness
+        blurb: Explaining predictions, measuring fairness, adversarial examples, uncertainty, and distribution shift.
+        reading: Understanding Deep Learning, chapter 21 (deep learning and ethics).
+      - slug: mlops-deployment
+        title: MLOps & Deployment
+        blurb: Shipping models: serving, latency, compression, monitoring, drift, testing, and reproducibility.

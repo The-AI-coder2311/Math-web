@@ -1,0 +1,315 @@
+concepts:
+  - slug: c1-support-vectors
+    difficulty: easy
+    question: |
+      What are the support vectors of a trained SVM?
+    choices: ['Every training point', 'The training points closest to the boundary, at the edge of the margin, which decide where the boundary goes', 'The weights of the model', 'The points the model gets wrong on the test set']
+    answer: B
+    mistakes:
+      A: 'Most training points are far from the boundary and have no effect on it.'
+      C: 'The weights describe the boundary. Support vectors are training points.'
+      D: 'Support vectors come from the training data, not the test set.'
+    hint: |
+      If you deleted a point and the boundary didn't move, was that point a support vector?
+    solution: |
+      Support vectors are the training points that sit on the edge of the margin, or inside it for a soft-margin SVM. They hold the boundary in place. Points far from the boundary could be removed without changing it at all.
+
+      **Answer: (B) The training points closest to the boundary, at the edge of the margin, which decide where the boundary goes**
+  - slug: c2-what-c-does
+    difficulty: easy
+    question: |
+      In a soft-margin SVM, what does a very large value of C do?
+    choices: ['It makes the margin as wide as possible', 'It turns the SVM into a decision tree', 'It removes the kernel', 'It punishes training mistakes heavily, so the SVM narrows the margin to classify more training points correctly']
+    answer: D
+    mistakes:
+      A: 'That is what a small C allows, by tolerating some mistakes.'
+      B: 'C is a setting of the SVM. It never changes the kind of model.'
+      C: 'C and the kernel are separate choices.'
+    hint: |
+      C multiplies the penalty for points inside the margin or on the wrong side.
+    solution: |
+      C sets how expensive each violation is. A large C makes the SVM work hard to get every training point right, which shrinks the margin and can overfit noisy data. A small C accepts a few mistakes in exchange for a wider, simpler margin.
+
+      **Answer: (D) It punishes training mistakes heavily, so the SVM narrows the margin to classify more training points correctly**
+  - slug: c3-kernel-trick
+    difficulty: medium
+    question: |
+      What does the kernel trick let an SVM do?
+    choices: ['Compute dot products in a large feature space directly from the original points, so it can draw curved boundaries without building the new features', 'Train without any data', 'Turn its scores into probabilities', 'Use fewer support vectors']
+    answer: A
+    mistakes:
+      B: 'Every SVM still trains on data.'
+      C: 'That needs a separate calibration step, such as Platt scaling.'
+      D: 'Kernels change the shape of the boundary, not how many support vectors there are.'
+    hint: |
+      An SVM's math only ever uses dot products between pairs of points.
+    solution: |
+      A kernel $k(x, z)$ equals the dot product of two points after mapping them into a richer feature space. Since the SVM only needs dot products, it can use the kernel directly. A straight boundary in the rich space becomes a curved one in the original space, and the rich space is never built.
+
+      **Answer: (A) Compute dot products in a large feature space directly from the original points, so it can draw curved boundaries without building the new features**
+  - slug: c4-gamma
+    difficulty: medium
+    question: |
+      An RBF-kernel SVM with a very large $\gamma$ scores 100% on training data and poorly on validation data. Why?
+    choices: ['A large $\gamma$ makes the kernel ignore distances', 'A large $\gamma$ makes the boundary a straight line', 'A large $\gamma$ makes each point''s influence very local, so the boundary wraps tightly around individual training points', 'Validation data cannot be used with kernels']
+    answer: C
+    mistakes:
+      A: 'The RBF kernel depends entirely on distance. A large $\gamma$ makes it fall off faster.'
+      B: 'A straight line would be too simple to reach 100% on training data.'
+      D: 'Validation data works the same way for any model.'
+    hint: |
+      The kernel is $e^{-\gamma |x - z|^2}$. How fast does it fall to 0 when $\gamma$ is large?
+    solution: |
+      With a large $\gamma$, the kernel drops to almost 0 a short distance from each point, so each training point only influences a tiny area around itself. The boundary can then bend around every single point, memorizing the training data. Lowering $\gamma$ smooths it.
+
+      **Answer: (C) A large $\gamma$ makes each point's influence very local, so the boundary wraps tightly around individual training points**
+  - slug: c5-scores-not-probabilities
+    difficulty: hard
+    question: |
+      A doctor wants to know the probability that a patient has a condition. Why is an SVM's raw output not enough?
+    choices: ['An SVM outputs a distance-like score, not a probability, so it needs a calibration step such as Platt scaling', 'SVMs cannot be used for medical data', 'The output is always exactly 0 or 1', 'The output is already a calibrated probability']
+    answer: A
+    mistakes:
+      B: 'SVMs can be used on medical data. Their scores need care.'
+      C: 'The raw output is a real-valued score, not only 0 or 1.'
+      D: 'Nothing in the hinge loss makes the score a probability.'
+    hint: |
+      What does the value $w \cdot x + b$ measure?
+    solution: |
+      The SVM's output is a signed score related to the distance from the boundary. Bigger means more confidently positive, but the number is not a probability. Fitting a small model that maps scores to probabilities on validation data, as Platt scaling does, fixes this. Logistic regression gives probabilities directly.
+
+      **Answer: (A) An SVM outputs a distance-like score, not a probability, so it needs a calibration step such as Platt scaling**
+  - slug: c6-kernel-cost
+    difficulty: hard
+    question: |
+      Why are kernel SVMs rarely used on datasets with tens of millions of examples?
+    choices: ['They cannot represent curved boundaries', 'They need labels for every feature', 'They only work in two dimensions', 'They compare examples in pairs, so the work and memory grow roughly with the square of the number of examples']
+    answer: D
+    mistakes:
+      A: 'Curved boundaries are exactly what kernels provide.'
+      B: 'Labels belong to examples, not features.'
+      C: 'SVMs work in any number of dimensions.'
+    hint: |
+      How many pairs of examples are there among 10 million?
+    solution: |
+      A kernel SVM works with an $n \times n$ table of kernel values. With 10 million examples, that is about $10^{14}$ pairs, far too many. For huge datasets, linear SVMs, approximations of kernels, gradient-boosted trees, and neural networks scale much better.
+
+      **Answer: (D) They compare examples in pairs, so the work and memory grow roughly with the square of the number of examples**
+math:
+  - slug: m1-which-side
+    difficulty: easy
+    question: |
+      An SVM has $w = (2, -1)$ and $b = 1$. What is $w \cdot x + b$ for the point $x = (1, 4)$?
+    choices: [-3, -1, 3, 7]
+    answer: B
+    verify: '2 * 1 + -1 * 4 + 1'
+    mistakes:
+      A: 'That subtracts the bias. It is $+1$, so add it.'
+      C: 'That leaves out the second term, $(-1) \times 4 = -4$.'
+      D: 'Check the sign of the second term: $-1 \times 4 = -4$, not $+4$.'
+    hint: |
+      Take the dot product of $w$ and $x$, then add $b$.
+    solution: |
+      $$2 \times 1 + (-1) \times 4 + 1 = -1$$
+
+      The value is negative, so the point is on the negative side. It equals exactly $-1$, so the point sits right on the edge of the margin, where support vectors live.
+
+      **Answer: (B) -1**
+  - slug: m2-margin-width
+    difficulty: easy
+    question: |
+      An SVM's weight vector is $w = (3, 4)$. What is the width of its margin, $\frac{2}{|w|}$?
+    choices: [0.4, 2.5, 5, 10]
+    answer: A
+    verify: '2 / Math.hypot(3, 4)'
+    mistakes:
+      B: 'That is $\frac{|w|}{2}$. Flip the fraction.'
+      C: 'That is $|w|$ itself. Divide 2 by it.'
+      D: 'That is $2|w|$. Divide by the length instead.'
+    hint: |
+      $|w| = \sqrt{3^2 + 4^2}$.
+    solution: |
+      $|w| = \sqrt{9 + 16} = 5$, so the margin is $\frac{2}{5} = 0.4$.
+
+      **Answer: (A) 0.4**
+  - slug: m3-hinge
+    difficulty: medium
+    question: |
+      A point has label $y = -1$, and the SVM gives $f(x) = 0.3$. What is its hinge loss, $\max(0, 1 - y f(x))$?
+    choices: [0, 0.7, 1, 1.3]
+    answer: D
+    verify: '+Math.max(0, 1 - -1 * 0.3).toFixed(4)'
+    mistakes:
+      A: 'A loss of 0 needs $y f(x) \ge 1$. Here $y f(x) = -0.3$.'
+      B: 'That treats the label as $+1$. With $y = -1$, the product is $-0.3$.'
+      C: 'Include $f(x)$: $1 - (-0.3)$.'
+    hint: |
+      First compute $y f(x) = (-1)(0.3)$.
+    solution: |
+      $y f(x) = -0.3$, so the hinge loss is
+
+      $$1 - (-0.3) = 1.3$$
+
+      The point is on the wrong side of the boundary, so it costs more than 1.
+
+      **Answer: (D) 1.3**
+  - slug: m4-poly-kernel
+    difficulty: medium
+    question: |
+      The polynomial kernel $k(x, z) = (x \cdot z)^2$ is used with $x = (1, 2)$ and $z = (3, 1)$. What is $k(x, z)$?
+    choices: [5, 10, 25, 50]
+    answer: C
+    verify: '(1 * 3 + 2 * 1) ** 2'
+    mistakes:
+      A: 'That is the dot product. Square it.'
+      B: 'That doubles the dot product. The kernel squares it.'
+      D: 'That doubles the square. Compute $5^2$ only.'
+    hint: |
+      Find the dot product first.
+    solution: |
+      $x \cdot z = 1 \times 3 + 2 \times 1 = 5$, so $k = 5^2 = 25$. This equals the dot product of the two points after mapping them to $(x_1^2, \sqrt{2} x_1 x_2, x_2^2)$.
+
+      **Answer: (C) 25**
+  - slug: m5-rbf
+    difficulty: hard
+    question: |
+      The RBF kernel is $k(x, z) = e^{-\gamma |x - z|^2}$. With $\gamma = 0.5$, $x = (0, 0)$, and $z = (1, 1)$, what is $k$, to two decimal places?
+    choices: [0.14, 0.37, 0.5, 0.61]
+    answer: B
+    verify: '+Math.exp(-0.5 * (1 + 1)).toFixed(2)'
+    mistakes:
+      A: 'That uses $|x - z|^2 = 4$. Here it is $1^2 + 1^2 = 2$.'
+      C: 'That is $\gamma$ itself. Use it in the exponent.'
+      D: 'That uses $|x - z|^2 = 1$. Add both squared differences.'
+    hint: |
+      $|x - z|^2 = (1 - 0)^2 + (1 - 0)^2$.
+    solution: |
+      $|x - z|^2 = 2$, so $k = e^{-0.5 \times 2} = e^{-1} \approx 0.37$.
+
+      **Answer: (B) 0.37**
+  - slug: m6-distance
+    difficulty: hard
+    question: |
+      A boundary is $2x_1 + x_2 - 4 = 0$. What is the distance from the point $(3, 2)$ to it, $\frac{|w \cdot x + b|}{|w|}$, to two decimal places?
+    choices: [0.8, 1.6, 1.79, 4]
+    answer: C
+    verify: '+(Math.abs(2 * 3 + 2 - 4) / Math.hypot(2, 1)).toFixed(2)'
+    mistakes:
+      A: 'That divides by $|w|^2 = 5$. Divide by $|w| = \sqrt{5}$.'
+      B: 'That divides by 2.5. Check $|w| = \sqrt{2^2 + 1^2}$.'
+      D: 'That is $|w \cdot x + b|$. Divide by $|w|$.'
+    hint: |
+      $w = (2, 1)$ and $b = -4$. Find $w \cdot x + b$, then $|w|$.
+    solution: |
+      $w \cdot x + b = 6 + 2 - 4 = 4$, and $|w| = \sqrt{5} \approx 2.236$. So the distance is $\frac{4}{\sqrt{5}} \approx 1.79$.
+
+      **Answer: (C) 1.79**
+deep:
+  - slug: d1-too-many-rows
+    difficulty: medium
+    question: |
+      A team trains an RBF-kernel SVM on 2 million transactions. It runs for days and runs out of memory. What is the best next step?
+    choices: ['Increase C', 'Switch to a polynomial kernel', 'Use a method that scales with the data, such as a linear SVM, an approximate kernel, or gradient-boosted trees', 'Remove the labels']
+    answer: C
+    mistakes:
+      A: 'C changes the margin, not the cost of comparing every pair of points.'
+      B: 'Any kernel SVM compares pairs, so it has the same scaling problem.'
+      D: 'An SVM needs labels to train.'
+    hint: |
+      What part of a kernel SVM grows with the square of the number of examples?
+    solution: |
+      Kernel SVMs work with pairs of examples, so 2 million rows means trillions of pairs. A linear SVM, an approximate kernel feature map, or a model built for large tables, such as gradient-boosted trees, will finish in minutes. Matching the method to the data size is part of choosing a model.
+
+      **Answer: (C) Use a method that scales with the data, such as a linear SVM, an approximate kernel, or gradient-boosted trees**
+  - slug: d2-unscaled-svm
+    difficulty: medium
+    question: |
+      An RBF-kernel SVM uses age (around 40) and yearly income (around 60,000) without scaling. Its predictions barely depend on age. Why?
+    choices: ['Distances, and so the kernel, are dominated by income, whose numbers are thousands of times larger', 'Age is not a useful feature', 'The SVM has too few support vectors', 'RBF kernels ignore the first feature']
+    answer: A
+    mistakes:
+      B: 'Age may be very useful. The model cannot see it through the income values.'
+      C: 'The number of support vectors does not explain why one feature is ignored.'
+      D: 'The kernel treats every feature the same way, by its raw size.'
+    hint: |
+      The RBF kernel depends on $|x - z|^2$. Which feature makes that number large?
+    solution: |
+      A difference of 10 years adds 100 to $|x - z|^2$, while a difference of 10,000 dollars adds 100 million. So income decides every kernel value. Standardizing each feature gives them comparable influence, and it is a required step before using SVMs.
+
+      **Answer: (A) Distances, and so the kernel, are dominated by income, whose numbers are thousands of times larger**
+  - slug: d3-huge-c-noise
+    difficulty: hard
+    question: |
+      Labels in a dataset are known to be about 10% wrong. An SVM with a very large C fits the training data almost perfectly but does poorly on new data. What is happening?
+    choices: ['The kernel is too simple', 'The margin is too wide', 'There are too few training points', 'The large C forces the SVM to bend the boundary around the mislabeled points, so it learns the noise']
+    answer: D
+    mistakes:
+      A: 'It fits the training data almost perfectly, so it is not too simple.'
+      B: 'A large C makes the margin narrow, not wide.'
+      C: 'The problem is how the model treats bad labels, not how many points there are.'
+    hint: |
+      What does a large C say about the cost of misclassifying a training point, even a mislabeled one?
+    solution: |
+      With a large C, every training mistake is expensive, so the SVM contorts the boundary to put even wrongly labeled points on "their" side. That is overfitting to label noise. A smaller C lets the SVM accept a few training errors and keep a wider margin, which matches the true pattern better.
+
+      **Answer: (D) The large C forces the SVM to bend the boundary around the mislabeled points, so it learns the noise**
+  - slug: d4-need-probabilities
+    difficulty: hard
+    question: |
+      A team uses an SVM's score as a "risk percentage" in a report. A score of 2.3 is shown as 230%. What is the right fix?
+    choices: ['Cap the scores at 100', 'Use a larger C', 'Map scores to probabilities with a calibration method fitted on held-out data, or use a model that outputs probabilities', 'Divide every score by 10']
+    answer: C
+    mistakes:
+      A: 'Capping hides the problem. The scores still are not probabilities.'
+      B: 'C changes the boundary, not what the scores mean.'
+      D: 'Dividing by an arbitrary number does not make a calibrated probability.'
+    hint: |
+      What does an SVM score measure, and what would turn it into a real chance?
+    solution: |
+      An SVM score measures how far a point is from the boundary, in the model's own units. Calibration methods such as Platt scaling learn how scores relate to real outcomes on held-out data. Logistic regression or a well-calibrated tree ensemble would give probabilities directly.
+
+      **Answer: (C) Map scores to probabilities with a calibration method fitted on held-out data, or use a model that outputs probabilities**
+  - slug: d5-sparse-text
+    difficulty: medium
+    question: |
+      For sorting news articles into topics using counts of 100,000 different words, a plain linear SVM works about as well as complex models. What best explains this?
+    choices: ['Data in very high dimensions, like word counts, is often close to separable by a flat boundary', 'Linear SVMs secretly use kernels', 'News articles all use the same words', 'Word counts are always 0 or 1']
+    answer: A
+    mistakes:
+      B: 'A linear SVM uses plain dot products, no kernel.'
+      C: 'Different topics use different words, which is what makes them separable.'
+      D: 'Counts can be any whole number, and that is not the reason anyway.'
+    hint: |
+      With 100,000 features and a few thousand articles, how easy is it to find a flat boundary that separates topics?
+    solution: |
+      Each topic uses its own characteristic words, so in a 100,000-dimensional space the classes tend to sit in different directions. A flat boundary separates them well, and a linear model is fast and hard to overfit with so many features. That is why linear SVMs and logistic regression remain strong baselines for text.
+
+      **Answer: (A) Data in very high dimensions, like word counts, is often close to separable by a flat boundary**
+  - slug: d6-explain-kernel
+    kind: open
+    difficulty: hard
+    question: |
+      Explain the kernel trick to a friend who knows what a dot product is. Why can an SVM work in a huge, even infinite, feature space without ever visiting it?
+    hint: |
+      Start from the fact that the SVM only uses dot products. Then use the $(x \cdot z)^2$ example.
+    keyPoints:
+      - 'Curved boundaries can come from mapping points into a bigger feature space, where a flat boundary works.'
+      - 'The SVM''s training and predictions only use dot products between pairs of points.'
+      - 'A kernel computes the dot product in the big space directly from the original points, such as $(x \cdot z)^2$ for squared features.'
+      - 'So the big space is never built, and even infinite spaces, like the one behind the RBF kernel, are usable.'
+    solution: |
+      **A model answer.** Some data can't be separated by a straight line, but becomes separable if you add new features, such as squares and products of the old ones. The catch is that the new space can be enormous. The trick rests on one fact: when you write out the SVM's math, the data only ever appears inside dot products between pairs of points. And for certain feature maps, that dot product has a shortcut. For example, if the new features are $x_1^2$, $\sqrt{2} x_1 x_2$, and $x_2^2$, then the dot product of two mapped points equals $(x \cdot z)^2$, computed from the original points in a moment. So the SVM gets all the benefit of the big space without building a single new feature. The RBF kernel goes further: its feature space is infinite, yet each kernel value is one exponential.
+  - slug: d7-when-svm
+    kind: open
+    difficulty: medium
+    question: |
+      Neural networks and gradient-boosted trees dominate many problems today. Describe situations where you would still pick an SVM, and situations where you would not.
+    hint: |
+      Think about dataset size, number of features, the need for probabilities, and how much tuning time you have.
+    keyPoints:
+      - 'Good fits: small to medium datasets, many features compared with examples, and text classification with sparse features.'
+      - 'SVMs have few settings, a well-understood optimization with a single best answer, and strong results with little data.'
+      - 'Poor fits: millions of examples for kernel SVMs, raw images or audio where deep networks learn features, and tasks needing calibrated probabilities.'
+      - 'Whatever the choice, compare against a simple baseline with cross-validation.'
+    solution: |
+      **A model answer.** I would consider an SVM for small or medium datasets, especially when there are many features compared with examples, such as a few hundred patient samples with thousands of gene measurements, or text with sparse word counts. SVMs train to a single best solution, have only a couple of settings, C and the kernel's parameters, and resist overfitting well when the margin is wide. I would not use a kernel SVM on millions of rows, because it compares examples in pairs. On raw images, audio, or language, deep networks learn far better features. And if the task needs reliable probabilities, I would prefer logistic regression or calibrated boosted trees, or add a calibration step. In every case, I would compare it with a simple baseline using cross-validation.

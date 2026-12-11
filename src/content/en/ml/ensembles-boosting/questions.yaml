@@ -1,0 +1,317 @@
+concepts:
+  - slug: c1-bagging
+    difficulty: easy
+    question: |
+      What does bagging do?
+    choices: ['Trains many models on different random samples of the data, then averages them or lets them vote', 'Trains one very deep model', 'Trains models one after another, each fixing the last one''s mistakes', 'Removes the hardest training examples']
+    answer: A
+    mistakes:
+      B: 'Bagging combines many models, not one.'
+      C: 'That describes boosting.'
+      D: 'Bagging keeps all the examples, sampled in different ways.'
+    hint: |
+      Bagging is short for "bootstrap aggregating."
+    solution: |
+      Each model gets its own bootstrap sample, drawn with replacement, and the predictions are combined. The different samples make the models disagree a little, and averaging cancels much of their random error.
+
+      **Answer: (A) Trains many models on different random samples of the data, then averages them or lets them vote**
+  - slug: c2-boosting
+    difficulty: easy
+    question: |
+      How does boosting build its ensemble?
+    choices: ['It trains all models at the same time on the same data', 'It picks the single best model', 'It adds models one after another, each one focused on what the ensemble so far still gets wrong', 'It averages copies of one model']
+    answer: C
+    mistakes:
+      A: 'Boosting is sequential: each model depends on the ones before it.'
+      B: 'Boosting keeps every model and adds them together.'
+      D: 'Copies would make identical mistakes.'
+    hint: |
+      Each new model "boosts" the ensemble where it is weakest.
+    solution: |
+      Boosting trains a sequence of models. Each new one targets the remaining errors, by reweighting mistakes in AdaBoost or by fitting residuals in gradient boosting, and the ensemble is the sum of all of them.
+
+      **Answer: (C) It adds models one after another, each one focused on what the ensemble so far still gets wrong**
+  - slug: c3-feature-subsets
+    difficulty: medium
+    question: |
+      Why does a random forest let each split choose only from a random subset of the features?
+    choices: ['To make each tree faster to print', 'To make the trees less alike, so their errors are less correlated and averaging helps more', 'To remove useless features permanently', 'To make every tree use the same strongest feature']
+    answer: B
+    mistakes:
+      A: 'Speed is a side benefit at most. The goal is variety.'
+      C: 'Every feature stays available to other splits and other trees.'
+      D: 'That is exactly what the subsets prevent.'
+    hint: |
+      If one feature is much stronger than the others, what would every tree's first split be without this rule?
+    solution: |
+      Without the rule, every tree would split on the same dominant features and the trees would be near-copies. Limiting each split to a random subset forces variety. Less correlated trees mean the average cancels more error, which is the whole point of the forest.
+
+      **Answer: (B) To make the trees less alike, so their errors are less correlated and averaging helps more**
+  - slug: c4-out-of-bag
+    difficulty: medium
+    question: |
+      What is the out-of-bag estimate in a random forest?
+    choices: ['The score on the test set', 'The score of the single best tree', 'The training accuracy', 'A score computed by predicting each training example only with the trees that never saw it, giving a free validation estimate']
+    answer: D
+    mistakes:
+      A: 'The test set is separate and should be used only once, at the end.'
+      B: 'It uses many trees, not only the best one.'
+      C: 'Training accuracy uses trees that saw the examples, so it is optimistic.'
+    hint: |
+      Each bootstrap sample leaves out about 37% of the examples.
+    solution: |
+      For each training example, about a third of the trees never saw it. Predicting it with only those trees is like testing on unseen data. Doing this for every example gives a validation-like score without setting aside a separate validation set.
+
+      **Answer: (D) A score computed by predicting each training example only with the trees that never saw it, giving a free validation estimate**
+  - slug: c5-shrinkage
+    difficulty: hard
+    question: |
+      In gradient boosting, what is the usual effect of lowering the learning rate from 0.3 to 0.03?
+    choices: ['Fewer trees are needed', 'Each tree adds a smaller correction, so more trees are needed, but the final model often generalizes better', 'The model can no longer overfit at all', 'The trees become deeper']
+    answer: B
+    mistakes:
+      A: 'Smaller steps mean more steps are needed to reach the same fit.'
+      C: 'It overfits more slowly, but it can still overfit if run long enough.'
+      D: 'Tree depth is a separate setting.'
+    hint: |
+      The learning rate scales each tree's contribution.
+    solution: |
+      Shrinkage makes each tree's correction small, so the ensemble approaches the data gradually, with many trees sharing the work. That is slower to train but tends to find a smoother fit that generalizes better. It is usually paired with early stopping to choose the number of trees.
+
+      **Answer: (B) Each tree adds a smaller correction, so more trees are needed, but the final model often generalizes better**
+  - slug: c6-stacking
+    difficulty: hard
+    question: |
+      In stacking, a meta-model learns how to combine base models' predictions. Why must it be trained on out-of-fold predictions rather than the base models' predictions on their own training data?
+    choices: ['Out-of-fold predictions are faster to compute', 'Training data predictions are always negative', 'On their own training data, the models that overfit look best, so the meta-model would learn to trust overfitting', 'The meta-model cannot read training data']
+    answer: C
+    mistakes:
+      A: 'They are slower, since they need cross-validation. The reason is honesty.'
+      B: 'Predictions can have any sign. That is not the issue.'
+      D: 'The meta-model reads whatever predictions it is given.'
+    hint: |
+      Which base model would look perfect on data it memorized?
+    solution: |
+      A base model that memorized its training data looks flawless there, so a meta-model trained on those predictions would give it the most weight, exactly the wrong lesson. Out-of-fold predictions, made by models that didn't train on those rows, show how each model really does on new data.
+
+      **Answer: (C) On their own training data, the models that overfit look best, so the meta-model would learn to trust overfitting**
+math:
+  - slug: m1-majority-vote
+    difficulty: easy
+    question: |
+      Three independent classifiers are each right with probability 0.8. What is the probability that their majority vote is right?
+    choices: [0.8, 0.85, 0.896, 0.96]
+    answer: C
+    verify: '+(product([0, 1], [0, 1], [0, 1]).filter((v) => sum(v) >= 2).map((v) => v.reduce((p, x) => p * (x ? 0.8 : 0.2), 1)).reduce((a, b) => a + b, 0)).toFixed(3)'
+    mistakes:
+      A: 'That is one classifier alone. The vote is right whenever at least two are.'
+      B: 'Compute the cases: exactly two right, plus all three right.'
+      D: 'That is $1 - 0.2^2$. Count the ways at least two of three are right.'
+    hint: |
+      The vote is right if exactly 2 are right or all 3 are right.
+    hint2: |
+      Exactly 2 right: $3 \times 0.8^2 \times 0.2$. All 3: $0.8^3$.
+    solution: |
+      $$3 \times 0.8^2 \times 0.2 + 0.8^3 = 0.384 + 0.512 = 0.896$$
+
+      **Answer: (C) 0.896**
+  - slug: m2-first-boost
+    difficulty: easy
+    question: |
+      Gradient boosting starts by predicting 6 for a house whose true value is 10. The first tree predicts the residual exactly, and the learning rate is 0.5. What is the new prediction?
+    choices: [6, 8, 9, 10]
+    answer: B
+    verify: '6 + 0.5 * (10 - 6)'
+    mistakes:
+      A: 'The first tree adds a correction, so the prediction changes.'
+      C: 'That is after two rounds.'
+      D: 'That adds the whole residual. The learning rate halves it.'
+    hint: |
+      The residual is $10 - 6$. Add half of it.
+    solution: |
+      The residual is 4, and the ensemble adds $0.5 \times 4 = 2$:
+
+      $$6 + 2 = 8$$
+
+      **Answer: (B) 8**
+  - slug: m3-three-rounds
+    difficulty: medium
+    question: |
+      Continuing the example, each round's tree predicts the current residual exactly, and the learning rate stays 0.5. Starting from 6 with a target of 10, what is the prediction after three rounds?
+    choices: [8.5, 9, 9.5, 10]
+    answer: C
+    verify: '(() => { let p = 6; for (let i = 0; i < 3; i++) p += 0.5 * (10 - p); return p; })()'
+    mistakes:
+      A: 'Each round closes half of the remaining gap, not a fixed amount.'
+      B: 'That is after two rounds. Do one more.'
+      D: 'Each round only closes half the gap, so the prediction gets close to 10 but never reaches it.'
+    hint: |
+      Round 1 gives 8, round 2 closes half of the remaining gap of 2.
+    solution: |
+      Round 1: $6 + 2 = 8$. Round 2: $8 + 1 = 9$. Round 3: $9 + 0.5 = 9.5$.
+
+      **Answer: (C) 9.5**
+  - slug: m4-average-variance
+    difficulty: medium
+    question: |
+      Four models make independent errors, each with variance 8. What is the variance of the error of their average?
+    choices: [2, 4, 8, 32]
+    answer: A
+    verify: '8 / 4'
+    mistakes:
+      B: 'That divides by 2. Averaging $n$ independent models divides the variance by $n$.'
+      C: 'That is one model. Averaging reduces it.'
+      D: 'That adds the variances. The average divides them.'
+    hint: |
+      The variance of an average of $n$ independent values is $\frac{\sigma^2}{n}$.
+    solution: |
+      $$\frac{8}{4} = 2$$
+
+      **Answer: (A) 2**
+  - slug: m5-correlated-variance
+    difficulty: hard
+    question: |
+      Four models each have error variance 8, but their errors have correlation $\rho = 0.5$. The variance of their average is $\rho \sigma^2 + \frac{(1 - \rho) \sigma^2}{n}$. What is it?
+    choices: [1, 2, 4, 5]
+    answer: D
+    verify: '0.5 * 8 + (1 - 0.5) * 8 / 4'
+    mistakes:
+      A: 'That is only the second part. Add $\rho \sigma^2 = 4$.'
+      B: 'That treats the errors as independent. The correlation adds a part that does not shrink.'
+      C: 'That is only the first part. Add $\frac{0.5 \times 8}{4} = 1$.'
+    hint: |
+      First part: $0.5 \times 8$. Second part: $\frac{0.5 \times 8}{4}$.
+    solution: |
+      $$0.5 \times 8 + \frac{0.5 \times 8}{4} = 4 + 1 = 5$$
+
+      Independent models would give 2. The correlation keeps most of the variance.
+
+      **Answer: (D) 5**
+  - slug: m6-out-of-bag-chance
+    difficulty: hard
+    question: |
+      A bootstrap sample of size 4 is drawn with replacement from 4 examples. What is the probability that one particular example is never picked?
+    choices: ['$\frac{1}{4}$', '$\frac{81}{256}$', '$\frac{175}{256}$', '$\frac{3}{4}$']
+    answer: B
+    verify: 'fraction(product(range(1, 4), range(1, 4), range(1, 4), range(1, 4)).filter((s) => !s.includes(1)).length, 4 ** 4)'
+    mistakes:
+      A: 'That is the chance of picking it on a single draw. It must be avoided on all 4 draws.'
+      C: 'That is the chance it is picked at least once.'
+      D: 'That is the chance of missing it on a single draw. It must be missed on all 4.'
+    hint: |
+      On each draw, the chance of missing it is $\frac{3}{4}$. There are 4 independent draws.
+    solution: |
+      $$\left(\frac{3}{4}\right)^4 = \frac{81}{256} \approx 0.32$$
+
+      For large samples, this approaches $\frac{1}{e} \approx 0.37$.
+
+      **Answer: (B) $\frac{81}{256}$**
+deep:
+  - slug: d1-more-trees
+    difficulty: medium
+    question: |
+      A random forest with 50 trees scores 86% on validation data. With 500 trees, it scores 86.3%. A teammate wants to try 50,000. What should you expect?
+    choices: ['Much better accuracy, since more trees always help a lot', 'Little or no further gain, since the remaining error comes from correlation between trees and from bias that averaging cannot remove, and the model gets slower', 'Severe overfitting', 'The forest will stop working']
+    answer: B
+    mistakes:
+      A: 'The gain from 50 to 500 trees was already tiny. The curve has leveled off.'
+      C: 'Adding trees to a random forest does not cause overfitting. It only stops helping.'
+      D: 'It will work, only more slowly.'
+    hint: |
+      Look at the formula $\rho \sigma^2 + \frac{(1 - \rho)\sigma^2}{n}$. Which part do more trees shrink?
+    solution: |
+      More trees shrink only the part of the variance that comes from independent errors, and after a few hundred trees that part is tiny. Correlated errors and bias remain. So 50,000 trees would cost 100 times more to run for essentially no gain. Better features or a different model would help more.
+
+      **Answer: (B) Little or no further gain, since the remaining error comes from correlation between trees and from bias that averaging cannot remove, and the model gets slower**
+  - slug: d2-identical-members
+    difficulty: medium
+    question: |
+      A team trains the same neural network five times with the same random seed and the same data, then averages the five. The ensemble scores exactly the same as one model. Why?
+    choices: ['Neural networks cannot be ensembled', 'Five is too few models', 'The averaging code must be wrong', 'With the same seed and data, the five networks are identical, so they make identical mistakes and nothing cancels']
+    answer: D
+    mistakes:
+      A: 'Ensembles of networks are common and effective.'
+      B: 'Even two different models usually help a little. These are not different.'
+      C: 'The averaging is fine. There is nothing different to average.'
+    hint: |
+      What makes two training runs of a network different from each other?
+    solution: |
+      Ensembles need diversity. Identical seeds give identical starting weights and identical batches, so the five runs produce the same network. Using different seeds, data samples, or architectures makes members disagree, and their average then beats a single model.
+
+      **Answer: (D) With the same seed and data, the five networks are identical, so they make identical mistakes and nothing cancels**
+  - slug: d3-boosting-noise
+    difficulty: hard
+    question: |
+      A dataset has about 15% wrong labels. AdaBoost, which increases the weight of misclassified examples each round, keeps improving on training data while validation accuracy falls. What is happening?
+    choices: ['Boosting keeps increasing the weight of mislabeled examples it can never fit honestly, so later models chase the noise', 'The learning rate is too small', 'The trees are too shallow to learn anything', 'Validation data cannot be used with boosting']
+    answer: A
+    mistakes:
+      B: 'A small learning rate slows overfitting. It does not cause it.'
+      C: 'They learn enough to fit the training data better and better.'
+      D: 'Validation data is how you catch this problem.'
+    hint: |
+      Which examples does AdaBoost keep getting wrong, and what does it do with them?
+    solution: |
+      Mislabeled examples contradict the real pattern, so they stay "wrong" round after round, and AdaBoost keeps raising their weight until later models bend to fit them. That learns the noise. Gradient boosting with a robust loss, a small learning rate, subsampling, and early stopping is much more tolerant of noisy labels.
+
+      **Answer: (A) Boosting keeps increasing the weight of mislabeled examples it can never fit honestly, so later models chase the noise**
+  - slug: d4-competition-ensemble
+    difficulty: hard
+    question: |
+      A team wins a data science competition with an ensemble of 30 different models. The product team wants it in a mobile app that must respond in 50 milliseconds. What is the most sensible plan?
+    choices: ['Ship all 30 models as they are', 'Ship only the worst model, since it is the smallest', 'Measure the accuracy-versus-speed trade-off, and consider a few strong models or a single model distilled from the ensemble', 'Never use ensembles in apps']
+    answer: C
+    mistakes:
+      A: 'Thirty models will likely be far too slow and large for a phone.'
+      B: 'The worst model is not necessarily small, and accuracy matters too.'
+      D: 'Small ensembles are used in apps all the time.'
+    hint: |
+      A competition rewards the last 0.1% of accuracy. What does a product reward?
+    solution: |
+      Competitions reward tiny accuracy gains at any cost, while products must balance accuracy against speed, memory, and maintenance. Often one or two strong models get nearly all the accuracy. Distillation, training a single small model to imitate the ensemble, can keep much of the gain while meeting the time limit. Measure each option on the real device.
+
+      **Answer: (C) Measure the accuracy-versus-speed trade-off, and consider a few strong models or a single model distilled from the ensemble**
+  - slug: d5-id-importance
+    difficulty: medium
+    question: |
+      A gradient-boosting model's top feature, by importance, is "customer ID number." What should you suspect?
+    choices: ['The model is memorizing individual customers or picking up how IDs were assigned, which will not carry over to new customers', 'Customer IDs are the best predictor of behavior', 'Feature importance is always meaningless', 'The model needs more trees']
+    answer: A
+    mistakes:
+      B: 'An ID is an arbitrary label. Any pattern in it is likely an artifact or a leak.'
+      C: 'Importance scores have limits, but here it points to a real problem.'
+      D: 'More trees would let it memorize the IDs even better.'
+    hint: |
+      Does a customer's ID number cause anything? What could it be correlated with by accident?
+    solution: |
+      IDs carry no real meaning, but they may encode signup date, region, or even the label if IDs were assigned after an event. A powerful model will exploit that. Remove ID-like features, check how IDs were created, and split data by customer or by time so the model cannot memorize individuals.
+
+      **Answer: (A) The model is memorizing individual customers or picking up how IDs were assigned, which will not carry over to new customers**
+  - slug: d6-limits-of-averaging
+    kind: open
+    difficulty: hard
+    question: |
+      Explain why averaging many models reduces error, and why it eventually stops helping. Use the formula for the variance of an average of correlated models.
+    hint: |
+      Look at the two parts of $\rho \sigma^2 + \frac{(1 - \rho)\sigma^2}{n}$, and remember there is also bias.
+    keyPoints:
+      - 'Independent errors cancel when averaged, so the variance of the average shrinks like $\frac{\sigma^2}{n}$.'
+      - 'Correlated errors do not cancel: the part $\rho \sigma^2$ stays no matter how many models you add.'
+      - 'Averaging does not remove bias, since models that are all wrong in the same direction stay wrong on average.'
+      - 'So the best ensembles use diverse members, and returns diminish quickly once $n$ is large.'
+    solution: |
+      **A model answer.** Each model's error is partly shared and partly its own random noise. The random parts point in different directions for different models, so averaging $n$ of them shrinks that part to $\frac{(1 - \rho)\sigma^2}{n}$. The shared part, $\rho \sigma^2$, is the same mistake every member makes, and averaging identical mistakes leaves them unchanged. Bias is similar: if every model systematically underestimates large houses, so does their average. That is why random forests decorrelate their trees with random features, why ensembles of different model types often beat ensembles of one type, and why gains flatten out after a few hundred trees.
+  - slug: d7-forest-or-boost
+    kind: open
+    difficulty: medium
+    question: |
+      Your random forest and your gradient-boosted model have the same validation score. Which would you deploy? Discuss what else you would consider besides that one score.
+    hint: |
+      Think about stability, tuning, speed, size, calibration, and how each might behave as data changes.
+    keyPoints:
+      - 'Check whether the tie is real, with cross-validation or confidence intervals, and look at other metrics that matter, such as recall or calibration.'
+      - 'Practical costs: prediction speed, model size, and memory on the deployment hardware.'
+      - 'Robustness: random forests need little tuning and are stable, while boosting is more sensitive to settings and can overfit when retrained.'
+      - 'Maintenance and behavior over time, such as how each degrades on newer data, which a time-based validation can reveal.'
+    solution: |
+      **A model answer.** First, I would check that the tie is real by running cross-validation and comparing several metrics, such as precision, recall, and calibration, not only the headline score. Then I would compare practical costs: how fast each predicts and how much memory it needs where it will run. Boosted models often reach the same accuracy with fewer, smaller trees, so they may be faster. Next, robustness: random forests are hard to break and need little tuning, while boosting depends more on its learning rate, depth, and number of rounds, which matters every time the model is retrained. Finally, I would test both on the most recent data to see which degrades less over time. If they still tie, I would pick the simpler, more stable one to maintain.
