@@ -2,6 +2,7 @@
 import 'katex/dist/katex.min.css';
 import Base from '../../../../layouts/Base.astro';
 import Problem from '../../../../components/Problem.astro';
+import LessonVideos from '../../../../components/LessonVideos.astro';
 import { getLessons, getProblems, getUnits } from '../../../../lib/content';
 import { practiceData } from '../../../../lib/practice-data';
 import { href, langParam, locales, t } from '../../../../i18n/config';
@@ -36,6 +37,7 @@ const tryIt = (await getProblems(lang, unit.slug)).filter((problem) => problem.l
     <a href={href(lang, `pathway/${unit.slug}/`)}>{unit.title}</a>{' '}&middot; {text.position(index + 1, lessons.length)} &middot; {text.readTime(lesson.minutes)}
   </p>
   <h1>{lesson.title}</h1>
+  <LessonVideos lang={lang} unit={unit.slug} lesson={lesson.slug} />
   <div class="prose" set:html={lesson.html} />
   <div data-lesson-end data-unit={unit.slug} data-lesson={lesson.slug}></div>
 

@@ -107,6 +107,28 @@ The outcomes with a total of at least 10 are (4,6), (5,5), (6,4), (5,6), (6,5), 
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+Two fair dice are rolled, and you're told that their sum is 8. What is the probability that both dice show even numbers?
+
+<details class="check"><summary>Show a hint</summary>
+
+List only the outcomes with a sum of 8.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+The outcomes with sum 8 are (2, 6), (3, 5), (4, 4), (5, 3) and (6, 2). Of these 5, three have both numbers even.
+
+**Answer:** $\frac{3}{5}$
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

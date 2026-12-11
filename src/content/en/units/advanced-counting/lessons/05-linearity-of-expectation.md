@@ -123,6 +123,28 @@ Each face shows up with a chance of $1 - \frac{25}{36} = \frac{11}{36}$. Six fac
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+Ten people sit in a circle, and each flips a fair coin. On average, how many pairs of neighbors both flip heads?
+
+<details class="check"><summary>Show a hint</summary>
+
+How many neighboring pairs does a circle of 10 have?
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+A circle of 10 has 10 neighboring pairs. Each pair is both heads with probability $\frac{1}{4}$. By linearity, the expected number is $10 \times \frac{1}{4} = \frac{5}{2}$.
+
+**Answer:** $\frac{5}{2}$
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

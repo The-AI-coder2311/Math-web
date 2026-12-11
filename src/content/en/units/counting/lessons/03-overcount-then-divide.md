@@ -111,6 +111,30 @@ There are $\frac{8 \times 7 \times 6 \times 5}{4 \times 3 \times 2 \times 1} = 7
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+Five couples meet at a party. Everyone shakes hands with everyone else except their own partner. How many handshakes are there?
+
+<details class="check"><summary>Show a hint</summary>
+
+Count all possible handshakes among 10 people first, then take some away.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+If all 10 people shook hands with everyone, each person would shake 9 hands, making $\frac{10 \times 9}{2} = 45$ handshakes (dividing by 2 because each handshake was counted twice).
+
+The 5 couples don't shake hands, so subtract 5: $45 - 5 = 40$.
+
+**Answer:** 40
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

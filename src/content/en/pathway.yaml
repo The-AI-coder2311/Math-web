@@ -93,8 +93,8 @@ levels:
         title: Level 3 Mixed Review
         blurb: Problems from all of Level 3, shuffled together. Real contests don't tell you the topic, so you have to work it out.
         review: true
-  - title: "Level 4: Toward the AMC 12"
-    blurb: High school math used in contest style. These units are planned for later.
+  - title: "Level 4: The AMC 12 and the AIME"
+    blurb: High school math in contest style, for the AMC 12 and the AIME. Finish Level 3 first. These units end with two AIME practice exams, where every answer is a whole number from 0 to 999.
     contest: AMC 12
     difficulty: Expert
     competitions: [AMC 12]

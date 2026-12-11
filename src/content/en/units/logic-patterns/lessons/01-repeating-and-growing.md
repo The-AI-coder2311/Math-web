@@ -107,6 +107,28 @@ Since $50 = 6 \times 8 + 2$, it's the 2nd digit of the cycle, which is 4.
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+The decimal for $\frac{1}{7}$ is $0.142857142857\ldots$, with the block 142857 repeating forever. What is the 100th digit after the decimal point?
+
+<details class="check"><summary>Show a hint</summary>
+
+The pattern repeats every 6 digits. Find the remainder when 100 is divided by 6.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+The block of 6 digits repeats, so the 100th digit matches the digit whose position has the same remainder when divided by 6. Since $100 = 6 \times 16 + 4$, the 100th digit matches the 4th digit, which is 8.
+
+**Answer:** 8
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

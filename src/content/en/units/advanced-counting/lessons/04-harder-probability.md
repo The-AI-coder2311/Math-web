@@ -114,6 +114,30 @@ It's $\frac{k}{n} = \frac{1}{4}$.
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+Three different numbers are chosen at random from 1 to 10. What is the probability that they can be arranged to form an arithmetic sequence?
+
+<details class="check"><summary>Show a hint</summary>
+
+Count triples by their common difference.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+There are $\binom{10}{3} = 120$ ways to choose. For an arithmetic triple $a, a + d, a + 2d$ with $a + 2d \le 10$: $d = 1$ gives 8 triples, $d = 2$ gives 6, $d = 3$ gives 4, and $d = 4$ gives 2. That's 20 triples.
+
+The probability is $\frac{20}{120} = \frac{1}{6}$.
+
+**Answer:** $\frac{1}{6}$
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

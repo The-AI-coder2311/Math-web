@@ -124,6 +124,28 @@ Undo day 2: $3 + 2 = 5$, and doubling gives 10. Undo day 1: $10 + 2 = 12$, and d
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+I think of a number. I double it, subtract 5, and multiply the result by 3. I end up with 39. What was my number?
+
+<details class="check"><summary>Show a hint</summary>
+
+Undo each step in reverse order.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+Undo the steps backward. Before multiplying by 3, the number was $39 \div 3 = 13$. Before subtracting 5, it was $13 + 5 = 18$. Before doubling, it was $18 \div 2 = 9$.
+
+**Answer:** 9
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

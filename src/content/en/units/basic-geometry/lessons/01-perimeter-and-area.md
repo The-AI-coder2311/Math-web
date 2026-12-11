@@ -98,6 +98,30 @@ The two sides add up to 15, so the pairs are 1 and 14, 2 and 13, up to 7 and 8. 
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+A rectangle has a perimeter of 30. Its length is 3 more than twice its width. What is its area?
+
+<details class="check"><summary>Show a hint</summary>
+
+Length plus width is half the perimeter.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+Length plus width is $\frac{30}{2} = 15$. Write the width as $w$, so the length is $2w + 3$. Then $w + 2w + 3 = 15$, so $3w = 12$ and $w = 4$. The length is 11.
+
+The area is $4 \times 11 = 44$.
+
+**Answer:** 44
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

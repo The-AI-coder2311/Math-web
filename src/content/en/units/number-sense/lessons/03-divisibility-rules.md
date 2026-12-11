@@ -118,6 +118,31 @@ The alternating sum is $3 - d + 1 - 6 = -2 - d$. For this to be a multiple of 11
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+The four-digit number $3A6B$ is divisible by both 5 and 9, where $A$ and $B$ are digits. How many such numbers are there?
+
+<details class="check"><summary>Show a hint</summary>
+
+Divisible by 5 means the last digit is 0 or 5. Divisible by 9 means the digits add to a multiple of 9.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+For 5, $B$ is 0 or 5. For 9, the digit sum $3 + A + 6 + B = 9 + A + B$ must be a multiple of 9, so $A + B$ is 0, 9 or 18.
+
+- $B = 0$: $A$ is 0 or 9, giving 3060 and 3960.
+- $B = 5$: $A = 4$, giving 3465.
+
+**Answer:** 3
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

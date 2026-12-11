@@ -103,6 +103,30 @@ We need the perfect squares up to 200. Since $14 \times 14 = 196$ and $15 \times
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+What is the smallest number greater than 1 that leaves a remainder of 1 when divided by 2, by 3, by 4, by 5 and by 6?
+
+<details class="check"><summary>Show a hint</summary>
+
+If $n$ leaves remainder 1 each time, what can you say about $n - 1$?
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+If $n$ leaves remainder 1 when divided by each of these, then $n - 1$ is divisible by all of them. The smallest positive number divisible by 2, 3, 4, 5 and 6 is their least common multiple, 60.
+
+So $n = 61$.
+
+**Answer:** 61
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

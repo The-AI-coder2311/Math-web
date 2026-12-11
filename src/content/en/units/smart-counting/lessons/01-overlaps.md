@@ -112,6 +112,30 @@ At least one divides $15 + 10 + 6 - 5 - 3 - 2 + 1 = 22$ of them. So $30 - 22 = 8
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+How many whole numbers from 1 to 100 are divisible by 2, 3 or 5?
+
+<details class="check"><summary>Show a hint</summary>
+
+Use a three-circle Venn diagram: add the singles, subtract the pairs, add back the triple.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+Multiples of 2, 3 and 5: 50, 33 and 20. Multiples of 6, 10 and 15 (counted twice): 16, 10 and 6. Multiples of 30 (added three times, then removed three times): 3.
+
+$$50 + 33 + 20 - 16 - 10 - 6 + 3 = 74$$
+
+**Answer:** 74
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

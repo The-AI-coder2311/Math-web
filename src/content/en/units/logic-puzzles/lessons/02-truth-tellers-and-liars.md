@@ -123,6 +123,32 @@ The answer always names the wrong door. So take the right door.
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+On an island, knights always tell the truth and knaves always lie. Five islanders stand together, and each one says, "Exactly two of us are knights." How many of them are knights?
+
+<details class="check"><summary>Show a hint</summary>
+
+Everyone said the same thing. Could the statement be true?
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+All five said the same thing, so either all five statements are true or all five are false.
+
+If the statement were true, all five would be knights, but then there would be 5 knights, not 2. That's a contradiction.
+
+So the statement is false and all five are knaves. That checks out: there are 0 knights, not 2, so each knave is lying.
+
+**Answer:** 0
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

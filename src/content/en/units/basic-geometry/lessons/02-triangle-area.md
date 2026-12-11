@@ -98,6 +98,30 @@ There are 7 boxes in a total of 35, so each box holds 5. Triangle $ABD$ fills 2 
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+Square $ABCD$ has side length 8. Point $E$ is the midpoint of side $BC$. What is the area of triangle $AED$?
+
+<details class="check"><summary>Show a hint</summary>
+
+Use $AD$ as the base. What is the height from $E$?
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+Take $AD$ as the base, with length 8. Point $E$ is on the opposite side of the square, so its distance from $AD$ is the full side length, 8.
+
+The area is $\frac{1}{2} \times 8 \times 8 = 32$, exactly half the square. It doesn't even matter where $E$ is on side $BC$.
+
+**Answer:** 32
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

@@ -118,6 +118,30 @@ $50 = 8 \times 6 + 2$, so it matches position 2. The remainder is 1.
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+A sequence starts $a_1 = 1$ and $a_2 = 2$, and each later term is the previous term divided by the one before it: $a_n = \frac{a_{n-1}}{a_{n-2}}$. What is $a_{2026}$?
+
+<details class="check"><summary>Show a hint</summary>
+
+Write out the first eight or so terms and look for a repeat.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+The terms are $1, 2, 2, 1, \frac{1}{2}, \frac{1}{2}, 1, 2, \ldots$ After 6 terms, the first two values come back, so the sequence repeats every 6 terms.
+
+Since $2026 = 6 \times 337 + 4$, $a_{2026} = a_4 = 1$.
+
+**Answer:** 1
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

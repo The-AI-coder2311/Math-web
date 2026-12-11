@@ -142,6 +142,30 @@ Let Ned be $n$. Back then, Ned was $2n - 30$. So $30 = 3(2n - 30)$, which gives 
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+Ana is 3 times as old as Ben. In 10 years, Ana will be twice as old as Ben. How old is Ana now?
+
+<details class="check"><summary>Show a hint</summary>
+
+Let Ben be $b$ years old now. Write both ages 10 years from now.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+Now: Ben is $b$ and Ana is $3b$. In 10 years: Ben is $b + 10$ and Ana is $3b + 10$. So $3b + 10 = 2(b + 10) = 2b + 20$, which gives $b = 10$.
+
+Ana is $3 \times 10 = 30$.
+
+**Answer:** 30
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

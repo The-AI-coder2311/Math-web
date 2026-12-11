@@ -122,6 +122,28 @@ $PA = PB + PC = 4 + 7 = 11$.
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+Chords $AB$ and $CD$ of a circle cross at point $P$. If $AP = 4$, $PB = 9$ and $CP = 3$, how long is chord $CD$?
+
+<details class="check"><summary>Show a hint</summary>
+
+For crossing chords, $AP \times PB = CP \times PD$.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+By the power of a point, $4 \times 9 = 3 \times PD$, so $PD = 12$. Then $CD = 3 + 12 = 15$.
+
+**Answer:** 15
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

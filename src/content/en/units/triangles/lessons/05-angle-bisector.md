@@ -118,6 +118,30 @@ Here, $BD = 3$, so $\frac{AI}{ID} = \frac{4}{3}$. The shortcut agrees: $\frac{4 
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+In triangle $ABC$, $AB = 6$, $AC = 9$ and $BC = 10$. The bisector of angle $A$ meets $BC$ at $D$. What is $BD$?
+
+<details class="check"><summary>Show a hint</summary>
+
+The bisector splits $BC$ in the ratio $AB : AC$.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+By the Angle Bisector Theorem, $\frac{BD}{DC} = \frac{6}{9} = \frac{2}{3}$. So $BC$ splits into 5 equal parts, with $BD$ getting 2 of them:
+
+$$BD = \frac{2}{5} \times 10 = 4$$
+
+**Answer:** 4
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

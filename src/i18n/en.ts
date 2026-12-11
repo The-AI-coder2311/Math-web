@@ -45,7 +45,7 @@ export const en = {
   },
   pathway: {
     title: 'Learning Pathway',
-    description: 'Lessons that start from zero and get harder one level at a time, from your first math competition toward the AMC 10 and beyond.',
+    description: 'Lessons that start from zero and get harder one level at a time, from your first math competition to the AMC 10, the AMC 12 and the AIME.',
     intro:
       'Start at Level 1 and work through the units in order, at your own pace. Each one has a lesson and practice problems with hints and full solutions. Each level is harder than the one before it, so there is always a next step.',
     comingSoon: 'Coming soon',
@@ -188,6 +188,14 @@ export const en = {
     navLabel: 'Lessons in this unit',
     tryItTitle: 'Try it now',
     tryItIntro: 'These problems use the idea from this lesson. They count toward your practice progress.',
+    videoTitle: 'Watch a video',
+    videoIntro: 'Prefer to watch first? This video teaches the same idea. Pause it and try the examples yourself.',
+    videoIntroMany: 'Prefer to watch first? These videos teach the same idea. Pause them and try the examples yourself.',
+    videoPlay: (title: string) => `Play the video: ${title}`,
+    videoBy: (channel: string, length?: string) => (length ? `${channel}, ${length}` : channel),
+    videoPrivacy: 'The video loads from YouTube only after you press play.',
+    videoOnYouTube: 'Watch on YouTube',
+    videoInEnglish: '',
   },
   practice: {
     title: (unit: string) => `${unit}: Practice`,
@@ -239,7 +247,7 @@ export const en = {
   },
   contests: {
     title: 'Practice Contests',
-    description: 'Free, original practice contests in the style of the AMC 8 and AMC 10, with an optional timer, real scoring, and links back to lessons.',
+    description: 'Free, original practice contests in the style of the AMC 8, AMC 10 and AIME, with an optional timer, real scoring, and links back to lessons.',
     intro:
       'These contests mix topics, as real ones do, and they get harder as you go. They are original practice, not official contests. Everything stays on your device.',
     questions: (n: number) => `${n} questions`,
@@ -264,6 +272,11 @@ export const en = {
     timeUp: "Time is up. On the real contest, you'd stop here. You can still finish this one.",
     questionLabel: (n: number) => `Question ${n}`,
     chooseAnswer: (n: number) => `Choose an answer for question ${n}`,
+    aimeNote: 'This is an AIME-style contest. There are no answer choices: every answer is a whole number from 0 to 999. Type the number, or leave the box empty to skip.',
+    aimeLabel: (n: number) => `Your answer to question ${n}, a whole number from 0 to 999`,
+    aimeInvalid: 'Answers are whole numbers from 0 to 999.',
+    aimeGuide: 'How the AIME works, and how to get ready for it',
+    sheetAimeIntro: 'Print one sheet for each student. Write each answer as three digits in the boxes, like 007 or 042, or leave the boxes empty.',
     leaveBlank: 'Leave blank',
     finish: 'Finish and see my score',
     finishConfirm: 'Finish the contest? You still have blank questions.',
@@ -416,6 +429,7 @@ export const en = {
     note: 'These pages are public, so a student could find them. Please share the worksheets rather than these links.',
     contestsTitle: 'Practice contests',
     questions: (n: number) => `${n} problems`,
+    aimeBlank: 'Answer (a whole number from 0 to 999): ________',
     pageTitle: (title: string) => `${title}: Worksheet and Answer Key`,
     worksheet: 'Worksheet',
     andKey: 'and Answer Key',

@@ -124,6 +124,28 @@ The area is 6. The boundary has $4 + 3 + 1 = 8$ points. So $6 = I + 4 - 1$, and 
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+Find the area of the quadrilateral with corners $(0, 0)$, $(6, 1)$, $(5, 6)$ and $(1, 4)$, in that order.
+
+<details class="check"><summary>Show a hint</summary>
+
+Use the shoelace formula.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+Shoelace: $0 \times 1 - 6 \times 0 = 0$, then $6 \times 6 - 5 \times 1 = 31$, then $5 \times 4 - 1 \times 6 = 14$, then $1 \times 0 - 0 \times 4 = 0$. The total is 45, and the area is half of that.
+
+**Answer:** $\frac{45}{2}$
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

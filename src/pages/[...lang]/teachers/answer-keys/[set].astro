@@ -22,7 +22,7 @@ const all = t(lang);
 const text = all.keys;
 const sets = all.sets;
 const heading = text.pageTitle(key.title);
-const problems: { question: string; choices: string[]; answer: string; solution: string; another?: string }[] =
+const problems: { question: string; choices?: string[]; answer: string | number; solution: string; another?: string }[] =
   key.kind === 'unit' ? await getProblems(lang, key.slug) : await getContestProblems(lang, key.slug);
 const studentPath = key.kind === 'unit' ? `pathway/${key.slug}/practice/` : `contests/${key.slug}/`;
 ---
@@ -43,9 +43,13 @@ const studentPath = key.kind === 'unit' ? `pathway/${key.slug}/practice/` : `con
     {problems.map((problem) => (
       <li>
         <div class="prose" set:html={problem.question} />
-        <ol class="sheet-choices" type="A">
-          {problem.choices.map((choice) => <li set:html={renderInline(choice)} />)}
-        </ol>
+        {problem.choices ? (
+          <ol class="sheet-choices" type="A">
+            {problem.choices.map((choice) => <li set:html={renderInline(choice)} />)}
+          </ol>
+        ) : (
+          <p class="sheet-aime-answer">{text.aimeBlank}</p>
+        )}
       </li>
     ))}
   </ol>
@@ -61,7 +65,7 @@ const studentPath = key.kind === 'unit' ? `pathway/${key.slug}/practice/` : `con
       <ol class="answer-list">
         {problems.map((problem, i) => (
           <li>
-            <strong>{text.answer(i + 1, problem.answer)}</strong>
+            <strong>{text.answer(i + 1, String(problem.answer))}</strong>
             <div class="prose" set:html={problem.solution} />
             {problem.another && (
               <>

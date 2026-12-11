@@ -101,6 +101,30 @@ The numbers up to 99 use $9 + 180 = 189$ digits. The numbers from 100 to 150 are
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+A two-digit number's digits add up to 11. Reversing its digits makes a number that is 27 less. What is the original number?
+
+<details class="check"><summary>Show a hint</summary>
+
+Write the number as $10a + b$. What is $(10a + b) - (10b + a)$?
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+With tens digit $a$ and ones digit $b$, the difference is $(10a + b) - (10b + a) = 9a - 9b = 9(a - b)$.
+
+So $9(a - b) = 27$, which means $a - b = 3$. Together with $a + b = 11$, that gives $a = 7$ and $b = 4$. The number is 74, and $74 - 47 = 27$.
+
+**Answer:** 74
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

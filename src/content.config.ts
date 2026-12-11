@@ -53,6 +53,17 @@ const problems = defineCollection({
   }),
 });
 
+// A video (or two) for each lesson: src/content/en/videos.yaml. Every language shows the English videos.
+const videos = defineCollection({
+  loader: glob({ pattern: '*/videos.yaml', base }),
+  schema: z.object({
+    lessons: z.record(
+      z.string(),
+      z.array(z.object({ id: z.string().regex(/^[\w-]{11}$/), title: z.string(), channel: z.string(), length: z.string().optional() })).min(1),
+    ),
+  }),
+});
+
 const pages = defineCollection({
   loader: glob({ pattern: '*/pages/*.md', base }),
   schema: z.object({ title: z.string(), description: z.string() }),
@@ -81,7 +92,8 @@ const contests = defineCollection({
   schema: z.object({
     title: z.string(),
     summary: z.string(),
-    style: z.enum(['AMC 8', 'AMC 10']),
+    // AIME contests have no answer choices: every answer is a whole number from 0 to 999.
+    style: z.enum(['AMC 8', 'AMC 10', 'AIME']),
     // The pathway level whose ideas the contest uses, so the pathway page can link to it.
     level: z.number().int().min(1),
     order: z.number(),
@@ -95,8 +107,9 @@ const contestProblems = defineCollection({
     order: z.number(),
     topic: z.string(),
     from: z.string(),
-    choices: z.array(text).length(5),
-    answer: z.enum(['A', 'B', 'C', 'D', 'E']),
+    // Left out in an AIME contest, where the answer is a whole number from 0 to 999.
+    choices: z.array(text).length(5).optional(),
+    answer: z.union([z.enum(['A', 'B', 'C', 'D', 'E']), z.number().int().min(0).max(999)]),
     verify: z.string(),
   }),
 });
@@ -270,6 +283,7 @@ export const collections = {
   lessons,
   problems,
   pages,
+  videos,
   problemSets,
   contests,
   contestProblems,

@@ -117,6 +117,30 @@ The quarter circle has an area of $\pi$, and the triangle has an area of 2. So t
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+A square has side length 4. At each corner, a quarter circle of radius 2 is drawn inside the square. What is the area of the part of the square outside all four quarter circles?
+
+<details class="check"><summary>Show a hint</summary>
+
+Four quarter circles of the same radius make one whole circle.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+The four quarter circles together make one circle of radius 2, with area $4\pi$. They don't overlap, since each reaches only to the midpoints of the sides.
+
+The remaining area is $16 - 4\pi$, about 3.43.
+
+**Answer:** $16 - 4\pi$
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

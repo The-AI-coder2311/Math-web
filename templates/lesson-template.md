@@ -1,7 +1,8 @@
 ---
 # Copy this file to src/content/en/units/<unit>/lessons/ and name it like 02-when-order-matters.md
 # <unit> must match a slug in src/content/en/pathway.yaml. The number at the start sets the lesson order.
-# A unit has 3 to 5 lessons. Each lesson teaches one idea in 900 to 1,500 words.
+# A unit has 3 to 5 lessons. Each lesson teaches one idea in 900 to 2,000 words.
+# Add a video for the lesson to src/content/en/videos.yaml. `npm run verify` checks that every lesson has one.
 # Never use the words "obviously", "clearly", "simply" or "just". `npm run verify` checks this.
 
 title: Your Lesson Title
@@ -50,6 +51,26 @@ The last example should look like a real mid-contest question.
 ## Going deeper
 
 Take the idea one step further: a harder worked problem, a new twist, or the reason a shortcut works. End with one more question, with its answer hidden in a details block like the one above.
+
+</section>
+
+<section data-box="challenge">
+
+## Challenge problem
+
+One harder, contest-level problem that uses the lesson's idea in a new way. Put a hint and a full solution in two details blocks, so students can try it first.
+
+<details class="check"><summary>Show a hint</summary>
+
+A short nudge.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+The full solution, ending with the answer in bold.
+
+</details>
 
 </section>
 

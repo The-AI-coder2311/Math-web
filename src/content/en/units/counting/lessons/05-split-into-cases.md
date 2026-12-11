@@ -109,6 +109,33 @@ A sum of 9 gives 18, 27, 36, 45, 54, 63, 72, 81, and 90, which is 9 numbers. A s
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+How many three-digit numbers have digits that add up to 5?
+
+<details class="check"><summary>Show a hint</summary>
+
+Split into cases by the first digit, which can be 1, 2, 3, 4 or 5.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+If the first digit is $a$, the other two digits add to $5 - a$. Two digits can add to $k$ in $k + 1$ ways (0 and $k$, 1 and $k - 1$, and so on).
+
+- First digit 1: the others add to 4, in 5 ways.
+- First digit 2: 4 ways. First digit 3: 3 ways. First digit 4: 2 ways. First digit 5: 1 way (500).
+
+Total: $5 + 4 + 3 + 2 + 1 = 15$.
+
+**Answer:** 15
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

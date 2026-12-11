@@ -132,6 +132,30 @@ The sum is $2(r + s) = 10$, and the product is $4rs = 12$. So it's $x^2 - 10x + 
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+Let $r$ and $s$ be the roots of $x^2 - 7x + 3 = 0$. Find $r^3 + s^3$.
+
+<details class="check"><summary>Show a hint</summary>
+
+Use $r^3 + s^3 = (r + s)^3 - 3rs(r + s)$.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+By Vieta, $r + s = 7$ and $rs = 3$. Then
+
+$$r^3 + s^3 = 7^3 - 3 \times 3 \times 7 = 343 - 63 = 280$$
+
+**Answer:** 280
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

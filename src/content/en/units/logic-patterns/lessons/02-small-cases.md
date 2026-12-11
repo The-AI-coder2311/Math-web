@@ -127,6 +127,30 @@ The 6th line adds 6 more regions, so $16 + 6 = 22$.
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+A diagonal of a polygon joins two corners that aren't next to each other. How many diagonals does a 12-sided polygon have?
+
+<details class="check"><summary>Show a hint</summary>
+
+Try a square (2 diagonals) and a pentagon (5 diagonals). How many diagonals start at each corner?
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+From each corner, you can draw a diagonal to every other corner except itself and its two neighbors: $12 - 3 = 9$ diagonals. With 12 corners, that's $12 \times 9 = 108$, but each diagonal was counted from both ends.
+
+So there are $\frac{108}{2} = 54$ diagonals. Check the formula on a square: $\frac{4 \times 1}{2} = 2$.
+
+**Answer:** 54
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

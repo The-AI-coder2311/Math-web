@@ -1,0 +1,549 @@
+# One or more videos for each lesson, shown in a "Watch a video" box near the top of the lesson.
+# Keys are unit/lesson, like counting/01-multiply-choices. `npm run verify` checks that every lesson has
+# a video and that every key here names a real lesson. Videos load only after the student presses play,
+# from youtube-nocookie.com, so nothing is sent to YouTube until then.
+# Every id was checked against YouTube when it was added. Check them again once a year, since videos can be removed.
+lessons:
+  advanced-counting/01-pascal-and-binomials:
+    - id: 'v9Evg2tBdRk'
+      title: 'Pascal''s triangle for binomial expansion | Algebra II | Khan Academy'
+      channel: 'Khan Academy'
+      length: '8:20'
+  advanced-counting/02-stars-and-bars:
+    - id: '40HxI6Uc00Q'
+      title: 'Introduction to Stars and Bars Counting Method'
+      channel: 'Mathispower4u'
+      length: '5:06'
+    - id: 'UTCScjoPymA'
+      title: 'Stars and Bars (and bagels) - Numberphile'
+      channel: 'Numberphile'
+      length: '16:12'
+  advanced-counting/03-counting-step-by-step:
+    - id: '3lmEqp8VhAU'
+      title: 'The Fundamental Counting Principle'
+      channel: 'The Organic Chemistry Tutor'
+      length: '9:06'
+  advanced-counting/04-harder-probability:
+    - id: 'HIutVuM3iF4'
+      title: 'Art of Problem Solving: Probability and Combinations Part 1'
+      channel: 'Art of Problem Solving'
+      length: '4:27'
+  advanced-counting/05-linearity-of-expectation:
+    - id: '0IJFBMIU6x4'
+      title: 'L05.11 Linearity of Expectations'
+      channel: 'MIT OpenCourseWare'
+      length: '3:59'
+  algebra-toolkit/01-difference-of-squares:
+    - id: 'HLNSouzygw0'
+      title: 'Difference of squares intro | Mathematics II | High School Math | Khan Academy'
+      channel: 'Khan Academy'
+      length: '4:53'
+  algebra-toolkit/02-perfect-squares:
+    - id: 'McDdEw_Fb5E'
+      title: 'Beautiful Visual Explanation of Completing the Square'
+      channel: 'Eddie Woo'
+      length: '3:34'
+  algebra-toolkit/03-quadratics-and-vieta:
+    - id: '3sOSIFLHz-s'
+      title: 'Art of Problem Solving: Vieta for Quadratics Part 1'
+      channel: 'Art of Problem Solving'
+      length: '9:16'
+  algebra-toolkit/04-add-one-and-telescoping:
+    - id: '0nN3H7w2LnI'
+      title: 'Art of Problem Solving: Simon''s Favorite Factoring Trick'
+      channel: 'Art of Problem Solving'
+      length: '7:55'
+    - id: 'yb2xPzx9HOg'
+      title: 'Art of Problem Solving: Telescoping Series and Products'
+      channel: 'Art of Problem Solving'
+      length: '2:31'
+  algebra-toolkit/05-am-gm-inequality:
+    - id: 'br05-gIAk2s'
+      title: 'Art of Problem Solving: The AM-GM Inequality'
+      channel: 'Art of Problem Solving'
+      length: '4:53'
+  basic-geometry/01-perimeter-and-area:
+    - id: 'LoaBd-sPzkU'
+      title: 'Perimeter and area: the basics | Perimeter, area, and volume | Geometry | Khan Academy'
+      channel: 'Khan Academy'
+      length: '8:25'
+  basic-geometry/02-triangle-area:
+    - id: '-ZPfB1uDjEw'
+      title: 'Finding the Area of a Triangle | A Step-By-Step Guide | Math with Mr. J'
+      channel: 'Math with Mr. J'
+      length: '7:35'
+  basic-geometry/03-angle-facts:
+    - id: 'H-E5rlpCVu4'
+      title: 'Angles formed by parallel lines and transversals | Geometry | Khan Academy'
+      channel: 'Khan Academy'
+      length: '7:07'
+  basic-geometry/04-split-or-subtract:
+    - id: 'z4Lat1uOQI4'
+      title: 'Finding the Area of a Composite Figure | Area of Composite Rectangles'
+      channel: 'Math with Mr. J'
+      length: '7:14'
+  basic-geometry/05-right-triangles:
+    - id: 'WqhlG3Vakw8'
+      title: 'Math Antics - The Pythagorean Theorem'
+      channel: 'mathantics'
+      length: '12:55'
+  circles-solids/01-circle-formulas:
+    - id: 'O-cawByg2aA'
+      title: 'Math Antics - Circles, Circumference And Area'
+      channel: 'mathantics'
+      length: '7:56'
+  circles-solids/02-shaded-regions:
+    - id: 'yw2cYaPb-Go'
+      title: 'Area of Shaded Region - Circles, Rectangles, Triangles, & Squares - Geometry'
+      channel: 'The Organic Chemistry Tutor'
+      length: '13:36'
+  circles-solids/03-sectors-and-probability:
+    - id: 'cvE7w1tFj7M'
+      title: 'Art of Problem Solving: Probability with Geometry Part 1'
+      channel: 'Art of Problem Solving'
+      length: '7:47'
+  circles-solids/04-boxes-and-3d:
+    - id: 'gL3HxBQyeg0'
+      title: 'Cylinder volume and surface area | Perimeter, area, and volume | Geometry | Khan Academy'
+      channel: 'Khan Academy'
+      length: '8:07'
+  complex-numbers/01-imaginary-unit:
+    - id: 'c-e-U3PtYO8'
+      title: 'Art of Problem Solving: Imaginary Numbers Introduction'
+      channel: 'Art of Problem Solving'
+      length: '7:06'
+  complex-numbers/02-complex-plane:
+    - id: 'liJ84pwfsRw'
+      title: 'Art of Problem Solving: Multiplying Complex Numbers'
+      channel: 'Art of Problem Solving'
+      length: '8:49'
+    - id: '8RasCV_Lggg'
+      title: 'Rectangular to polar form of complex number | Precalculus | Khan Academy'
+      channel: 'Khan Academy'
+      length: '12:16'
+  complex-numbers/03-roots-of-unity:
+    - id: 'm45ypgAZ734'
+      title: 'Roots of Unity (1 of 2: Evaluating the cube roots)'
+      channel: 'Eddie Woo'
+      length: '13:11'
+  coordinate-geometry/01-lines-and-slopes:
+    - id: 'R948Tsyq4vA'
+      title: 'Finding the slope of a line from its graph | Algebra I | Khan Academy'
+      channel: 'Khan Academy'
+      length: '4:40'
+  coordinate-geometry/02-distance-midpoints-circles:
+    - id: 'XmTrdTAM6VU'
+      title: 'Art of Problem Solving: The Distance Formula'
+      channel: 'Art of Problem Solving'
+      length: '6:10'
+  coordinate-geometry/03-areas-on-a-grid:
+    - id: '0KjG8Pg6LGk'
+      title: 'Gauss''s magic shoelace area formula and its calculus companion'
+      channel: 'Mathologer'
+      length: '14:29'
+  coordinate-geometry/04-geometry-with-coordinates:
+    - id: 'PXnAKcBipKM'
+      title: 'Coordinate Geometry, Basic Introduction, Practice Problems'
+      channel: 'The Organic Chemistry Tutor'
+      length: '33:02'
+  counting/01-multiply-choices:
+    - id: 'bD0Bcyz6I-A'
+      title: 'Art of Problem Solving: Counting with Multiplication Part 1'
+      channel: 'Art of Problem Solving'
+      length: '8:29'
+  counting/02-when-order-matters:
+    - id: 'ejbhqUi-7tY'
+      title: 'Art of Problem Solving: Counting Permutations'
+      channel: 'Art of Problem Solving'
+      length: '5:41'
+  counting/03-overcount-then-divide:
+    - id: 'T4dJ_GeKx1Y'
+      title: 'Art of Problem Solving: Counting with Combinations Part 1'
+      channel: 'Art of Problem Solving'
+      length: '7:40'
+  counting/04-count-the-opposite:
+    - id: 'tb9jwxr0HyU'
+      title: 'Art of Problem Solving: Complementary Counting Part 1'
+      channel: 'Art of Problem Solving'
+      length: '6:55'
+  counting/05-split-into-cases:
+    - id: 'HRjn9BcWHbA'
+      title: 'Art of Problem Solving: Casework Counting Part 1'
+      channel: 'Art of Problem Solving'
+      length: '13:06'
+  data-chance/01-the-total-trick:
+    - id: 'H7u0Zrra060'
+      title: 'How to Find the Mean | Math with Mr. J'
+      channel: 'Math with Mr. J'
+      length: '3:33'
+  data-chance/02-median-tables-graphs:
+    - id: 'B1HEzNTGeZ4'
+      title: 'Math Antics - Mean, Median and Mode'
+      channel: 'mathantics'
+      length: '11:04'
+  data-chance/03-multi-step-chance:
+    - id: 'xhbTncFVZl4'
+      title: 'Art of Problem Solving: Multiplying Probabilities Part 1'
+      channel: 'Art of Problem Solving'
+      length: '10:16'
+  data-chance/04-expected-value:
+    - id: 'g9wt7JUV9iA'
+      title: 'Art of Problem Solving: Expected Value Part 1'
+      channel: 'Art of Problem Solving'
+      length: '10:30'
+  data-chance/05-told-something:
+    - id: 'a7MJ4uF9GTQ'
+      title: 'Mini #99 - Conditional Probability'
+      channel: 'MATHCOUNTS Foundation'
+      length: '6:47'
+  equations-word-problems/01-solving-and-translating:
+    - id: 'mSg1mgCHmX0'
+      title: 'Art of Problem Solving: Word Problems Part 1'
+      channel: 'Art of Problem Solving'
+      length: '6:15'
+  equations-word-problems/02-age-and-number-stories:
+    - id: 'bAUT_Pux73w'
+      title: 'Age word problems 1 | Linear equations | Algebra I | Khan Academy'
+      channel: 'Khan Academy'
+      length: '7:14'
+  equations-word-problems/03-distance-rate-time:
+    - id: 'AOFTf1knIRM'
+      title: 'Art of Problem Solving: Rates Part 1'
+      channel: 'Art of Problem Solving'
+      length: '9:07'
+  equations-word-problems/04-two-unknowns:
+    - id: 'z1hz8-Kri1E'
+      title: 'Systems of equations word problems example 1 | Algebra I | Khan Academy'
+      channel: 'Khan Academy'
+      length: '5:51'
+  equations-word-problems/05-work-rates:
+    - id: '136-vII9AsM'
+      title: 'Art of Problem Solving: Rates Part 2 - Work Problems'
+      channel: 'Art of Problem Solving'
+      length: '6:30'
+  expected-value/01-expected-value-tools:
+    - id: 'ATAzRosRd9E'
+      title: 'Art of Problem Solving: Expected Value Part 2'
+      channel: 'Art of Problem Solving'
+      length: '6:22'
+  expected-value/02-states-and-recursion:
+    - id: '--mxW3jDlGk'
+      title: 'Counter-Intuitive Probability. Coin Flips To HH Versus HT Are Not The Same!'
+      channel: 'MindYourDecisions'
+      length: '10:20'
+  expected-value/03-geometric-probability:
+    - id: 'kF2N8PdFqck'
+      title: 'Art of Problem Solving: Probability with Geometry Part 2'
+      channel: 'Art of Problem Solving'
+      length: '9:11'
+  fractions-ratios/01-equal-groups:
+    - id: 'CA9XLJpQp3c'
+      title: 'Math Antics - Fractions Are Parts'
+      channel: 'mathantics'
+      length: '5:16'
+  fractions-ratios/02-ratios-as-boxes:
+    - id: 'z7aYEexTb7Q'
+      title: 'Art of Problem Solving: Ratios - Parts and Wholes'
+      channel: 'Art of Problem Solving'
+      length: '8:30'
+  fractions-ratios/03-rates-and-scaling:
+    - id: 'jC1K7fM91sE'
+      title: 'Rates and Unit Rates | Math with Mr. J'
+      channel: 'Math with Mr. J'
+      length: '5:07'
+  fractions-ratios/04-percents:
+    - id: 'JGxnd79DvOc'
+      title: 'Art of Problem Solving: Percent Introduction'
+      channel: 'Art of Problem Solving'
+      length: '8:15'
+  intro-probability/01-count-what-you-want:
+    - id: 'KzfWUEJjG18'
+      title: 'Math Antics - Basic Probability'
+      channel: 'mathantics'
+      length: '11:28'
+  intro-probability/02-list-the-real-outcomes:
+    - id: 'jRmBI39KflY'
+      title: 'Art of Problem Solving: Probability and Equally Likely Events'
+      channel: 'Art of Problem Solving'
+      length: '8:57'
+  intro-probability/03-trees-and-multiplying:
+    - id: 'SkidyDQuupA'
+      title: 'Introduction to Probability, Basic Overview - Sample Space, & Tree Diagrams'
+      channel: 'The Organic Chemistry Tutor'
+      length: '16:59'
+  intro-probability/04-one-minus:
+    - id: 'DGIPcpfx55Y'
+      title: 'Art of Problem Solving: Complementary Probability Part 1'
+      channel: 'Art of Problem Solving'
+      length: '6:57'
+  logarithms/01-what-is-a-log:
+    - id: 'gQNTwt-CQxQ'
+      title: 'Art of Problem Solving: Introducing Logarithms'
+      channel: 'Art of Problem Solving'
+      length: '3:23'
+    - id: 'Z5myJ8dg_rM'
+      title: 'Logarithms | Logarithms | Algebra II | Khan Academy'
+      channel: 'Khan Academy'
+      length: '7:02'
+  logarithms/02-log-rules:
+    - id: 'PupNgv49_WY'
+      title: 'Introduction to logarithm properties | Logarithms | Algebra II | Khan Academy'
+      channel: 'Khan Academy'
+      length: '9:15'
+  logarithms/03-log-equations:
+    - id: 'FBH3PH9Kncw'
+      title: 'Art of Problem Solving: Logarithm Problem Solving'
+      channel: 'Art of Problem Solving'
+      length: '5:40'
+  logic-patterns/01-repeating-and-growing:
+    - id: 'vV7C7bXm4VI'
+      title: 'Math Antics - Number Patterns'
+      channel: 'mathantics'
+      length: '13:53'
+  logic-patterns/02-small-cases:
+    - id: 'Ndc7IT-EW_4'
+      title: 'Art of Problem Solving: Find a Pattern'
+      channel: 'Art of Problem Solving'
+      length: '10:42'
+  logic-patterns/03-working-backwards:
+    - id: 'v34NqCbAA1c'
+      title: 'Working backward to solve problems - Maurice Ashley'
+      channel: 'TED-Ed'
+      length: '5:57'
+  logic-patterns/04-logic-tables-pigeonholes:
+    - id: 'c4zTuus5nN0'
+      title: 'Solve Logic Grid Puzzles: THE BASICS'
+      channel: 'Reckon Math'
+      length: '3:32'
+    - id: 'B2A2pGrDG8I'
+      title: 'What Is the Pigeonhole Principle?'
+      channel: 'Spanning Tree'
+      length: '8:23'
+  logic-puzzles/01-if-then-reasoning:
+    - id: 'TCBu8PD4Lls'
+      title: 'Converse, Inverse, & Contrapositive - Conditional & Biconditional Statements, Logic, Geometry'
+      channel: 'The Organic Chemistry Tutor'
+      length: '11:54'
+  logic-puzzles/02-truth-tellers-and-liars:
+    - id: 'jY6dvQUHIOs'
+      title: 'Logic Puzzles: Knights and Knaves'
+      channel: 'stoleemath'
+      length: '1:56'
+    - id: 'LKvjIsyYng8'
+      title: 'Can you solve the three gods riddle? - Alex Gendler'
+      channel: 'TED-Ed'
+      length: '4:54'
+  logic-puzzles/03-ordering-and-seating:
+    - id: 'OsJg8CeFUwY'
+      title: 'Introduction to Circular Arrangements'
+      channel: 'Eddie Woo'
+      length: '6:10'
+  modular-arithmetic/01-mod-notation:
+    - id: '6dZLq77gSGU'
+      title: 'What does a ≡ b (mod n) mean? Basic Modular Arithmetic, Congruence'
+      channel: 'blackpenredpen'
+      length: '5:45'
+  modular-arithmetic/02-giant-powers:
+    - id: '_gYUlvcnjs0'
+      title: 'Modular Exponentiation (Part 1)'
+      channel: 'Neso Academy'
+      length: '10:20'
+  modular-arithmetic/03-several-conditions:
+    - id: 'l9dXo5f3zDc'
+      title: 'Chinese Remainder Theorem and Cards - Numberphile'
+      channel: 'Numberphile'
+      length: '11:13'
+  modular-arithmetic/04-other-bases:
+    - id: 'sXxwr66Y79Y'
+      title: 'The binary number system'
+      channel: 'Khan Academy Computing'
+      length: '5:45'
+  modular-arithmetic/05-fermat-and-euler:
+    - id: '_9fbBSxhkuA'
+      title: 'Fermat’s HUGE little theorem, pseudoprimes and Futurama'
+      channel: 'Mathologer'
+      length: '18:40'
+  number-sense/01-place-value:
+    - id: 'T5Qf0qSSJFI'
+      title: 'Math Antics - Place Value'
+      channel: 'mathantics'
+      length: '9:26'
+  number-sense/02-mental-math:
+    - id: 'nTn9gVqRfKY'
+      title: 'Mental Math Tricks - Addition, Subtraction, Multiplication & Division!'
+      channel: 'The Organic Chemistry Tutor'
+      length: '21:42'
+  number-sense/03-divisibility-rules:
+    - id: 'Df9h5t64NlQ'
+      title: 'Divisibility tests for 2, 3, 4, 5, 6, 9, 10 | Factors and multiples | Pre-Algebra | Khan Academy'
+      channel: 'Khan Academy'
+      length: '6:33'
+  number-sense/04-factors-primes-leftovers:
+    - id: '5gBtzdM5M5k'
+      title: 'What are Prime Numbers? | Math with Mr. J'
+      channel: 'Math with Mr. J'
+      length: '4:46'
+  pigeonholes-invariants/01-pigeonhole-power:
+    - id: 'B2A2pGrDG8I'
+      title: 'What Is the Pigeonhole Principle?'
+      channel: 'Spanning Tree'
+      length: '8:23'
+  pigeonholes-invariants/02-parity-and-invariants:
+    - id: 'pjmfWmD8gyU'
+      title: 'What is invariance (in math competitions)?'
+      channel: 'Shefs of Problem Solving'
+      length: '9:10'
+  pigeonholes-invariants/03-winning-games:
+    - id: 'SUh8C387BVU'
+      title: 'The Game of Nim - a math game of strategy using matchsticks!'
+      channel: 'tecmath'
+      length: '9:28'
+  polynomials/01-remainder-and-factor:
+    - id: 'xBD2sbfmtB8'
+      title: 'Remainder & Factor Theorem (1 of 2: How do we calculate remainders without dividing?)'
+      channel: 'Eddie Woo'
+      length: '8:39'
+  polynomials/02-vieta-any-degree:
+    - id: '0QHnVMWQNfI'
+      title: 'Art of Problem Solving: Tackling Problems with Vieta'
+      channel: 'Art of Problem Solving'
+      length: '7:42'
+  polynomials/03-building-new-polynomials:
+    - id: 'YICe--DHI5U'
+      title: 'Vieta''s Formula'
+      channel: 'Prime Newtons'
+      length: '14:34'
+  primes-remainders/01-prime-factorization:
+    - id: 'ZKKDTfHcsG0'
+      title: 'Prime factorization | Factors and multiples | Pre-Algebra | Khan Academy'
+      channel: 'Khan Academy'
+      length: '4:09'
+  primes-remainders/02-counting-divisors:
+    - id: 'ldrjCgsJWgg'
+      title: 'How to find ALL the factors of ANY number... FAST! (by Prime Factorization) (different primes) Gr 8+'
+      channel: 'Let''s Do Math'
+      length: '5:44'
+  primes-remainders/03-gcf-and-lcm:
+    - id: 'WvZIakmy2pY'
+      title: 'Art of Problem Solving: Finding the Greatest Common Divisor'
+      channel: 'Art of Problem Solving'
+      length: '9:02'
+  primes-remainders/04-units-digits-and-remainders:
+    - id: 'cFIPQa-H0-0'
+      title: 'Cyclicity of Numbers (Part 1)'
+      channel: 'Neso Academy'
+      length: '7:12'
+  primes-remainders/05-factorial-zeros:
+    - id: 'zpvDctj8mM4'
+      title: 'Number of Trailing Zeros in a Factorial'
+      channel: 'Neso Academy'
+      length: '10:05'
+  sequences-series/01-arithmetic-sequences:
+    - id: '_cooC3yG_p0'
+      title: 'Introduction to arithmetic sequences | Sequences, series and induction | Precalculus | Khan Academy'
+      channel: 'Khan Academy'
+      length: '7:06'
+  sequences-series/02-fast-sums:
+    - id: 'HbNfN569TOg'
+      title: 'Art of Problem Solving: Arithmetic Series Introduction'
+      channel: 'Art of Problem Solving'
+      length: '6:11'
+  sequences-series/03-geometric-sequences:
+    - id: 'ZbHsnFKblgk'
+      title: 'Art of Problem Solving: Geometric Sequences'
+      channel: 'Art of Problem Solving'
+      length: '5:17'
+    - id: 'JiXZBetJKgQ'
+      title: 'Art of Problem Solving: Introduction to Infinite Geometric Series'
+      channel: 'Art of Problem Solving'
+      length: '7:50'
+  sequences-series/04-recursive-and-special:
+    - id: 'IFHZQ6MaG6w'
+      title: 'Recursive Formulas For Sequences'
+      channel: 'The Organic Chemistry Tutor'
+      length: '2:54'
+  similar-shapes-circles/01-similarity-tools:
+    - id: 'ooEz-wvA-Jo'
+      title: 'Mini #54 - Similar Triangles'
+      channel: 'MATHCOUNTS Foundation'
+      length: '9:01'
+  similar-shapes-circles/02-inscribed-angles:
+    - id: 'MyzGVbCHh5M'
+      title: 'Inscribed angle theorem proof | High School Geometry | High School Math | Khan Academy'
+      channel: 'Khan Academy'
+      length: '14:17'
+  similar-shapes-circles/03-chords-and-tangents:
+    - id: 'yNEsvE9AawY'
+      title: 'Power of a Point, explained.'
+      channel: 'Solution School'
+      length: '5:23'
+  similar-shapes-circles/04-mixed-circle-problems:
+    - id: 'lvS4dNlqQAc'
+      title: 'Inscribed Polygons and Circumscribed Polygons, Circles - Geometry'
+      channel: 'The Organic Chemistry Tutor'
+      length: '12:50'
+  similar-shapes-circles/05-heron-and-inradius:
+    - id: '-YI6UC4qVEY'
+      title: 'Heron''s formula | Perimeter, area, and volume | Geometry | Khan Academy'
+      channel: 'Khan Academy'
+      length: '4:43'
+  smart-counting/01-overlaps:
+    - id: '32iNIZJ2dI4'
+      title: 'Venn Diagrams'
+      channel: 'The Organic Chemistry Tutor'
+      length: '14:05'
+  smart-counting/02-restrictions:
+    - id: 'UA4qXQ1xDAI'
+      title: 'Art of Problem Solving: Counting with Restrictions Part 1'
+      channel: 'Art of Problem Solving'
+      length: '6:28'
+  smart-counting/03-repeats:
+    - id: '1Uy2E2ncazg'
+      title: 'Permutations: how do we account for repetitions?'
+      channel: 'Eddie Woo'
+      length: '12:55'
+  smart-counting/04-grid-paths:
+    - id: 'M8BYckxI8_U'
+      title: 'Art of Problem Solving: Counting Paths on a Grid'
+      channel: 'Art of Problem Solving'
+      length: '8:48'
+  triangles/01-angle-chasing:
+    - id: 'ndqxxAUDF5Y'
+      title: 'Exterior Angle Theorem For Triangles, Practice Problems - Geometry'
+      channel: 'The Organic Chemistry Tutor'
+      length: '12:41'
+  triangles/02-pythagoras-why:
+    - id: 'ZksDIM_MeNg'
+      title: 'Art of Problem Solving: Proving the Pythagorean Theorem'
+      channel: 'Art of Problem Solving'
+      length: '10:39'
+  triangles/03-helper-lines:
+    - id: 'SyzkgBjXtIs'
+      title: 'Altitudes, Medians, Midpoints, Angle & Perpendicular Bisectors'
+      channel: 'The Organic Chemistry Tutor'
+      length: '10:18'
+  triangles/04-similar-triangles:
+    - id: 'R-6CAr_zEEk'
+      title: 'Similarity example problems | Similarity | Geometry | Khan Academy'
+      channel: 'Khan Academy'
+      length: '7:37'
+  triangles/05-angle-bisector:
+    - id: 'TpIBLnRAslI'
+      title: 'Angle bisector theorem proof | Special properties and parts of triangles | Geometry | Khan Academy'
+      channel: 'Khan Academy'
+      length: '8:35'
+  trigonometry/01-unit-circle:
+    - id: '1m9p9iubMLU'
+      title: 'Introduction to the unit circle | Trigonometry | Khan Academy'
+      channel: 'Khan Academy'
+      length: '9:04'
+  trigonometry/02-identities:
+    - id: 'm1OitPmkydY'
+      title: 'Trig Identities'
+      channel: 'The Organic Chemistry Tutor'
+      length: '27:57'
+  trigonometry/03-law-of-sines-cosines:
+    - id: 'T--nPHdS1Vo'
+      title: 'Law of Sines and Law of Cosines (4 Examples)'
+      channel: 'Mario''s Math Tutoring'
+      length: '9:07'

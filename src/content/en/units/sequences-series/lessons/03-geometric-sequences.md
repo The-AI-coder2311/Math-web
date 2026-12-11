@@ -123,6 +123,30 @@ It's $\frac{45}{99} = \frac{5}{11}$.
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+A ball is dropped from a height of 10 meters. Each time it hits the ground, it bounces back up to half the height it fell from. If it bounces forever, what total distance does it travel?
+
+<details class="check"><summary>Show a hint</summary>
+
+After the first drop, every bounce goes up and then comes down the same distance.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+The first drop is 10 meters. After that, it goes up and down 5, then 2.5, then 1.25, and so on. Those heights form a geometric series with first term 5 and ratio $\frac{1}{2}$, which adds to $\frac{5}{1 - 1/2} = 10$.
+
+Each height is traveled twice (up and down), so the total is $10 + 2 \times 10 = 30$ meters.
+
+**Answer:** 30 meters
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

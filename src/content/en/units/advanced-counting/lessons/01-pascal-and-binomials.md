@@ -99,6 +99,30 @@ Here, $p(1) = 27$ and $p(-1) = 1$. So the answer is $\frac{27 + 1}{2} = 14$.
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+What is the coefficient of $x^3$ when $(2x + 1)^6$ is multiplied out?
+
+<details class="check"><summary>Show a hint</summary>
+
+A term with $x^3$ comes from choosing $2x$ from 3 of the 6 factors.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+Choose which 3 of the 6 factors contribute $2x$: $\binom{6}{3} = 20$ ways. Each gives $(2x)^3 = 8x^3$.
+
+So the coefficient is $20 \times 8 = 160$.
+
+**Answer:** 160
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

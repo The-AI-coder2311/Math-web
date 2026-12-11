@@ -104,6 +104,30 @@ Turns times radius stays the same: $12 \times 6 = 72$. So the larger wheel turns
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+A circle has area $36\pi$. A square is drawn inside it with all four corners on the circle. What is the area of the square?
+
+<details class="check"><summary>Show a hint</summary>
+
+The square's diagonal is a diameter of the circle.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+From $\pi r^2 = 36\pi$, the radius is 6 and the diameter is 12. The square's diagonal is 12.
+
+A square's area is half the square of its diagonal: $\frac{12^2}{2} = 72$.
+
+**Answer:** 72
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

@@ -109,6 +109,30 @@ Using the rule, it's $\frac{1}{p} = 4$ draws. You can also solve $E = 1 + \frac{
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+A spinner lands on 1, 2, 3 or 4, each equally likely. You win the square of the number you spin, in dollars. What are your expected winnings?
+
+<details class="check"><summary>Show a hint</summary>
+
+Average the four possible prizes.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+The prizes are 1, 4, 9 and 16 dollars, each with probability $\frac{1}{4}$. The expected value is $\frac{1 + 4 + 9 + 16}{4} = \frac{30}{4} = 7.5$ dollars.
+
+Notice that's more than $2.5^2 = 6.25$, the square of the average spin.
+
+**Answer:** \$7.50
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

@@ -113,6 +113,28 @@ Now $(a - 1)(b - 2) = 2$. The options are $a = 2$, $b = 4$, with an area of 4, a
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+A line passes through $(2, 3)$ and is perpendicular to the line $y = 2x + 1$. Where does it cross the $x$-axis?
+
+<details class="check"><summary>Show a hint</summary>
+
+Perpendicular slopes multiply to $-1$.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+The new slope is $-\frac{1}{2}$, so the line is $y - 3 = -\frac{1}{2}(x - 2)$. Setting $y = 0$: $-3 = -\frac{1}{2}(x - 2)$, so $x - 2 = 6$ and $x = 8$.
+
+**Answer:** at $(8, 0)$
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

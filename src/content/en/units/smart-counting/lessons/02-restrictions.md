@@ -109,6 +109,30 @@ Glue them into a block, making 5 units. Fixing one, the others go in $4! = 24$ w
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+In how many ways can 5 people sit in a row of 5 chairs if two of them, Ana and Ben, refuse to sit next to each other?
+
+<details class="check"><summary>Show a hint</summary>
+
+Count the arrangements where they do sit together, and subtract.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+With no rule, there are $5! = 120$ arrangements. To count the ones with Ana and Ben together, glue them into one block. That's 4 things to arrange, in $4! = 24$ ways, and the block can be Ana-Ben or Ben-Ana, so $48$ arrangements.
+
+So $120 - 48 = 72$ arrangements keep them apart.
+
+**Answer:** 72
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

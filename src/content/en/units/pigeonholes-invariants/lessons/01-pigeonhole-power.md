@@ -108,6 +108,28 @@ The counts could be 0 through 9, but 0 and 9 can't both appear. So at most 9 dif
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+What is the smallest number of whole numbers you must choose from 1 to 20 to be sure that two of them add up to 21?
+
+<details class="check"><summary>Show a hint</summary>
+
+Group the numbers into pairs that add to 21.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+The pairs $(1, 20), (2, 19), \ldots, (10, 11)$ are 10 boxes. Choosing 10 numbers, one from each pair, avoids a sum of 21. With 11 numbers, two must come from the same pair.
+
+**Answer:** 11
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

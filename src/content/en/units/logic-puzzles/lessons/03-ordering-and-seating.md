@@ -123,6 +123,30 @@ There are $6! = 720$ orders. Dividing by 6 for the first group and by 2 for the 
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+Six people sit around a round table. Two seatings count as the same if everyone has the same neighbors on the left and right. In how many ways can they sit if two of them must sit next to each other?
+
+<details class="check"><summary>Show a hint</summary>
+
+Glue the two people into one block, then count circular seatings.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+Glue the pair into one block. Now there are 5 things around the table, which can be arranged in $(5 - 1)! = 24$ ways. The pair can sit in 2 orders within the block.
+
+$$24 \times 2 = 48$$
+
+**Answer:** 48
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

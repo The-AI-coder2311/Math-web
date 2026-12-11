@@ -111,6 +111,30 @@ In base 2, they're 001, 100, and 101. Every column has an even number of 1s. So 
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+A pile has 50 stones. Two players take turns removing 1, 2 or 3 stones, and whoever takes the last stone wins. How many stones should the first player take to be sure of winning?
+
+<details class="check"><summary>Show a hint</summary>
+
+Find the losing positions: piles where whoever moves next loses.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+A pile of 4 is a loss for the player to move: whatever they take, the opponent takes the rest. The same holds for any multiple of 4, since you can always answer a move of $k$ with $4 - k$.
+
+So the first player should leave 48 by taking 2, and then always bring the pile back to a multiple of 4.
+
+**Answer:** 2
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

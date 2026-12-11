@@ -114,6 +114,32 @@ For the power of 2, $a$ must be even and $a + 1$ a multiple of 3, so $a = 2$. Fo
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+What is the smallest positive whole number $n$ such that $180n$ is a perfect cube?
+
+<details class="check"><summary>Show a hint</summary>
+
+Factor 180 into primes. In a perfect cube, every exponent is a multiple of 3.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+$180 = 2^2 \times 3^2 \times 5$. To make every exponent a multiple of 3, we need one more 2, one more 3 and two more 5s:
+
+$$n = 2 \times 3 \times 5^2 = 150$$
+
+Then $180 \times 150 = 27000 = 30^3$.
+
+**Answer:** 150
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

@@ -114,6 +114,30 @@ There are 15 multiples of 2, 10 multiples of 3, and 5 multiples of 6. So $15 + 1
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+A number from 1 to 100 is chosen at random. What is the probability that it is a perfect square or a perfect cube?
+
+<details class="check"><summary>Show a hint</summary>
+
+Count the squares, count the cubes, and watch for numbers that are both.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+There are 10 perfect squares (1 to 100) and 4 perfect cubes (1, 8, 27, 64). The numbers 1 and 64 are both, so they were counted twice.
+
+That makes $10 + 4 - 2 = 12$ numbers, and the probability is $\frac{12}{100} = \frac{3}{25}$.
+
+**Answer:** $\frac{3}{25}$
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

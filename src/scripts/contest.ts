@@ -33,6 +33,15 @@ if (page) {
     });
   };
   form.addEventListener('change', refreshNav);
+  // AIME answers are typed, so update the list as the student types, and flag anything
+  // that isn't a whole number from 0 to 999.
+  form.addEventListener('input', (event) => {
+    const input = event.target as HTMLInputElement;
+    if (!input.matches('[data-aime-input]')) return;
+    const value = input.value.trim();
+    input.setCustomValidity(value === '' || /^\d{1,3}$/.test(value) ? '' : text.aimeInvalid);
+    refreshNav();
+  });
 
   const stopTimer = () => {
     window.clearInterval(ticker);
@@ -60,7 +69,14 @@ if (page) {
     ticker = window.setInterval(tick, 1000);
   };
 
-  const picked = (card: HTMLElement) => (card.querySelector('input:checked') as HTMLInputElement | null)?.value ?? '';
+  // A multiple-choice question gives the checked letter. An AIME question gives the typed
+  // whole number without leading zeros, so "042" and "42" count the same. Anything else is blank.
+  const picked = (card: HTMLElement) => {
+    const typed = card.querySelector<HTMLInputElement>('[data-aime-input]');
+    if (!typed) return (card.querySelector('input:checked') as HTMLInputElement | null)?.value ?? '';
+    const value = typed.value.trim();
+    return /^\d{1,3}$/.test(value) ? String(Number(value)) : '';
+  };
 
   const clearMarks = () => {
     cards.forEach((card) => {

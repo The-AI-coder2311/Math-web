@@ -100,6 +100,30 @@ The 27 is 12 above the old average, and it raises the average by 2. So there are
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+Five numbers have an average of 20. When one of them is removed, the other four have an average of 18. What number was removed?
+
+<details class="check"><summary>Show a hint</summary>
+
+Find the total before and after.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+The five numbers add to $5 \times 20 = 100$. The four that remain add to $4 \times 18 = 72$.
+
+The removed number is $100 - 72 = 28$.
+
+**Answer:** 28
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

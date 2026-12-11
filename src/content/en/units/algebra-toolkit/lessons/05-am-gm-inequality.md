@@ -171,6 +171,34 @@ The product is largest when the three parts are equal, so each is 5. The volume 
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+An open box (no top) has a square base and a volume of 32 cubic units. What is the smallest possible total area of its five faces?
+
+<details class="check"><summary>Show a hint</summary>
+
+With base side $x$, the height is $\frac{32}{x^2}$. Write the area in terms of $x$, then split one term in half to use AM-GM on three equal-product pieces.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+With base side $x$ and height $h = \frac{32}{x^2}$, the area is $x^2 + 4xh = x^2 + \frac{128}{x}$.
+
+Split $\frac{128}{x}$ into two equal halves and use AM-GM on three terms:
+
+$$x^2 + \frac{64}{x} + \frac{64}{x} \ge 3\sqrt[3]{x^2 \times \frac{64}{x} \times \frac{64}{x}} = 3\sqrt[3]{4096} = 3 \times 16 = 48$$
+
+Equality holds when $x^2 = \frac{64}{x}$, so $x = 4$ and the height is 2.
+
+**Answer:** 48
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

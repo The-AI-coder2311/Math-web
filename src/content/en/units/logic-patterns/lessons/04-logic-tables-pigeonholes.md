@@ -113,6 +113,30 @@ Each weighing cuts the group to a third: 27 to 9, then 9 to 3, then 3 to 1. So y
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+A drawer holds 10 red socks, 8 blue socks and 6 green socks. In the dark, how many socks must you take to be sure you have 3 of the same color?
+
+<details class="check"><summary>Show a hint</summary>
+
+What is the most socks you could take without having 3 of any color?
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+The unluckiest draw has 2 of each color, which is 6 socks with no color appearing 3 times. The next sock must make 3 of some color.
+
+So 7 socks are enough, and 6 are not.
+
+**Answer:** 7
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

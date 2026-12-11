@@ -106,6 +106,30 @@ Half of them, which is 18. Both numbers are odd in 9 outcomes, and both are even
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+Two fair dice are rolled. What is the probability that the product of the two numbers is even?
+
+<details class="check"><summary>Show a hint</summary>
+
+A product is odd only when both numbers are odd.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+The product is odd only when both dice are odd. Each die is odd with probability $\frac{1}{2}$, so both are odd with probability $\frac{1}{4}$, which is 9 of the 36 outcomes.
+
+So the product is even with probability $1 - \frac{1}{4} = \frac{3}{4}$.
+
+**Answer:** $\frac{3}{4}$
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

@@ -115,6 +115,30 @@ Let it be $(0, y)$. Then $4 + y^2 = 1 + (y - 3)^2$, which gives $6y = 6$. So the
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+The circle $x^2 + y^2 - 6x - 8y = 0$ crosses the $x$-axis at two points. How far apart are they?
+
+<details class="check"><summary>Show a hint</summary>
+
+On the $x$-axis, $y = 0$.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+Set $y = 0$: $x^2 - 6x = 0$, so $x(x - 6) = 0$ and $x = 0$ or $x = 6$. The points are 6 apart.
+
+Completing the square shows the circle is $(x - 3)^2 + (y - 4)^2 = 25$: center $(3, 4)$, radius 5. The chord on the $x$-axis is 4 below the center, and $2\sqrt{25 - 16} = 6$ agrees.
+
+**Answer:** 6
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

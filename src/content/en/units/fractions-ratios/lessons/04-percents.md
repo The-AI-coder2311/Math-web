@@ -105,6 +105,30 @@ There are $0.25 \times 40 = 10$ liters of juice. If 10 liters is 20% of the new 
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+A price goes up 20%, then down 20%, then up 25%. By what percent did the price change overall?
+
+<details class="check"><summary>Show a hint</summary>
+
+Multiply by 1.2, then by 0.8, then by 1.25.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+Each change multiplies the price: $1.2 \times 0.8 \times 1.25$. Since $1.2 \times 0.8 = 0.96$ and $0.96 \times 1.25 = 1.2$, the price ends at 1.2 times where it started.
+
+That's a 20% increase. Notice that going up 20% and then down 20% doesn't get you back where you started.
+
+**Answer:** up 20%
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

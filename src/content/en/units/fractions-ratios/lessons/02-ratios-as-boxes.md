@@ -112,6 +112,30 @@ Both differences are 3 boxes, so the boxes already match. Each person gains 1 bo
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+In a club, the ratio of boys to girls is $3 : 5$. After 6 more boys join, the ratio becomes $1 : 1$. How many girls are in the club?
+
+<details class="check"><summary>Show a hint</summary>
+
+Draw 3 boxes for the boys and 5 boxes for the girls, all the same size.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+At first, the boys fill 3 equal boxes and the girls fill 5. Adding 6 boys makes the boys equal to the girls, so the 6 new boys fill the missing 2 boxes. Each box holds 3 students.
+
+The girls fill 5 boxes: $5 \times 3 = 15$.
+
+**Answer:** 15
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

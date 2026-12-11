@@ -106,6 +106,30 @@ The digit sum is 10, and the digit sum of 10 is 1. So you end up with 1. Note th
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+The numbers 1 through 10 are written on a board. You repeatedly erase two numbers $a$ and $b$ and write $a + b + ab$ in their place, until one number is left. What is it?
+
+<details class="check"><summary>Show a hint</summary>
+
+Notice that $a + b + ab + 1 = (a + 1)(b + 1)$.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+Since $a + b + ab + 1 = (a + 1)(b + 1)$, the product of all the (number + 1) values never changes. At the start, it's $2 \times 3 \times \cdots \times 11 = 11!$.
+
+So the last number $N$ has $N + 1 = 11! = 39916800$, and $N = 39916799$, no matter what order you choose.
+
+**Answer:** 39,916,799
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

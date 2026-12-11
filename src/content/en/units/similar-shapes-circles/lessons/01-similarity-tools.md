@@ -98,6 +98,30 @@ The ratio is 1 to 2, so the areas are 4, 8, 8, and 16. The total is 36.
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+A triangle has sides 5, 12 and 13. A similar triangle has a perimeter of 90. What is the area of the larger triangle?
+
+<details class="check"><summary>Show a hint</summary>
+
+Find the scale factor from the perimeters. Areas scale by its square.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+The small triangle has perimeter 30 and is a right triangle (since $5^2 + 12^2 = 13^2$) with area $\frac{1}{2} \times 5 \times 12 = 30$. The scale factor is $\frac{90}{30} = 3$, so the area scales by 9.
+
+The larger area is $30 \times 9 = 270$.
+
+**Answer:** 270
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

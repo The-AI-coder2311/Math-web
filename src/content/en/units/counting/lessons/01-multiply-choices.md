@@ -108,6 +108,30 @@ The first three digits decide the rest, so there are $9 \times 10 \times 10 = 90
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+How many four-digit numbers have only even digits?
+
+<details class="check"><summary>Show a hint</summary>
+
+Count the choices for each digit separately. Can the first digit be 0?
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+The digits must come from 0, 2, 4, 6 and 8. The first digit can't be 0, so it has 4 choices. Each of the other three digits has 5 choices:
+
+$$4 \times 5 \times 5 \times 5 = 500$$
+
+**Answer:** 500
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

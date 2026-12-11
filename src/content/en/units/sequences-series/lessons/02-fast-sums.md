@@ -123,6 +123,30 @@ It equals $20 + 19 + \cdots + 1 = \frac{20 \times 21}{2} = 210$.
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+What is the sum of all three-digit multiples of 7?
+
+<details class="check"><summary>Show a hint</summary>
+
+Find the first and last ones, and count how many there are.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+The first is $105 = 7 \times 15$ and the last is $994 = 7 \times 142$. There are $142 - 15 + 1 = 128$ of them.
+
+The sum is the number of terms times the average of the first and last: $128 \times \frac{105 + 994}{2} = 64 \times 1099 = 70336$.
+
+**Answer:** 70,336
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

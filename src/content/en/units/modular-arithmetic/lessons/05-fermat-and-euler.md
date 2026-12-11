@@ -120,6 +120,30 @@ The length must divide 10, so it's 1, 2, 5, or 10. Since $10 \equiv -1$ and $10^
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+What is the remainder when $2^{2026}$ is divided by 13?
+
+<details class="check"><summary>Show a hint</summary>
+
+By Fermat's Little Theorem, $2^{12} \equiv 1 \pmod{13}$.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+Since 13 is prime, $2^{12} \equiv 1 \pmod{13}$. Now $2026 = 12 \times 168 + 10$, so $2^{2026} \equiv 2^{10} = 1024$.
+
+Finally, $1024 = 13 \times 78 + 10$, so the remainder is 10.
+
+**Answer:** 10
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

@@ -120,6 +120,32 @@ Since $(x + 5)^2 = x^2 + 10x + 25$, the expression is $(x + 5)^2 + 5$. Its small
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+What is the smallest possible value of $x^2 + 4y^2 - 4x + 8y + 20$, for real numbers $x$ and $y$?
+
+<details class="check"><summary>Show a hint</summary>
+
+Complete the square in $x$ and in $y$ separately.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+Group and complete the squares: $x^2 - 4x = (x - 2)^2 - 4$ and $4y^2 + 8y = 4(y + 1)^2 - 4$. So the expression is
+
+$$(x - 2)^2 + 4(y + 1)^2 + 12$$
+
+Squares are never negative, so the smallest value is 12, at $x = 2$ and $y = -1$.
+
+**Answer:** 12
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

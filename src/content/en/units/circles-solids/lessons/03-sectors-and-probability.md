@@ -109,6 +109,30 @@ The main region is $\frac{3}{4} \times \pi \times 16 = 12\pi$. Two quarter circl
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+A circular dartboard has radius 10. A ring on it runs from 4 to 6 units away from the center. A dart lands at a random point on the board. What is the probability that it lands in the ring?
+
+<details class="check"><summary>Show a hint</summary>
+
+The ring is a big circle minus a small circle.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+The ring's area is $\pi \times 6^2 - \pi \times 4^2 = 20\pi$. The board's area is $100\pi$.
+
+The probability is $\frac{20\pi}{100\pi} = \frac{1}{5}$.
+
+**Answer:** $\frac{1}{5}$
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

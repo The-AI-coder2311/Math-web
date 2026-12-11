@@ -110,6 +110,32 @@ Reflect $(12, 3)$ to $(12, -3)$. The distance from $(0, 2)$ is $\sqrt{12^2 + 5^2
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+Square $ABCD$ has side length 6. Point $E$ is the midpoint of $AB$, and point $F$ is the midpoint of $BC$. What is the area of triangle $DEF$?
+
+<details class="check"><summary>Show a hint</summary>
+
+Put $D$ at the origin, $A$ at $(0, 6)$, $B$ at $(6, 6)$ and $C$ at $(6, 0)$.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+With those coordinates, $E = (3, 6)$ and $F = (6, 3)$. For a triangle with one corner at the origin, the area is half of $|x_1 y_2 - x_2 y_1|$:
+
+$$\frac{|3 \times 3 - 6 \times 6|}{2} = \frac{27}{2}$$
+
+Or subtract: the square (36) minus three corner triangles ($9 + 9 + 4.5$) leaves 13.5.
+
+**Answer:** $\frac{27}{2}$
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

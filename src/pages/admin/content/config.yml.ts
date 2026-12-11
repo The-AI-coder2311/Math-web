@@ -65,6 +65,16 @@ const contestProblemFields = [
   body,
 ];
 
+// AIME contests (folders named aime-...) have no choices: the answer is a whole number from 0 to 999.
+const aimeProblemFields = [
+  { name: 'order', label: 'Order', widget: 'number', value_type: 'int' },
+  { name: 'topic', label: 'Topic', widget: 'string' },
+  { name: 'from', label: 'Lesson it comes from', widget: 'string', hint: 'Like number-sense/02-mental-math.' },
+  { name: 'answer', label: 'Correct answer (0 to 999)', widget: 'number', value_type: 'int', min: 0, max: 999 },
+  { name: 'verify', label: 'Verify code', widget: 'string' },
+  body,
+];
+
 const collections = [
   {
     name: 'pages',
@@ -127,7 +137,7 @@ const collections = [
       fields: [
         { name: 'title', label: 'Title', widget: 'string' },
         { name: 'summary', label: 'Summary', widget: 'string' },
-        { name: 'style', label: 'Style', widget: 'select', options: ['AMC 8', 'AMC 10'] },
+        { name: 'style', label: 'Style', widget: 'select', options: ['AMC 8', 'AMC 10', 'AIME'] },
         { name: 'level', label: 'Pathway level it uses', widget: 'number', value_type: 'int', min: 1 },
         { name: 'order', label: 'Order', widget: 'number', value_type: 'int' },
         { name: 'minutes', label: 'Minutes', widget: 'number', value_type: 'int' },
@@ -146,7 +156,7 @@ const collections = [
     identifier_field: 'order',
     summary: '{{order}}. {{topic}}',
     sortable_fields: ['order'],
-    fields: contestProblemFields,
+    fields: contest.startsWith('aime') ? aimeProblemFields : contestProblemFields,
   })),
   {
     name: 'problem-sets',

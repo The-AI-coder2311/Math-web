@@ -17,6 +17,7 @@ const contests = await Promise.all(
 <Base title={text.title} description={text.description} lang={lang} current="contests">
   <h1>{text.title}</h1>
   <p>{text.intro}</p>
+  <p class="card callout"><a href={href(lang, 'contests/aime/')}>{text.aimeGuide}</a></p>
   <ul class="set-list">
     {contests.map((contest) => (
       <li class="card">

@@ -124,6 +124,30 @@ The total is 40. The smallest choices give 1, 1, 9, 9, so the largest is $40 - 2
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+A list of five positive whole numbers has a mean of 6, a median of 7, and a single mode of 8. How many different lists are possible, if the order doesn't matter?
+
+<details class="check"><summary>Show a hint</summary>
+
+Write the list in order. Where must the 8s go?
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+In order, the list is $a \le b \le 7 \le d \le e$, and it adds to 30. The mode 8 must appear at least twice, so $d = e = 8$. Then $a + b = 30 - 7 - 16 = 7$.
+
+If $a = b$, or if $b = 7$, some other number would appear twice and tie with 8. So $a < b < 7$, and the options are $1 + 6$, $2 + 5$ and $3 + 4$.
+
+**Answer:** 3
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

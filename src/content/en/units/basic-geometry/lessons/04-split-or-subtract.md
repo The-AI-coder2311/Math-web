@@ -116,6 +116,30 @@ The pieces slide into a 12 by 5 rectangle, so the perimeter is $2 \times (12 + 5
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+A square garden is 10 meters on each side. A path 2 meters wide runs all the way around the inside edge. What is the area of the path?
+
+<details class="check"><summary>Show a hint</summary>
+
+Subtract the inner square from the whole square.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+The part inside the path is a square with side $10 - 2 - 2 = 6$ meters, so its area is 36. The whole garden is 100.
+
+The path's area is $100 - 36 = 64$ square meters.
+
+**Answer:** 64 square meters
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

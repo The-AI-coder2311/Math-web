@@ -119,6 +119,30 @@ M and N can go in 2 orders, which makes 3 gaps. Choose 2 gaps for the O's, in 3 
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+How many different arrangements are there of the letters in BANANA?
+
+<details class="check"><summary>Show a hint</summary>
+
+Pretend all 6 letters are different, then divide out the repeats.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+If the letters were all different, there would be $6! = 720$ arrangements. But the 3 A's can be swapped among themselves in $3! = 6$ ways, and the 2 N's in $2! = 2$ ways, without changing the word.
+
+$$\frac{720}{6 \times 2} = 60$$
+
+**Answer:** 60
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

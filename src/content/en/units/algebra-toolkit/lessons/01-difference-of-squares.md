@@ -117,6 +117,30 @@ The factor pairs are 1 and 21, and 3 and 7. They give 11 and 10, and 5 and 2. So
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+Find $1^2 - 2^2 + 3^2 - 4^2 + \cdots + 99^2 - 100^2$.
+
+<details class="check"><summary>Show a hint</summary>
+
+Group the terms in pairs and factor each pair as a difference of squares.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+Each pair is $(2k - 1)^2 - (2k)^2 = (2k - 1 - 2k)(2k - 1 + 2k) = -(4k - 1)$. So each pair equals minus the sum of its two bases: $1^2 - 2^2 = -(1 + 2)$, $3^2 - 4^2 = -(3 + 4)$, and so on.
+
+Adding all 50 pairs gives $-(1 + 2 + 3 + \cdots + 100) = -5050$.
+
+**Answer:** $-5050$
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

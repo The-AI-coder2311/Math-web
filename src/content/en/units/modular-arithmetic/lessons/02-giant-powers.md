@@ -120,6 +120,30 @@ The exponent is $3^3 = 27$. The cycle of 3, 9, 7, 1 has length 4, and 27 has a r
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+What are the last two digits of $3^{100}$?
+
+<details class="check"><summary>Show a hint</summary>
+
+Find the last two digits of $3^{10}$ and $3^{20}$.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+$3^{10} = 59049$, which ends in 49. Then $3^{20}$ ends like $49^2 = 2401$, in 01. So $3^{20} \equiv 1 \pmod{100}$.
+
+Then $3^{100} = (3^{20})^5 \equiv 1 \pmod{100}$. The last two digits are 01.
+
+**Answer:** 01
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

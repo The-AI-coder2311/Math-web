@@ -113,6 +113,30 @@ The base is 6, so use mod 5 and the digit sum: $1 + 2 + 3 + 4 = 10$. The remaind
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+In base $b$, the number $121_b$ equals 49. What is $b$?
+
+<details class="check"><summary>Show a hint</summary>
+
+$121_b = b^2 + 2b + 1$, which is a perfect square.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+$121_b = b^2 + 2b + 1 = (b + 1)^2$. Setting $(b + 1)^2 = 49$ gives $b + 1 = 7$, so $b = 6$.
+
+Fun fact: $121_b$ is a perfect square in every base bigger than 2.
+
+**Answer:** 6
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

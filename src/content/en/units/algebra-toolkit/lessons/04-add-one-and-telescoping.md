@@ -137,6 +137,32 @@ The first piece is $\frac{1}{2}$, and the last surviving piece is $\frac{6}{5}$.
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+Find $\frac{1}{1 \times 2} + \frac{1}{2 \times 3} + \frac{1}{3 \times 4} + \cdots + \frac{1}{99 \times 100}$.
+
+<details class="check"><summary>Show a hint</summary>
+
+Check that $\frac{1}{k(k + 1)} = \frac{1}{k} - \frac{1}{k + 1}$.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+Split each term: $\frac{1}{k(k + 1)} = \frac{1}{k} - \frac{1}{k + 1}$. The sum becomes
+
+$$\left(1 - \frac{1}{2}\right) + \left(\frac{1}{2} - \frac{1}{3}\right) + \cdots + \left(\frac{1}{99} - \frac{1}{100}\right)$$
+
+Everything in the middle cancels, leaving $1 - \frac{1}{100} = \frac{99}{100}$.
+
+**Answer:** $\frac{99}{100}$
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

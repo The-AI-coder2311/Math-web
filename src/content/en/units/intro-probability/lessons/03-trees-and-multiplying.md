@@ -103,6 +103,30 @@ The only path is red, then blue: $\frac{4}{5} \times \frac{1}{4} = \frac{1}{5}$.
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+A bag has 3 red marbles and 2 blue marbles. You draw 2 marbles without putting the first one back. What is the probability that both are the same color?
+
+<details class="check"><summary>Show a hint</summary>
+
+Use a tree: first draw, then second draw. Add the "both red" and "both blue" branches.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+Both red: $\frac{3}{5} \times \frac{2}{4} = \frac{6}{20}$. Both blue: $\frac{2}{5} \times \frac{1}{4} = \frac{2}{20}$.
+
+Add the branches: $\frac{6}{20} + \frac{2}{20} = \frac{8}{20} = \frac{2}{5}$.
+
+**Answer:** $\frac{2}{5}$
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

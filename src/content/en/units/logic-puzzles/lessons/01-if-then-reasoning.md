@@ -125,6 +125,28 @@ Both must be odd. The contrapositive says, "If at least one number is even, then
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+For how many whole numbers $n$ from 1 to 20 is the statement "If $n$ is even, then $n$ is divisible by 4" false?
+
+<details class="check"><summary>Show a hint</summary>
+
+An if-then statement is false only when the "if" part is true and the "then" part is false.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+The statement fails only when $n$ is even but not divisible by 4. Those numbers are 2, 6, 10, 14 and 18. For odd numbers the "if" part is false, so the statement counts as true.
+
+**Answer:** 5
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

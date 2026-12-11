@@ -1,0 +1,21 @@
+---
+// The AIME guide: what the AIME is, and how to prepare. Its text is in pages/aime-guide.md.
+import Base from '../../../layouts/Base.astro';
+import { getContests, getPage } from '../../../lib/content';
+import { href, localePaths, t } from '../../../i18n/config';
+
+export const getStaticPaths = () => localePaths('contests/aime/');
+
+const { lang } = Astro.props;
+const text = t(lang).contests;
+const page = await getPage(lang, 'aime-guide');
+const exams = (await getContests(lang)).filter((contest) => contest.style === 'AIME');
+---
+<Base title={page.title} description={page.description} lang={lang} current="contests">
+  <p class="eyebrow"><a href={href(lang, 'contests/')}>{text.allContests}</a></p>
+  <h1>{page.title}</h1>
+  <div class="prose" set:html={page.html} />
+  <div class="btn-row no-print">
+    {exams.map((exam) => <a class="btn btn-primary" href={href(lang, `contests/${exam.slug}/`)}>{exam.title}</a>)}
+  </div>
+</Base>

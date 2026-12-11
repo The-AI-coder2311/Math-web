@@ -125,6 +125,30 @@ $f(7) = 44 + 24 + 13 = 81$.
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+In how many ways can a $2 \times 8$ strip be completely covered by eight $1 \times 2$ dominoes?
+
+<details class="check"><summary>Show a hint</summary>
+
+Look at the left end. Either one domino stands upright, or two lie flat on top of each other.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+Let $t(n)$ count the tilings of a $2 \times n$ strip. At the left end, either one vertical domino covers the first column, leaving a $2 \times (n - 1)$ strip, or two horizontal dominoes cover the first two columns, leaving a $2 \times (n - 2)$ strip. So $t(n) = t(n - 1) + t(n - 2)$.
+
+With $t(1) = 1$ and $t(2) = 2$, the list goes 1, 2, 3, 5, 8, 13, 21, 34. So $t(8) = 34$.
+
+**Answer:** 34
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

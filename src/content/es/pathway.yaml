@@ -91,8 +91,8 @@ levels:
         title: Repaso mixto del Nivel 3
         blurb: Problemas de todo el Nivel 3, mezclados.
         review: true
-  - title: "Nivel 4: Hacia el AMC 12"
-    blurb: Matemáticas de preparatoria al estilo de concurso. Estas unidades están planeadas para más adelante.
+  - title: "Nivel 4: El AMC 12 y el AIME"
+    blurb: Matemáticas de preparatoria al estilo de concurso, para el AMC 12 y el AIME. Termina el Nivel 3 primero. Por ahora, estas unidades están solo en inglés.
     contest: AMC 12
     difficulty: Experto
     competitions: [AMC 12]

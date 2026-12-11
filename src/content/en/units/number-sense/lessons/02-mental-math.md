@@ -103,6 +103,32 @@ Both are 3 away from 100, so it's $100 \times 100 - 3 \times 3 = 10000 - 9 = 999
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+Find $1 + 2 + 3 + \cdots + 99 + 100 + 99 + \cdots + 3 + 2 + 1$, going up to 100 and back down.
+
+<details class="check"><summary>Show a hint</summary>
+
+Pair each number on the way up with a number on the way down.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+Pair 1 (going up) with 99 (coming down), 2 with 98, and so on, up to 99 with 1. Each pair adds to 100, and there are 99 pairs, which gives 9,900. The 100 in the middle is left over.
+
+$$9900 + 100 = 10000$$
+
+That's $100 \times 100$. In general, $1 + 2 + \cdots + n + \cdots + 2 + 1 = n \times n$.
+
+**Answer:** 10,000
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

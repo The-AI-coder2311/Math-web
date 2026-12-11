@@ -117,6 +117,30 @@ The extra 12 seconds cover the 300-meter tunnel, so the speed is $300 \div 12 = 
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+Jo drives to work at 40 miles per hour and drives home along the same road at 60 miles per hour. What is her average speed for the whole round trip?
+
+<details class="check"><summary>Show a hint</summary>
+
+Pick a distance for the road, like 120 miles, and find the total time.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+Say the road is 120 miles. Going takes $\frac{120}{40} = 3$ hours, and coming back takes $\frac{120}{60} = 2$ hours. That's 240 miles in 5 hours.
+
+The average speed is $\frac{240}{5} = 48$ miles per hour, not 50. She spends more time at the slower speed.
+
+**Answer:** 48 miles per hour
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

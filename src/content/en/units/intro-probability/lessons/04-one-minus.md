@@ -114,6 +114,30 @@ All different has a probability of $\frac{6 \times 5 \times 4}{216} = \frac{5}{9
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+Four fair dice are rolled. What is the probability that at least one of them shows a 6?
+
+<details class="check"><summary>Show a hint</summary>
+
+Find the probability that none of them shows a 6.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+Each die misses 6 with probability $\frac{5}{6}$, so all four miss with probability $\left(\frac{5}{6}\right)^4 = \frac{625}{1296}$.
+
+So at least one 6 appears with probability $1 - \frac{625}{1296} = \frac{671}{1296}$, a little more than one half.
+
+**Answer:** $\frac{671}{1296}$
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

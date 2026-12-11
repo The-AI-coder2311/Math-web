@@ -52,6 +52,39 @@ const helpers = {
   lcm: (a, b) => (a * b) / helpers.gcd(a, b),
   /** An answer written with pi: pi(16) gives "16\pi", the same as a choice written $16\pi$. */
   pi: (n) => (n === 1 ? '\\pi' : `${n}\\pi`),
+  /** Ways to choose k items from n, ignoring order: choose(5, 2) gives 10. */
+  choose: (n, k) => (k < 0 || k > n ? 0 : helpers.range(1, k).reduce((total, i) => (total * (n - k + i)) / i, 1)),
+  /** A decimal that should be a simple fraction, as text: toFraction(0.375) gives "3/8". */
+  toFraction: (x) => {
+    for (let d = 1; d <= 100000; d++) {
+      const n = Math.round(x * d);
+      if (Math.abs(n / d - x) < 1e-9 * Math.max(1, Math.abs(x))) return (n < 0 ? '-' : '') + helpers.fraction(Math.abs(n), d);
+    }
+    return String(x);
+  },
+  /** Every root of a polynomial, as [real, imaginary] pairs, found numerically (Durand-Kerner).
+   *  List the coefficients from the highest power down: roots([1, -3, 2]) gives about [[2, 0], [1, 0]]. */
+  roots: (coefficients) => {
+    const a = coefficients.map((c) => c / coefficients[0]);
+    const n = a.length - 1;
+    const mul = (p, q) => [p[0] * q[0] - p[1] * q[1], p[0] * q[1] + p[1] * q[0]];
+    const div = (p, q) => {
+      const d = q[0] ** 2 + q[1] ** 2;
+      return [(p[0] * q[0] + p[1] * q[1]) / d, (p[1] * q[0] - p[0] * q[1]) / d];
+    };
+    const value = (z) => a.reduce((total, c) => { const m = mul(total, z); return [m[0] + c, m[1]]; }, [0, 0]);
+    let z = Array.from({ length: n }, (_, k) => [1.3 * Math.cos((2 * Math.PI * k) / n + 0.4), 1.3 * Math.sin((2 * Math.PI * k) / n + 0.4)]);
+    for (let step = 0; step < 2000; step++) {
+      z = z.map((zi, i) => {
+        const den = z.reduce((total, zj, j) => (j === i ? total : mul(total, [zi[0] - zj[0], zi[1] - zj[1]])), [1, 0]);
+        const q = div(value(zi), den);
+        return [zi[0] - q[0], zi[1] - q[1]];
+      });
+    }
+    return z;
+  },
+  /** Multiplies complex numbers written as [real, imaginary] pairs. */
+  cprod: (list) => list.reduce((p, q) => [p[0] * q[0] - p[1] * q[1], p[0] * q[1] + p[1] * q[0]], [1, 0]),
   /** A fraction in lowest terms as text: fraction(2, 6) gives "1/3". */
   fraction: (n, d) => {
     const g = helpers.gcd(n, d);
@@ -180,7 +213,8 @@ function checkLesson(file, unitPath) {
   const found = checkAllWriting(source, where);
   // Translations run longer than English, so other languages get more room.
   const english = !/[\\/]content[\\/](?!en[\\/])[a-z]{2}[\\/]/.test(file);
-  const maxWords = english ? 1500 : 1900;
+  // Lessons with a Challenge problem box can run longer, so the limit is 2,000 words in English.
+  const maxWords = english ? 2000 : 2400;
   const words = readableText(source).split(/\s+/).filter(Boolean).length;
   if (words < 900 || words > maxWords) found.push(where + ': has ' + words + ' words, and a lesson should have 900 to ' + maxWords.toLocaleString('en'));
   if (!/\*\*(The big idea|La gran idea)/.test(source)) found.push(where + ': needs a "**The big idea" statement');
@@ -217,6 +251,27 @@ function checkContestProblem(file, contest) {
   const [question, solution] = match[2].split(/^## Solution\s*$/m);
   errors.push(...checkAllWriting(source, where));
   if (!question?.trim() || solution === undefined) return errors.push(where + ': needs a question and a "## Solution" section');
+  // An AIME contest has no choices. Each answer is a whole number from 0 to 999, and the
+  // solution ends with a line like **Answer: 42**.
+  const settingsFile = join(file, '..', '..', 'contest.yaml');
+  const style = existsSync(settingsFile) ? parse(readFileSync(settingsFile, 'utf8')).style : '';
+  if (style === 'AIME') {
+    if (data.choices) errors.push(where + ': an AIME question has no answer choices');
+    if (!Number.isInteger(data.answer) || data.answer < 0 || data.answer > 999) {
+      errors.push(where + ': an AIME answer must be a whole number from 0 to 999');
+    }
+    checkVerify(data.verify, String(data.answer), where);
+    if (!data.verify) errors.push(where + ': needs verify code');
+    if (!data.topic) errors.push(where + ': needs a topic');
+    checkFrom(data.from, file, where);
+    checkArithmetic(match[2], where);
+    const line = solution.match(/\*\*Answer: (\d{1,3})\*\*/);
+    if (!line || Number(line[1]) !== data.answer) errors.push(where + ': the solution must end with the answer line **Answer: ' + data.answer + '**');
+    const seen = (contestsSeen[contest] ??= []);
+    if (seen.some((other) => other.order === data.order)) errors.push(where + ': another question already uses order ' + data.order);
+    seen.push(data);
+    return;
+  }
   const choices = (data.choices || []).map(normalize);
   if (choices.length !== 5) errors.push(where + ': a contest question needs exactly 5 choices');
   checkChoiceOrder(data.choices, where);
@@ -584,6 +639,32 @@ for (const [name, unit] of Object.entries(units)) {
   }
   (lessonsDone || REQUIRE_FULL_STANDARD ? errors : gaps).push(...unit.lessonGaps);
   (problemsDone || REQUIRE_FULL_STANDARD ? errors : gaps).push(...unit.problemGaps);
+}
+
+// ---- Lesson videos (src/content/en/videos.yaml) ----
+// Every English lesson needs at least one video, and every entry has to name a real lesson.
+const videoFile = join(root, 'en', 'videos.yaml');
+if (existsSync(videoFile)) {
+  const where = relative('.', videoFile);
+  const entries = parse(readFileSync(videoFile, 'utf8')).lessons || {};
+  const ids = new Set();
+  for (const [key, list] of Object.entries(entries)) {
+    const [unit, lesson] = key.split('/');
+    if (!existsSync(join(root, 'en', 'units', unit, 'lessons', lesson + '.md'))) errors.push(where + ': "' + key + '" doesn\'t match a lesson');
+    for (const video of list || []) {
+      if (!/^[\w-]{11}$/.test(String(video.id))) errors.push(where + ': "' + key + '" has a video id that isn\'t 11 characters');
+      if (!video.title || !video.channel) errors.push(where + ': "' + key + '" needs a title and channel for every video');
+      if (ids.has(key + video.id)) errors.push(where + ': "' + key + '" lists the same video twice');
+      ids.add(key + video.id);
+    }
+  }
+  for (const [name, lessons] of Object.entries(lessonsSeen)) {
+    const unit = name.split('/').pop();
+    if (!/\/en\/units\//.test(name.replace(/\\/g, '/'))) continue;
+    for (const lesson of lessons) {
+      if (!entries[unit + '/' + lesson]?.length) errors.push(where + ': lesson ' + unit + '/' + lesson + ' needs a video');
+    }
+  }
 }
 
 warnings.forEach((warning) => console.warn(`WARNING  ${warning}`));

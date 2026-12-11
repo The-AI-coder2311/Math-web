@@ -92,6 +92,30 @@ Each exterior angle is $180 - 156 = 24$ degrees. So there are $360 \div 24 = 15$
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+The angles of a triangle are in the ratio $2 : 3 : 4$. What is the smallest exterior angle of the triangle?
+
+<details class="check"><summary>Show a hint</summary>
+
+An exterior angle is $180°$ minus the interior angle next to it. The smallest exterior angle is next to the largest interior angle.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+The angles are $2x + 3x + 4x = 9x = 180$, so $x = 20$, and the angles are $40°$, $60°$ and $80°$.
+
+The exterior angles are $140°$, $120°$ and $100°$. The smallest is $100°$.
+
+**Answer:** $100°$
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

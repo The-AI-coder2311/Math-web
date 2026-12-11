@@ -111,6 +111,30 @@ The area is 12. So $R = \frac{5 \times 5 \times 6}{4 \times 12} = \frac{150}{48}
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+A square is drawn inside a circle with all four corners on the circle. Then a smaller circle is drawn inside the square, touching all four sides. What is the ratio of the area of the big circle to the area of the small circle?
+
+<details class="check"><summary>Show a hint</summary>
+
+Give the square side 1. Find both radii.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+With square side 1, the small circle has radius $\frac{1}{2}$. The big circle's diameter is the square's diagonal, $\sqrt{2}$, so its radius is $\frac{\sqrt{2}}{2}$.
+
+The ratio of areas is the ratio of the squared radii: $\frac{1/2}{1/4} = 2$.
+
+**Answer:** 2
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

@@ -111,6 +111,30 @@ There are $4^3 = 64$ codes. With no matching neighbors, there are $4 \times 3 \t
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+How many three-digit numbers have at least one digit that is a 7?
+
+<details class="check"><summary>Show a hint</summary>
+
+Count the three-digit numbers with no 7 at all.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+There are 900 three-digit numbers. Count the ones with no 7: the first digit has 8 choices (1 to 9 except 7), and the other two digits have 9 choices each (0 to 9 except 7). That's $8 \times 9 \times 9 = 648$.
+
+So $900 - 648 = 252$ numbers have at least one 7.
+
+**Answer:** 252
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

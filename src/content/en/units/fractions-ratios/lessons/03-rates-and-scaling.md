@@ -103,6 +103,30 @@ One machine makes 1 toy in 5 minutes. With 100 machines, each makes its one toy 
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+Six cats catch 6 mice in 6 minutes. At the same rate, how many cats are needed to catch 100 mice in 50 minutes?
+
+<details class="check"><summary>Show a hint</summary>
+
+How long does it take one cat to catch one mouse?
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+Six cats catch 6 mice in 6 minutes, so each cat catches 1 mouse every 6 minutes. In 50 minutes, one cat catches $\frac{50}{6} = \frac{25}{3}$ mice.
+
+To catch 100 mice, you need $100 \div \frac{25}{3} = 12$ cats.
+
+**Answer:** 12
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

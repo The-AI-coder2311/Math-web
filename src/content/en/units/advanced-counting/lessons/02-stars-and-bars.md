@@ -112,6 +112,30 @@ Without a limit, there are $\binom{9}{2} = 36$ ways. If one number is 6 or more,
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+How many solutions in non-negative whole numbers does $a + b + c + d = 10$ have, if $a \ge 2$?
+
+<details class="check"><summary>Show a hint</summary>
+
+Give $a$ its 2 first. How much is left to share?
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+Set $a = 2 + a'$ with $a' \ge 0$. Then $a' + b + c + d = 8$. Stars and bars with 8 stars and 3 bars gives
+
+$$\binom{11}{3} = 165$$
+
+**Answer:** 165
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

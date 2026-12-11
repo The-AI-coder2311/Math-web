@@ -119,6 +119,30 @@ A cut of 1 gives 64, a cut of 2 gives $6 \times 6 \times 2 = 72$, and a cut of 3
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+A $3 \times 4 \times 5$ box is painted on the outside and then cut into 60 unit cubes. How many of the cubes have paint on exactly one face?
+
+<details class="check"><summary>Show a hint</summary>
+
+A cube with exactly one painted face sits in the middle of a face, not on an edge.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+On each face, the cubes with one painted face form a rectangle 2 smaller in each direction. The two $3 \times 4$ faces each give $1 \times 2 = 2$. The two $3 \times 5$ faces each give $1 \times 3 = 3$. The two $4 \times 5$ faces each give $2 \times 3 = 6$.
+
+Total: $2(2 + 3 + 6) = 22$.
+
+**Answer:** 22
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

@@ -112,6 +112,28 @@ List the numbers that are 6 mod 7: 6, 13, 20, 27, 34. Only 34 has a remainder of
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+A group of students lines up in rows. In rows of 3, one student is left over. In rows of 4, two are left over. In rows of 5, three are left over. What is the smallest possible number of students?
+
+<details class="check"><summary>Show a hint</summary>
+
+Notice that in each case, the number is 2 short of a full row.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+The number is 2 short of a multiple of 4 and 2 short of a multiple of 5, so $n + 2$ is a multiple of 20. Try $n = 18, 38, 58, \dots$ for remainder 1 when divided by 3. 18 leaves 0, 38 leaves 2, and 58 leaves 1.
+
+**Answer:** 58
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

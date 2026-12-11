@@ -163,6 +163,30 @@ The middle is 7, and $7(49 - d^2) = 231$ gives $d = 4$. So the largest is 11.
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+How many terms of the sequence $7, 11, 15, 19, \ldots$ are less than 1000?
+
+<details class="check"><summary>Show a hint</summary>
+
+The $n$th term is $7 + 4(n - 1)$.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+We need $7 + 4(n - 1) < 1000$, so $4(n - 1) < 993$ and $n - 1 < 248.25$. The largest whole number that works is $n - 1 = 248$, so $n = 249$.
+
+Check: the 249th term is $7 + 4 \times 248 = 999$, and the next is 1003.
+
+**Answer:** 249
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

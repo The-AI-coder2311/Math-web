@@ -1,6 +1,6 @@
 # Count Me In
 
-A free, beginner-friendly website that helps students from underserved schools get into math competitions (AMC 8 and MATHCOUNTS level), and helps teachers with no competition background start a math team.
+A free, beginner-friendly website that helps students from underserved schools get into math competitions, from the AMC 8 and MATHCOUNTS up to the AMC 12 and the AIME, and helps teachers with no competition background start a math team.
 
 It's a static [Astro](https://astro.build) site. Lessons and problems are plain text files, so you can add content without touching code. There's no login, tracking, or ads, and practice progress is saved only in the student's own browser. The optional [live competitions](#live-competitions-and-the-admin-account) are the one exception: students make an account with a username and password (no email), and their answers are saved on a free Supabase database so they can be graded.
 
@@ -54,6 +54,7 @@ src/
     formulas.yaml         The Formulas page, with its practice examples
     glossary.yaml         The Glossary page, and which lesson links to each word
     placement.yaml        The placement quiz at /pathway/start/
+    videos.yaml           The YouTube video (or videos) for each lesson
     ml/                   The Machine Learning path: path.yaml, plus a lesson and questions per topic
     strategy.yaml         Practice questions for the contest strategy lesson
     units/counting/
@@ -100,6 +101,7 @@ On GitHub Pages, a site at `https://YOUR-USERNAME.github.io/YOUR-REPO/` can't co
 | Placement quiz | `/pathway/start/` | `placement.yaml` |
 | Machine Learning path | `/ml/` | `ml/path.yaml` and `ml/<topic>/` (see [below](#the-machine-learning-path)) |
 | Practice contests | `/contests/` | `contests/<name>/` |
+| AIME guide and AIME practice exams | `/contests/aime/` | `pages/aime-guide.md` and `contests/aime-practice-1/`, `contests/aime-practice-2/` |
 | Contest strategy lesson | `/contests/strategy/` | `pages/contest-strategy.md` and `strategy.yaml` |
 | Printable answer sheet, one per practice contest | `/contests/practice-contest-a/answer-sheet/` | Built from the contest. It has one row of bubbles for each question |
 | Formula and strategy sheet, one per level | `/pathway/level-1/cheat-sheet/` | Built from each lesson's "Remember this" card |
@@ -135,7 +137,11 @@ The unit stops saying "Coming soon" and becomes clickable as soon as it has a le
 
 ## Add a lesson
 
-Copy `templates/lesson-template.md` into the unit's `lessons/` folder and follow the notes in it. Number the file so it lands in the right place. Run `npm run verify`, which checks that the lesson has its required parts: a big idea, 3 to 5 worked examples, a check-yourself question, a Going deeper section, common traps, a contest strategy box, connections, and a summary card, in 900 to 1,500 words.
+Copy `templates/lesson-template.md` into the unit's `lessons/` folder and follow the notes in it. Number the file so it lands in the right place. Run `npm run verify`, which checks that the lesson has its required parts: a big idea, 3 to 5 worked examples, a check-yourself question, a Going deeper section, common traps, a contest strategy box, connections, and a summary card, in 900 to 2,000 words. Every lesson also has a **Challenge problem** box (a harder, contest-level problem with a hidden hint and solution), and the template shows its layout.
+
+### Lesson videos
+
+Every lesson has a "Watch a video" box near the top, listed in `src/content/en/videos.yaml` under the lesson's `unit/lesson` name, with each video's YouTube `id`, `title`, `channel` and `length`. A lesson can list more than one. The video loads from `youtube-nocookie.com` only after the student presses play, so nothing is sent to YouTube before that, and without JavaScript the button is a plain link to YouTube. Spanish lessons show the same English videos, marked "(en inglés)". `npm run verify` checks that every English lesson has a video and that every entry names a real lesson. The videos come from free educational channels such as Art of Problem Solving, Khan Academy, 3Blue1Brown, Numberphile, Math Antics and MIT OpenCourseWare. **Check the links once a year**, since a channel can remove a video.
 
 ### The levels
 
@@ -144,7 +150,7 @@ Copy `templates/lesson-template.md` into the unit's `lessons/` folder and follow
 | 1: First Steps | Complete beginners, early AMC 8 questions | All 6 units are written |
 | 2: Contest Ready | Middle and later AMC 8 questions, MATHCOUNTS | All 7 units are written |
 | 3: Road to the AMC 10 | Students who finished Level 2 | All 7 units are written |
-| 4: Toward the AMC 12 | High school contest math | Planned, with no units written yet |
+| 4: The AMC 12 and the AIME | High school contest math, AMC 12 and AIME | All 5 units are written (English only), plus two AIME practice exams |
 
 Problems can be marked `easy`, `medium`, or `hard`. Use `hard` for problems that combine ideas or need a step the student has to come up with on their own.
 
@@ -154,9 +160,11 @@ The topic order for Levels 3 and 4 follows the chapters of *Mastering AMC 10/12*
 
 **A level review** is a unit marked `review: true` in `pathway.yaml`. It has problems but no lessons. Each problem uses `from: unit/lesson-file` in place of `lesson:`, which adds a link back to that lesson.
 
+**An AIME-style contest** uses `style: AIME` in `contest.yaml` and has 15 questions. Its questions have no `choices`: the `answer` is a whole number from 0 to 999, and the solution ends with a line like `**Answer: 42**`. Students type their answers, and the answer sheet has three digit boxes per question. Name the folder `aime-...` so the content editor shows the right fields. The AIME guide at `/contests/aime/` lives in `pages/aime-guide.md`.
+
 **A practice contest** (also called a practice test) lives in `src/content/en/contests/<name>/`:
 
-- `contest.yaml` sets the `title`, `summary`, `style` (`AMC 8` or `AMC 10`), `level` (the pathway level whose ideas it uses, so the pathway page can link to it), `order`, and `minutes`.
+- `contest.yaml` sets the `title`, `summary`, `style` (`AMC 8`, `AMC 10` or `AIME`), `level` (the pathway level whose ideas it uses, so the pathway page can link to it), `order`, and `minutes`.
 - `problems/01.md`, `problems/02.md`, and so on hold 15 or 25 questions, easiest first. Each one needs `order`, `topic`, `from`, 5 `choices`, `answer`, and `verify`, followed by the question and a `## Solution` section ending in the `**Answer: (C) 12**` line.
 
 The test page explains the rules, has an optional timer, lets students mark questions to come back to, and shows a numbered list of every question. The results screen shows the score, every solution, and a "what to review" list of the units the student missed most. The best score is saved under `count-me-in-contests-v1`.
@@ -217,6 +225,10 @@ It can't tell whether a problem is worded clearly, or whether your `verify` code
 | `gcd(a, b)`, `lcm(a, b)` | Greatest common factor, least common multiple | `lcm(4, 6)` gives `12` |
 | `fraction(n, d)` | A fraction in lowest terms | `fraction(2, 6)` gives `"1/3"` |
 | `pi(n)` | An answer written with $\pi$ | `pi(16)` matches the choice `$16\pi$` |
+| `choose(n, k)` | Ways to choose k items from n | `choose(5, 2)` gives `10` |
+| `toFraction(x)` | A decimal that should be a simple fraction, as text | `toFraction(0.375)` gives `"3/8"` |
+| `roots(coefficients)` | Every root of a polynomial, as `[real, imaginary]` pairs, found numerically | `roots([1, 0, 1])` gives about `[[0, 1], [0, -1]]` |
+| `cprod(list)` | Multiplies complex numbers written as `[real, imaginary]` pairs | `cprod([[0, 1], [0, 1]])` gives `[-1, 0]` |
 
 Here's an example: "How many three-digit numbers have only odd digits?"
 

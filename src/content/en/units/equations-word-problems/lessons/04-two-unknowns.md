@@ -112,6 +112,30 @@ Adding all three gives $2(a + b + c) = 28$, so the total is 14. Then $c = 14 - 7
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+Adult tickets cost \$8 and child tickets cost \$5. A school sold 50 tickets for a total of \$310. How many adult tickets were sold?
+
+<details class="check"><summary>Show a hint</summary>
+
+If all 50 tickets were child tickets, how much money would that be?
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+If all 50 were child tickets, that would bring in $50 \times 5 = 250$ dollars. The real total is 60 dollars more. Each adult ticket adds 3 dollars more than a child ticket, so there are $60 \div 3 = 20$ adult tickets.
+
+Check: $20 \times 8 + 30 \times 5 = 160 + 150 = 310$.
+
+**Answer:** 20
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

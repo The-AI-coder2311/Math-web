@@ -111,6 +111,30 @@ Bo has 3 possible jobs, and the other two jobs can go to $5 \times 4 = 20$ pairs
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+How many three-digit numbers have three different digits?
+
+<details class="check"><summary>Show a hint</summary>
+
+Fill the digits from left to right. Be careful with 0.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+The first digit can be 1 through 9: 9 choices. The second digit can be anything except the first digit, including 0: 9 choices. The third digit can't match either of the first two: 8 choices.
+
+$$9 \times 9 \times 8 = 648$$
+
+**Answer:** 648
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

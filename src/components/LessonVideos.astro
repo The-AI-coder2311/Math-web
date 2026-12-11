@@ -1,0 +1,58 @@
+---
+import { getCollection } from 'astro:content';
+import { t, type Locale } from '../i18n/config';
+
+// The "Watch a video" box near the top of a lesson. Nothing loads from YouTube until the
+// student presses play, and then only from youtube-nocookie.com. Without JavaScript, the
+// button is a plain link to the video on YouTube.
+interface Props {
+  lang: Locale;
+  unit: string;
+  lesson: string;
+}
+
+const { lang, unit, lesson } = Astro.props;
+const text = t(lang).lesson;
+const [file] = (await getCollection('videos')).filter((entry) => entry.id.startsWith('en/'));
+const videos = file?.data.lessons[`${unit}/${lesson}`] ?? [];
+---
+{videos.length > 0 && (
+  <section class="card lesson-video no-print" aria-labelledby="lesson-video-title">
+    <h2 id="lesson-video-title">{text.videoTitle} {text.videoInEnglish && <span class="muted">{text.videoInEnglish}</span>}</h2>
+    <p>{videos.length > 1 ? text.videoIntroMany : text.videoIntro}</p>
+    {videos.map((video) => (
+      <div class="video-slot" data-video={video.id} data-video-title={video.title}>
+        <a class="video-play" href={`https://www.youtube.com/watch?v=${video.id}`} data-video-play>
+          <span class="video-play-icon" aria-hidden="true">&#9654;</span>
+          <span>
+            <span class="sr-only">{text.videoPlay(video.title)}</span>
+            <strong aria-hidden="true">{video.title}</strong>
+            <span class="muted video-meta">{text.videoBy(video.channel, video.length)}</span>
+          </span>
+        </a>
+      </div>
+    ))}
+    <p class="muted video-note">{text.videoPrivacy}</p>
+  </section>
+)}
+<script>
+  // Swaps a play button for the real player, so YouTube is only contacted after a click.
+  document.querySelectorAll<HTMLElement>('[data-video]').forEach((slot) => {
+    const link = slot.querySelector<HTMLAnchorElement>('[data-video-play]');
+    link?.addEventListener('click', (event) => {
+      event.preventDefault();
+      const frame = document.createElement('iframe');
+      frame.src = `https://www.youtube-nocookie.com/embed/${slot.dataset.video}?autoplay=1&rel=0`;
+      frame.title = slot.dataset.videoTitle as string;
+      frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      frame.allowFullscreen = true;
+      frame.loading = 'lazy';
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      const box = document.createElement('div');
+      box.className = 'video-frame';
+      box.append(frame);
+      slot.replaceChildren(box);
+      frame.focus();
+    });
+  });
+</script>

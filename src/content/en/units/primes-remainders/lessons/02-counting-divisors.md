@@ -122,6 +122,30 @@ $45 = 3^2 \times 5$. The sums are $1 + 3 + 9 = 13$ and $1 + 5 = 6$, so the total
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+How many positive divisors of 720 are odd?
+
+<details class="check"><summary>Show a hint</summary>
+
+Factor 720. An odd divisor can't use any factor of 2.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+$720 = 2^4 \times 3^2 \times 5$. An odd divisor uses no 2s, so it looks like $3^b \times 5^c$ with $b$ from 0 to 2 and $c$ from 0 to 1.
+
+That's $3 \times 2 = 6$ odd divisors: 1, 3, 5, 9, 15 and 45.
+
+**Answer:** 6
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

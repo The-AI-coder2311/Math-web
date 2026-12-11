@@ -124,6 +124,30 @@ Starting at $5!$, each term is a multiple of 5. So only $1 + 2 + 6 + 24 = 33$ ma
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+What is the units digit of $3^{2026} + 7^{2026}$?
+
+<details class="check"><summary>Show a hint</summary>
+
+Units digits of powers of 3 cycle 3, 9, 7, 1. Powers of 7 cycle 7, 9, 3, 1.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+Both cycles have length 4, and $2026 = 4 \times 506 + 2$, so each power is in position 2 of its cycle. The units digit of $3^{2026}$ is 9, and the units digit of $7^{2026}$ is 9.
+
+Their sum ends in the units digit of $9 + 9 = 18$, which is 8.
+
+**Answer:** 8
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

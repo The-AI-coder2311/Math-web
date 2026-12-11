@@ -116,6 +116,32 @@ Read the table at $x = 3$, $y = 3$. It's 5.
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+A path goes from $(0, 0)$ to $(5, 5)$ on a grid, one step right or one step up at a time. How many such paths avoid the point $(2, 2)$?
+
+<details class="check"><summary>Show a hint</summary>
+
+Count all paths, then subtract the paths that go through $(2, 2)$.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+All paths: choose which 5 of the 10 steps go right, $\binom{10}{5} = 252$.
+
+Paths through $(2, 2)$: get there in $\binom{4}{2} = 6$ ways, then go from $(2, 2)$ to $(5, 5)$ in $\binom{6}{3} = 20$ ways, for $6 \times 20 = 120$ paths.
+
+So $252 - 120 = 132$ paths avoid it.
+
+**Answer:** 132
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

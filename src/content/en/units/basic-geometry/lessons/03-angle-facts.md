@@ -107,6 +107,30 @@ From the 2 to the 6 is 4 hour marks, or $120^\circ$. The hour hand has moved $15
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+The five angles of a pentagon measure $x$, $x + 10$, $x + 20$, $x + 30$ and $x + 40$ degrees. What is the largest angle?
+
+<details class="check"><summary>Show a hint</summary>
+
+The angles of a pentagon add up to $540°$, since a pentagon can be split into 3 triangles.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+Add the angles: $5x + 100 = 540$, so $5x = 440$ and $x = 88$.
+
+The largest angle is $88 + 40 = 128$ degrees.
+
+**Answer:** $128°$
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

@@ -86,6 +86,7 @@ const topicsFor = (competition: string) =>
       <h3><a href={href(lang, 'contests/')}>{text.contests}</a></h3>
       <ul>
         <li><a href={href(lang, 'contests/strategy/')}>{all.strategy.title}</a></li>
+        <li><a href={href(lang, 'contests/aime/')}>{all.contests.aimeGuide}</a></li>
         {contests.map((contest) => (
           <li>
             <a href={href(lang, `contests/${contest.slug}/`)}>{contest.title}</a>

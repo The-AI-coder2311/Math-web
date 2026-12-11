@@ -310,7 +310,7 @@
       },
       {
         "level": 4,
-        "levelTitle": "Level 4: Toward the AMC 12",
+        "levelTitle": "Level 4: The AMC 12 and the AIME",
         "difficulty": "Expert",
         "competitions": [
           "AMC 12"
@@ -318,12 +318,12 @@
         "slug": "expected-value",
         "title": "Expected Value & Probability States",
         "review": false,
-        "lessons": 0,
-        "problems": 0
+        "lessons": 3,
+        "problems": 30
       },
       {
         "level": 4,
-        "levelTitle": "Level 4: Toward the AMC 12",
+        "levelTitle": "Level 4: The AMC 12 and the AIME",
         "difficulty": "Expert",
         "competitions": [
           "AMC 12"
@@ -331,12 +331,12 @@
         "slug": "polynomials",
         "title": "Polynomials",
         "review": false,
-        "lessons": 0,
-        "problems": 0
+        "lessons": 3,
+        "problems": 30
       },
       {
         "level": 4,
-        "levelTitle": "Level 4: Toward the AMC 12",
+        "levelTitle": "Level 4: The AMC 12 and the AIME",
         "difficulty": "Expert",
         "competitions": [
           "AMC 12"
@@ -344,12 +344,12 @@
         "slug": "logarithms",
         "title": "Logarithms",
         "review": false,
-        "lessons": 0,
-        "problems": 0
+        "lessons": 3,
+        "problems": 30
       },
       {
         "level": 4,
-        "levelTitle": "Level 4: Toward the AMC 12",
+        "levelTitle": "Level 4: The AMC 12 and the AIME",
         "difficulty": "Expert",
         "competitions": [
           "AMC 12"
@@ -357,12 +357,12 @@
         "slug": "trigonometry",
         "title": "Trigonometry",
         "review": false,
-        "lessons": 0,
-        "problems": 0
+        "lessons": 3,
+        "problems": 30
       },
       {
         "level": 4,
-        "levelTitle": "Level 4: Toward the AMC 12",
+        "levelTitle": "Level 4: The AMC 12 and the AIME",
         "difficulty": "Expert",
         "competitions": [
           "AMC 12"
@@ -370,8 +370,8 @@
         "slug": "complex-numbers",
         "title": "Complex Numbers",
         "review": false,
-        "lessons": 0,
-        "problems": 0
+        "lessons": 3,
+        "problems": 30
       }
     ],
     "lessons": [
@@ -1725,6 +1725,231 @@
         "summary": "Work backward from the end of a game to label every position as winning or losing, find the pattern, and use it or copy your opponent to win.",
         "minutes": 12,
         "path": "pathway/pigeonholes-invariants/03-winning-games/"
+      },
+      {
+        "level": 4,
+        "levelTitle": "Level 4: The AMC 12 and the AIME",
+        "difficulty": "Expert",
+        "competitions": [
+          "AMC 12"
+        ],
+        "unit": "expected-value",
+        "topic": "Expected Value & Probability States",
+        "slug": "01-expected-value-tools",
+        "title": "The Expected Value Toolkit",
+        "summary": "Use weighted averages, linearity, and the waiting-time rule to find what happens on average, and decide when a game is worth playing.",
+        "minutes": 14,
+        "path": "pathway/expected-value/01-expected-value-tools/"
+      },
+      {
+        "level": 4,
+        "levelTitle": "Level 4: The AMC 12 and the AIME",
+        "difficulty": "Expert",
+        "competitions": [
+          "AMC 12"
+        ],
+        "unit": "expected-value",
+        "topic": "Expected Value & Probability States",
+        "slug": "02-states-and-recursion",
+        "title": "States and Recursion",
+        "summary": "Turn a game that could go on forever into a few positions, write one equation for each, and solve for probabilities and expected waiting times.",
+        "minutes": 15,
+        "path": "pathway/expected-value/02-states-and-recursion/"
+      },
+      {
+        "level": 4,
+        "levelTitle": "Level 4: The AMC 12 and the AIME",
+        "difficulty": "Expert",
+        "competitions": [
+          "AMC 12"
+        ],
+        "unit": "expected-value",
+        "topic": "Expected Value & Probability States",
+        "slug": "03-geometric-probability",
+        "title": "Geometric Probability",
+        "summary": "When a random choice can land anywhere on a segment or in a region, find the chance by comparing lengths or areas, and turn two random numbers into one random point.",
+        "minutes": 14,
+        "path": "pathway/expected-value/03-geometric-probability/"
+      },
+      {
+        "level": 4,
+        "levelTitle": "Level 4: The AMC 12 and the AIME",
+        "difficulty": "Expert",
+        "competitions": [
+          "AMC 12"
+        ],
+        "unit": "polynomials",
+        "topic": "Polynomials",
+        "slug": "01-remainder-and-factor",
+        "title": "Remainders and Factors Without Dividing",
+        "summary": "Use the Remainder and Factor Theorems to find remainders, missing coefficients, and sums of coefficients by plugging in a single number.",
+        "minutes": 14,
+        "path": "pathway/polynomials/01-remainder-and-factor/"
+      },
+      {
+        "level": 4,
+        "levelTitle": "Level 4: The AMC 12 and the AIME",
+        "difficulty": "Expert",
+        "competitions": [
+          "AMC 12"
+        ],
+        "unit": "polynomials",
+        "topic": "Polynomials",
+        "slug": "02-vieta-any-degree",
+        "title": "Vieta's Formulas for Any Degree",
+        "summary": "Read the sum, the pairwise products, and the product of a polynomial's roots straight from its coefficients, then combine them to answer questions about the roots without finding them.",
+        "minutes": 15,
+        "path": "pathway/polynomials/02-vieta-any-degree/"
+      },
+      {
+        "level": 4,
+        "levelTitle": "Level 4: The AMC 12 and the AIME",
+        "difficulty": "Expert",
+        "competitions": [
+          "AMC 12"
+        ],
+        "unit": "polynomials",
+        "topic": "Polynomials",
+        "slug": "03-building-new-polynomials",
+        "title": "Building New Polynomials From Old Roots",
+        "summary": "Make a polynomial whose roots are doubled, shifted, or flipped, and use power sums to find expressions like the sum of the cubes of the roots.",
+        "minutes": 15,
+        "path": "pathway/polynomials/03-building-new-polynomials/"
+      },
+      {
+        "level": 4,
+        "levelTitle": "Level 4: The AMC 12 and the AIME",
+        "difficulty": "Expert",
+        "competitions": [
+          "AMC 12"
+        ],
+        "unit": "logarithms",
+        "topic": "Logarithms",
+        "slug": "01-what-is-a-log",
+        "title": "What a Logarithm Asks",
+        "summary": "Read a logarithm as a question about exponents, evaluate logs by rewriting numbers as powers, and use logs to estimate how many digits a huge number has.",
+        "minutes": 13,
+        "path": "pathway/logarithms/01-what-is-a-log/"
+      },
+      {
+        "level": 4,
+        "levelTitle": "Level 4: The AMC 12 and the AIME",
+        "difficulty": "Expert",
+        "competitions": [
+          "AMC 12"
+        ],
+        "unit": "logarithms",
+        "topic": "Logarithms",
+        "slug": "02-log-rules",
+        "title": "The Log Rules",
+        "summary": "Combine, split, and change the base of logarithms using the product, quotient, power and change-of-base rules, and collapse long chains of logs.",
+        "minutes": 14,
+        "path": "pathway/logarithms/02-log-rules/"
+      },
+      {
+        "level": 4,
+        "levelTitle": "Level 4: The AMC 12 and the AIME",
+        "difficulty": "Expert",
+        "competitions": [
+          "AMC 12"
+        ],
+        "unit": "logarithms",
+        "topic": "Logarithms",
+        "slug": "03-log-equations",
+        "title": "Solving Exponential and Log Equations",
+        "summary": "Solve equations with unknown exponents or logs by matching bases, rewriting in exponent form, and substituting, then check for solutions that don't work.",
+        "minutes": 15,
+        "path": "pathway/logarithms/03-log-equations/"
+      },
+      {
+        "level": 4,
+        "levelTitle": "Level 4: The AMC 12 and the AIME",
+        "difficulty": "Expert",
+        "competitions": [
+          "AMC 12"
+        ],
+        "unit": "trigonometry",
+        "topic": "Trigonometry",
+        "slug": "01-unit-circle",
+        "title": "Sine and Cosine on the Unit Circle",
+        "summary": "Define sine and cosine as coordinates on a circle of radius 1, find exact values for special angles in every quadrant, and use the Pythagorean identity.",
+        "minutes": 15,
+        "path": "pathway/trigonometry/01-unit-circle/"
+      },
+      {
+        "level": 4,
+        "levelTitle": "Level 4: The AMC 12 and the AIME",
+        "difficulty": "Expert",
+        "competitions": [
+          "AMC 12"
+        ],
+        "unit": "trigonometry",
+        "topic": "Trigonometry",
+        "slug": "02-identities",
+        "title": "Trig Identities: Combining and Splitting Angles",
+        "summary": "Use the angle-sum and double-angle formulas to find exact values like the cosine of 75 degrees, and turn messy trig expressions into simple numbers.",
+        "minutes": 15,
+        "path": "pathway/trigonometry/02-identities/"
+      },
+      {
+        "level": 4,
+        "levelTitle": "Level 4: The AMC 12 and the AIME",
+        "difficulty": "Expert",
+        "competitions": [
+          "AMC 12"
+        ],
+        "unit": "trigonometry",
+        "topic": "Trigonometry",
+        "slug": "03-law-of-sines-cosines",
+        "title": "The Laws of Sines and Cosines",
+        "summary": "Find missing sides and angles in any triangle, not only right triangles, and connect a triangle's sides to the circle around it.",
+        "minutes": 15,
+        "path": "pathway/trigonometry/03-law-of-sines-cosines/"
+      },
+      {
+        "level": 4,
+        "levelTitle": "Level 4: The AMC 12 and the AIME",
+        "difficulty": "Expert",
+        "competitions": [
+          "AMC 12"
+        ],
+        "unit": "complex-numbers",
+        "topic": "Complex Numbers",
+        "slug": "01-imaginary-unit",
+        "title": "The Imaginary Unit",
+        "summary": "Work with i, the number whose square is -1, to add, multiply and divide complex numbers, simplify powers of i, and solve every quadratic equation.",
+        "minutes": 14,
+        "path": "pathway/complex-numbers/01-imaginary-unit/"
+      },
+      {
+        "level": 4,
+        "levelTitle": "Level 4: The AMC 12 and the AIME",
+        "difficulty": "Expert",
+        "competitions": [
+          "AMC 12"
+        ],
+        "unit": "complex-numbers",
+        "topic": "Complex Numbers",
+        "slug": "02-complex-plane",
+        "title": "The Complex Plane: Lengths and Angles",
+        "summary": "Picture complex numbers as points, measure their distance from zero, and see why multiplying multiplies lengths and adds angles, which makes big powers easy.",
+        "minutes": 15,
+        "path": "pathway/complex-numbers/02-complex-plane/"
+      },
+      {
+        "level": 4,
+        "levelTitle": "Level 4: The AMC 12 and the AIME",
+        "difficulty": "Expert",
+        "competitions": [
+          "AMC 12"
+        ],
+        "unit": "complex-numbers",
+        "topic": "Complex Numbers",
+        "slug": "03-roots-of-unity",
+        "title": "Roots of Unity",
+        "summary": "Find all the solutions of z^n = 1 as equally spaced points on a circle, and use the facts that they add to zero and cycle to simplify sums, products and counting problems.",
+        "minutes": 15,
+        "path": "pathway/complex-numbers/03-roots-of-unity/"
       }
     ]
   },
@@ -2039,7 +2264,7 @@
       },
       {
         "level": 4,
-        "levelTitle": "Nivel 4: Hacia el AMC 12",
+        "levelTitle": "Nivel 4: El AMC 12 y el AIME",
         "difficulty": "Experto",
         "competitions": [
           "AMC 12"
@@ -2052,7 +2277,7 @@
       },
       {
         "level": 4,
-        "levelTitle": "Nivel 4: Hacia el AMC 12",
+        "levelTitle": "Nivel 4: El AMC 12 y el AIME",
         "difficulty": "Experto",
         "competitions": [
           "AMC 12"
@@ -2065,7 +2290,7 @@
       },
       {
         "level": 4,
-        "levelTitle": "Nivel 4: Hacia el AMC 12",
+        "levelTitle": "Nivel 4: El AMC 12 y el AIME",
         "difficulty": "Experto",
         "competitions": [
           "AMC 12"
@@ -2078,7 +2303,7 @@
       },
       {
         "level": 4,
-        "levelTitle": "Nivel 4: Hacia el AMC 12",
+        "levelTitle": "Nivel 4: El AMC 12 y el AIME",
         "difficulty": "Experto",
         "competitions": [
           "AMC 12"
@@ -2091,7 +2316,7 @@
       },
       {
         "level": 4,
-        "levelTitle": "Nivel 4: Hacia el AMC 12",
+        "levelTitle": "Nivel 4: El AMC 12 y el AIME",
         "difficulty": "Experto",
         "competitions": [
           "AMC 12"

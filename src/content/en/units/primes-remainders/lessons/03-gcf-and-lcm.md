@@ -106,6 +106,30 @@ $91 = 35 \times 2 + 21$. Then $35 = 21 \times 1 + 14$. Then $21 = 14 \times 1 + 
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+Two numbers have a greatest common factor of 12 and a least common multiple of 360. One of the numbers is 72. What is the other?
+
+<details class="check"><summary>Show a hint</summary>
+
+For any two numbers, GCF × LCM = the product of the numbers.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+Since the product of two numbers equals their GCF times their LCM, the other number is $\frac{12 \times 360}{72} = \frac{4320}{72} = 60$.
+
+Check: the GCF of 72 and 60 is 12, and their LCM is 360.
+
+**Answer:** 60
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

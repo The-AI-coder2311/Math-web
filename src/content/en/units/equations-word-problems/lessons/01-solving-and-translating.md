@@ -114,6 +114,28 @@ The right side is $4x + 10$. The $x$ terms match, so $k$ must be 10.
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+Three consecutive odd numbers add up to 87. What is the largest of the three?
+
+<details class="check"><summary>Show a hint</summary>
+
+Call the middle number $m$. The others are $m - 2$ and $m + 2$.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+With the middle number $m$, the sum is $(m - 2) + m + (m + 2) = 3m = 87$, so $m = 29$. The numbers are 27, 29 and 31.
+
+**Answer:** 31
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

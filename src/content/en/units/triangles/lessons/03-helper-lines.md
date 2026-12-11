@@ -114,6 +114,28 @@ Each overhang is $\frac{18 - 8}{2} = 5$. That's a 5-12-13 triangle, so the heigh
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+A right triangle has legs 6 and 8. How long is the altitude drawn to its hypotenuse?
+
+<details class="check"><summary>Show a hint</summary>
+
+Find the area two ways: with the legs, and with the hypotenuse as the base.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+The area is $\frac{1}{2} \times 6 \times 8 = 24$. The hypotenuse is 10. Using it as the base, $\frac{1}{2} \times 10 \times h = 24$, so $h = \frac{24}{5}$.
+
+**Answer:** $\frac{24}{5}$
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

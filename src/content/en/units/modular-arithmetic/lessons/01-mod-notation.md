@@ -118,6 +118,30 @@ The values are 1, 3, 7, 13, and 21. Their remainders mod 5 are 1, 3, 2, 3, and 1
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+What is the remainder when $1 + 2 + 3 + \cdots + 100$ is divided by 7?
+
+<details class="check"><summary>Show a hint</summary>
+
+Find the sum first, or reduce it piece by piece.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+The sum is $\frac{100 \times 101}{2} = 5050$. Since $7 \times 721 = 5047$, the remainder is $5050 - 5047 = 3$.
+
+A mod-friendly way: $5050 = 50 \times 101$, and $50 \equiv 1$ and $101 \equiv 3 \pmod 7$, so the product is $\equiv 3$.
+
+**Answer:** 3
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

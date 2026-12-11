@@ -112,6 +112,30 @@ There are 6 red marbles in all, and 2 are from Bag A. So the probability is $\fr
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+You flip a fair coin. On heads, you roll one die. On tails, you roll two dice and add them. What is the probability that your result is 6?
+
+<details class="check"><summary>Show a hint</summary>
+
+Find the chance of 6 on each branch, then weight by the coin.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+On heads, the chance of a 6 is $\frac{1}{6}$. On tails, two dice sum to 6 in 5 ways (1+5, 2+4, 3+3, 4+2, 5+1), so the chance is $\frac{5}{36}$.
+
+$$\frac{1}{2} \times \frac{1}{6} + \frac{1}{2} \times \frac{5}{36} = \frac{6}{72} + \frac{5}{72} = \frac{11}{72}$$
+
+**Answer:** $\frac{11}{72}$
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

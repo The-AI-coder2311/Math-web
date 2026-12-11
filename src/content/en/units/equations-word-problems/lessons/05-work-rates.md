@@ -112,6 +112,32 @@ The rates add up to $\frac{1}{3} + \frac{1}{6} + \frac{1}{4} = \frac{9}{12} = \f
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+Pipe A fills a tank in 3 hours and pipe B fills it in 6 hours. A drain empties a full tank in 4 hours. Starting empty, with both pipes and the drain open, how long does the tank take to fill?
+
+<details class="check"><summary>Show a hint</summary>
+
+Add the rates, treating the drain as a negative rate.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+Per hour, A fills $\frac{1}{3}$ of the tank, B fills $\frac{1}{6}$, and the drain empties $\frac{1}{4}$. Together:
+
+$$\frac{1}{3} + \frac{1}{6} - \frac{1}{4} = \frac{4}{12} + \frac{2}{12} - \frac{3}{12} = \frac{3}{12} = \frac{1}{4}$$
+
+A quarter of the tank fills each hour, so the whole tank takes 4 hours.
+
+**Answer:** 4 hours
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

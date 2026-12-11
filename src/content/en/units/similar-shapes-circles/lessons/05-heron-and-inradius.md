@@ -122,6 +122,30 @@ Here, $s = 21$, so the area is $\sqrt{21 \times 6 \times 7 \times 8} = 84$. It's
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+A triangle has sides 7, 8 and 9. What is the radius of the circle inscribed in it?
+
+<details class="check"><summary>Show a hint</summary>
+
+Use Heron's formula for the area, then area $= rs$.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+The semiperimeter is $s = 12$. Heron's formula gives the area $\sqrt{12 \times 5 \times 4 \times 3} = \sqrt{720} = 12\sqrt{5}$.
+
+Since area $= rs$, the inradius is $r = \frac{12\sqrt{5}}{12} = \sqrt{5}$.
+
+**Answer:** $\sqrt{5}$
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

@@ -124,6 +124,32 @@ $25 - 4 = 21$, $2 \times 5 \times 2 = 20$, and $25 + 4 = 29$. The triple is 20-2
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+A rectangle has a diagonal of length 25 and a perimeter of 62. What is its area?
+
+<details class="check"><summary>Show a hint</summary>
+
+You know $\ell + w$ and $\ell^2 + w^2$. Square the first.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+From the perimeter, $\ell + w = 31$. From the diagonal, $\ell^2 + w^2 = 625$. Squaring the sum:
+
+$$(\ell + w)^2 = \ell^2 + 2\ell w + w^2 = 961$$
+
+So $2\ell w = 961 - 625 = 336$, and the area is $\ell w = 168$. (The sides are 24 and 7.)
+
+**Answer:** 168
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

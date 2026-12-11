@@ -118,6 +118,30 @@ The total east is 8, and the total north is 6. So the distance is $\sqrt{8^2 + 6
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+A 13-foot ladder leans against a wall, with its foot 5 feet from the wall. The foot slides out until it is 12 feet from the wall. How far does the top of the ladder slide down?
+
+<details class="check"><summary>Show a hint</summary>
+
+Find the height of the top of the ladder before and after.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+Before, the height is $\sqrt{13^2 - 5^2} = \sqrt{144} = 12$ feet. After, it is $\sqrt{13^2 - 12^2} = \sqrt{25} = 5$ feet.
+
+The top slides down $12 - 5 = 7$ feet. The foot also moved 7 feet, which is a coincidence of these numbers.
+
+**Answer:** 7 feet
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

@@ -102,6 +102,28 @@ It's half of the arc, which is 70 degrees.
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+Quadrilateral $ABCD$ has all four corners on a circle. Angle $A$ is three times angle $C$. What is angle $C$?
+
+<details class="check"><summary>Show a hint</summary>
+
+Opposite angles of a quadrilateral inscribed in a circle add to $180°$.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+Angles $A$ and $C$ are opposite, so they add to $180°$. With $A = 3C$, we get $4C = 180°$, so $C = 45°$.
+
+**Answer:** $45°$
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

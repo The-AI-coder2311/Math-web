@@ -22,11 +22,13 @@ const text = t(lang).contests;
 const questions = (await getContestProblems(lang, contest.slug)).length;
 const rules = contestRules[contest.style];
 const letters = ['A', 'B', 'C', 'D', 'E'];
+// An AIME answer is three digits, so each row gets three boxes instead of five bubbles.
+const isAime = contest.style === 'AIME';
 ---
 <Base title={text.sheetTitle(contest.title)} description={text.sheetDescription(contest.title, questions)} lang={lang} current="contests">
   <p class="eyebrow no-print"><a href={href(lang, `contests/${contest.slug}/`)}>{text.sheetBack(contest.title)}</a></p>
   <h1>{text.sheetTitle(contest.title)}</h1>
-  <p class="no-print">{text.sheetIntro}</p>
+  <p class="no-print">{isAime ? text.sheetAimeIntro : text.sheetIntro}</p>
   <div class="btn-row no-print">
     <button class="btn btn-primary needs-js" type="button" data-print>{text.sheetPrint}</button>
     <a class="btn" href={href(lang, `teachers/answer-keys/${contest.slug}/`)}>{text.sheetKey}</a>
@@ -45,7 +47,9 @@ const letters = ['A', 'B', 'C', 'D', 'E'];
       {Array.from({ length: questions }, (_, i) => (
         <li>
           <span class="bubble-number">{i + 1}.</span>
-          {letters.map((letter) => <span class="bubble">{letter}</span>)}
+          {isAime
+            ? [0, 1, 2].map(() => <span class="digit-box" aria-hidden="true"></span>)
+            : letters.map((letter) => <span class="bubble">{letter}</span>)}
         </li>
       ))}
     </ol>

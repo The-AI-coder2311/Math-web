@@ -126,6 +126,28 @@ In $200!$, there are $40 + 8 + 1 = 49$ fives. In $100!$, there are 24. So 25 fiv
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+What is the smallest whole number $n$ such that $n!$ ends in exactly 10 zeros?
+
+<details class="check"><summary>Show a hint</summary>
+
+Each multiple of 5 adds a zero, and each multiple of 25 adds an extra one.
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+Count zeros as you go. $40!$ has $8 + 1 = 9$ zeros (eight multiples of 5, plus one extra for 25). The next multiple of 5 is 45, so $41!$ through $44!$ still have 9 zeros, and $45!$ has 10.
+
+**Answer:** 45
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps

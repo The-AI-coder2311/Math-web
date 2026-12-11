@@ -106,6 +106,30 @@ The length ratio is $\frac{2}{3}$, so the top triangle's height is 8. The line i
 
 </section>
 
+<section data-box="challenge">
+
+## Challenge problem
+
+In triangle $ABC$, point $D$ is on $AB$ and point $E$ is on $AC$, with $DE$ parallel to $BC$. If $AD = 4$, $DB = 6$, and triangle $ADE$ has area 16, what is the area of the trapezoid $DECB$?
+
+<details class="check"><summary>Show a hint</summary>
+
+Triangles $ADE$ and $ABC$ are similar. What is the scale factor, and how does area scale?
+
+</details>
+
+<details class="check"><summary>Show the solution</summary>
+
+The scale factor from $ADE$ to $ABC$ is $\frac{AB}{AD} = \frac{10}{4} = \frac{5}{2}$. Areas scale by the square, $\frac{25}{4}$, so triangle $ABC$ has area $16 \times \frac{25}{4} = 100$.
+
+The trapezoid is what's left: $100 - 16 = 84$.
+
+**Answer:** 84
+
+</details>
+
+</section>
+
 <section data-box="traps">
 
 ## Common traps
