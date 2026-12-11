@@ -202,3 +202,112 @@ math:
       After many more steps, $\bar\alpha$ gets close to 0, and the image is nearly pure noise.
 
       **Answer: (B) 0.729**
+deep:
+  - slug: d1-check-variety
+    difficulty: medium
+    question: |
+      A GAN's face images look excellent one at a time. How would you best check whether it has suffered mode collapse?
+    choices: ['Generate many samples and measure their variety, for example by comparing them with each other and with the spread of the real data', 'Look closely at the single best sample', 'Check the discriminator''s final loss only', 'Count the generator''s layers']
+    answer: A
+    mistakes:
+      B: 'Mode collapse is about variety across samples, so one sample cannot reveal it.'
+      C: 'Losses in a GAN are hard to read and do not directly measure variety.'
+      D: 'The architecture does not tell you what the trained generator produces.'
+    hint: |
+      Mode collapse means many samples come out nearly the same.
+    solution: |
+      Collapse shows up across many samples: lots of near-identical faces, or whole groups of the real data, such as older faces, missing. Generating thousands of samples and comparing their spread with the real data, by eye or with metrics like FID or precision and recall for generative models, reveals it.
+
+      **Answer: (A) Generate many samples and measure their variety, for example by comparing them with each other and with the spread of the real data**
+  - slug: d2-memorized-faces
+    difficulty: medium
+    question: |
+      A team finds that some images from their face generator look almost identical to specific photos in the training set. What is the most important concern, and how could they check its extent?
+    choices: ['The generator is too creative', 'Nothing, since copying the training data is the goal', 'The images are too sharp', 'The model has memorized some training images, which can leak private data, so search the training set for each sample''s nearest neighbor']
+    answer: D
+    mistakes:
+      A: 'Copying is the opposite of being creative.'
+      B: 'The goal is new samples from the same distribution, not copies.'
+      C: 'Sharpness is not the issue. Copying real people''s photos is.'
+    hint: |
+      What could go wrong if the training photos were private?
+    solution: |
+      A generative model is supposed to learn the distribution, not store examples. When it reproduces training images, it can leak private or copyrighted material. Comparing many samples with their nearest training images measures how often this happens. Removing duplicates from the training data, which are memorized most easily, reduces it.
+
+      **Answer: (D) The model has memorized some training images, which can leak private data, so search the training set for each sample's nearest neighbor**
+  - slug: d3-blurry-vae
+    difficulty: hard
+    question: |
+      A VAE trained on faces produces recognizable but blurry images, while a diffusion model on the same data produces sharp ones. What is a key reason for the VAE's blur?
+    choices: ['VAEs cannot represent color', 'When several details are plausible, the VAE''s reconstruction loss is lowest near their average, and an average of sharp images looks blurry', 'Diffusion models use more training images', 'Blur means the VAE overfit']
+    answer: B
+    mistakes:
+      A: 'VAEs handle color fine.'
+      C: 'In this comparison, both use the same data.'
+      D: 'Blur comes from averaging, which is closer to underfitting the fine details.'
+    hint: |
+      Recall what squared error does when several different answers are possible.
+    solution: |
+      A VAE's decoder is usually trained with something like squared error. When a code could correspond to many slightly different sharp images, such as strands of hair in different places, the error is lowest at their average, which is a blur. Diffusion models build the image through many small denoising steps that commit to specific details, so they stay sharp.
+
+      **Answer: (B) When several details are plausible, the VAE's reconstruction loss is lowest near their average, and an average of sharp images looks blurry**
+  - slug: d4-slow-diffusion
+    difficulty: hard
+    question: |
+      Why does a diffusion model usually take much longer to generate one image than a GAN?
+    choices: ['Diffusion models have no network', 'GANs generate at lower quality, which is always faster', 'A GAN makes an image in one pass of its generator, while a diffusion model runs its network once per denoising step, often dozens to hundreds of times', 'Diffusion models generate one pixel at a time']
+    answer: C
+    mistakes:
+      A: 'They have a network, which they run many times.'
+      B: 'Speed comes from the number of network passes, not from quality.'
+      D: 'That describes some autoregressive image models.'
+    hint: |
+      Count how many times each model runs its network per image.
+    solution: |
+      Diffusion removes noise gradually, and each step is a full pass through the network. A GAN maps noise to an image in a single pass. Research on faster samplers and on "distilling" diffusion models into few-step versions has narrowed the gap a great deal.
+
+      **Answer: (C) A GAN makes an image in one pass of its generator, while a diffusion model runs its network once per denoising step, often dozens to hundreds of times**
+  - slug: d5-metrics-disagree
+    difficulty: medium
+    question: |
+      Model X has the best likelihood on held-out images, but people prefer Model Y's samples by a wide margin. What should a team take from this?
+    choices: ['Likelihood is always the only measure that counts', 'People''s opinions are irrelevant', 'Model X must have a bug', 'Different measures capture different things, so judge a generative model several ways, with the goal of the application in mind']
+    answer: D
+    mistakes:
+      A: 'A model can assign high probability to real data and still produce poor-looking samples.'
+      B: 'If the images are for people, their judgment matters a great deal.'
+      C: 'This disagreement is common and does not mean anything is broken.'
+    hint: |
+      Does "assigns high probability to real images" mean the same as "its samples look good"?
+    solution: |
+      Likelihood rewards covering all the real data, including fine details people barely notice, while human judgment rewards samples that look convincing. The two can disagree. Good evaluation uses several measures, such as likelihood where available, sample quality, diversity, and human preference, chosen to match what the model is for.
+
+      **Answer: (D) Different measures capture different things, so judge a generative model several ways, with the goal of the application in mind**
+  - slug: d6-pick-generator
+    kind: open
+    difficulty: hard
+    question: |
+      A team must choose a generative approach for creating product images for an online store. Compare GANs, VAEs, and diffusion models for them, discussing image quality, variety, generation speed, and how hard each is to train.
+    hint: |
+      For each family, think of one strength and one weakness, then match them to the store's needs.
+    keyPoints:
+      - 'GANs: sharp images and very fast generation, but unstable training and risk of mode collapse.'
+      - 'VAEs: stable training and a smooth latent space for editing, but often blurrier images.'
+      - 'Diffusion models: top quality and variety with stable training, but slower generation and high computing cost.'
+      - 'A recommendation tied to the store''s needs, such as diffusion when quality matters and generation can be batched, plus checks for copying and accuracy of product details.'
+    solution: |
+      **A model answer.** GANs make sharp images in a single fast pass, which suits real-time uses, but their adversarial training is finicky and prone to mode collapse, which would mean repetitive product shots. VAEs train stably and give a smooth latent space that is handy for editing, such as changing a color, but their images tend to be blurry, which is a problem for showing products. Diffusion models currently give the best quality and variety and train stably, but each image takes many network passes, so they cost more to run. For a store generating images ahead of time, diffusion is the natural choice, possibly with a faster distilled sampler. Whatever the choice, the team should check that products are shown accurately, since a generated image that misrepresents an item misleads customers, and that the model is not copying other companies' photos.
+  - slug: d7-fake-photos
+    kind: open
+    difficulty: hard
+    question: |
+      Image generators can now produce realistic photos of real people doing things they never did. Describe two serious risks, and two technical or policy measures that can reduce them.
+    hint: |
+      Think about who could be harmed and how. Then think about measures at the model, the platform, and the law.
+    keyPoints:
+      - 'Risks such as fake evidence or misinformation about public figures, and harassment or fake intimate images of private people.'
+      - 'A broader risk: when fakes are easy, people may also dismiss real photos as fake.'
+      - 'Technical measures: refusing prompts about real people, watermarks or signed provenance information, and detection tools.'
+      - 'Policy measures: platform rules and laws against harmful fakes, and clear consequences, since no single technical fix is complete.'
+    solution: |
+      **A model answer.** One risk is misinformation: a realistic fake photo of a politician or a disaster can spread widely before it is debunked. Another is personal harm: fake compromising images of private people are used for harassment, and the damage is real even when the image is known to be fake. A subtler risk is that real evidence can be waved away as "probably AI." On the technical side, systems can refuse requests to depict real, identifiable people in harmful ways, and can attach watermarks or signed provenance records so that generated images can be identified later. Detection tools help too, though they are never perfect. On the policy side, platforms can ban and remove harmful fakes, and laws can give victims recourse. These measures work best together, because each one alone has gaps.

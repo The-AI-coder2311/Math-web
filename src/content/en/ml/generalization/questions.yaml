@@ -208,3 +208,112 @@ math:
       $$4.1 \div 5 = 0.82$$
 
       **Answer: (C) 0.82**
+deep:
+  - slug: d1-both-low
+    difficulty: medium
+    question: |
+      A model scores 75% on training data and 74% on validation data. Human experts score about 95% on the same task. What is the most promising next step?
+    choices: ['Add more dropout', 'Stop training earlier', 'Give the model more capacity or better features, since it is underfitting', 'Collect a bigger validation set']
+    answer: C
+    mistakes:
+      A: 'Dropout fights overfitting. The tiny gap says this model is not overfitting.'
+      B: 'Stopping earlier would leave it even weaker.'
+      D: 'A bigger validation set gives a more precise score, but does not improve the model.'
+    hint: |
+      Is the problem the gap between training and validation, or the gap between training and what is possible?
+    solution: |
+      Training and validation scores are almost equal, so the model generalizes what it learned, but it learned too little: it can't even fit its training data well, while experts show the task allows 95%. That is high bias. Bigger models, better features, or training longer are the right moves, and regularization would make things worse.
+
+      **Answer: (C) Give the model more capacity or better features, since it is underfitting**
+  - slug: d2-validation-overfit
+    difficulty: medium
+    question: |
+      A team tries 500 combinations of settings and keeps the one with the best validation score, 94%. On the untouched test set, it scores 89%. What happened?
+    choices: ['Choosing the best of 500 tries on one validation set fits its quirks, so the 94% was partly luck', 'The test set is broken', 'The model forgot what it learned', '500 tries is too few']
+    answer: A
+    mistakes:
+      B: 'The test set did its job: it revealed an optimistic estimate.'
+      C: 'Models do not change between validation and testing.'
+      D: 'More tries would make the selection effect stronger, not weaker.'
+    hint: |
+      If you flip 500 coins 20 times each, how impressive is the best coin?
+    solution: |
+      Every evaluation has some luck in it. Picking the single best out of 500 favors the settings that got lucky on this particular validation set, so its score is biased upward. The test set, touched once, gives the honest number. Cross-validation, a larger validation set, and limiting how much you tune all reduce this effect.
+
+      **Answer: (A) Choosing the best of 500 tries on one validation set fits its quirks, so the 94% was partly luck**
+  - slug: d3-learning-curve
+    difficulty: hard
+    question: |
+      You train on 1,000, 2,000, 4,000, and 8,000 examples. Training error stays near 2%, while validation error drops from 30% to 22% to 16% to 12%. What does this suggest?
+    choices: ['The model is underfitting', 'More data will not help', 'The validation set is too easy', 'The model is overfitting less as data grows, and more data will probably keep helping']
+    answer: D
+    mistakes:
+      A: 'A 2% training error shows the model can fit the data well.'
+      B: 'The validation error keeps falling with each doubling, which says the opposite.'
+      C: 'The validation error is much higher than the training error, so it is not too easy.'
+    hint: |
+      Look at the trend in validation error as the data doubles. Has it flattened out?
+    solution: |
+      This is a learning curve. A large gap that shrinks as data grows means high variance that more data is fixing, and the curve hasn't leveled off yet, so another doubling will likely help. If instead both errors had leveled off at a high value, more data would be wasted, and a more capable model would be needed. Learning curves turn "should we collect more data?" into something you can measure.
+
+      **Answer: (D) The model is overfitting less as data grows, and more data will probably keep helping**
+  - slug: d4-overparameterized
+    difficulty: hard
+    question: |
+      A network has 10 times more parameters than training examples. It fits the training data perfectly, yet does well on new data. Classical thinking predicted it would overfit badly. Which idea best explains the surprise?
+    choices: ['The network secretly has few parameters', 'Among the many ways to fit the data, gradient descent tends to find smooth, simple ones, a kind of built-in regularization', 'The test set must overlap with the training set', 'Neural networks cannot overfit']
+    answer: B
+    mistakes:
+      A: 'The parameters are real. The question is which of the many solutions training finds.'
+      C: 'That would be leakage, and the result holds on clean test sets too.'
+      D: 'They certainly can, for example on randomly shuffled labels.'
+    hint: |
+      With so many parameters, there are endless ways to fit the data. Does training pick one at random?
+    solution: |
+      An overparameterized network has countless settings that fit the training data exactly. Gradient descent, starting from small random weights, tends to reach smooth solutions that behave sensibly between the training points. This implicit regularization, along with the network's built-in structure, explains part of why huge models generalize, and it connects to double descent. It is still an active research area, discussed in the "Why does deep learning work?" chapter of Understanding Deep Learning.
+
+      **Answer: (B) Among the many ways to fit the data, gradient descent tends to find smooth, simple ones, a kind of built-in regularization**
+  - slug: d5-dropout-left-on
+    difficulty: medium
+    question: |
+      After deployment, a model gives slightly different predictions each time it sees the same input, and its accuracy is lower than in testing. The code that runs the model never switched it from training mode. What is the likely cause?
+    choices: ['Dropout is still randomly switching neurons off at prediction time', 'The weights are still being updated by the users', 'The model is overfitting', 'The validation set was too small']
+    answer: A
+    mistakes:
+      B: 'Running a model does not update its weights.'
+      C: 'Overfitting gives consistent answers, not different answers to the same input.'
+      D: 'The validation set size does not make predictions random.'
+    hint: |
+      Which part of a network behaves randomly, on purpose, during training only?
+    solution: |
+      Dropout randomly zeroes neurons during training. If the model is left in training mode, it keeps doing that at prediction time, so the same input gives different outputs, and each one is made by a weakened network. Batch normalization also behaves differently between modes. Frameworks have an explicit switch, such as `model.eval()` in PyTorch, which must be used before predicting.
+
+      **Answer: (A) Dropout is still randomly switching neurons off at prediction time**
+  - slug: d6-bias-variance-story
+    kind: open
+    difficulty: medium
+    question: |
+      Explain the bias-variance tradeoff using an example from everyday life, not machine learning. Then connect it back to choosing between a simple and a complex model.
+    hint: |
+      Think of someone making predictions from experience: a weather forecaster, a sports fan, or a person guessing commute times.
+    keyPoints:
+      - 'An everyday example with a rigid predictor that is consistently off (high bias) and a jumpy predictor that overreacts to recent events (high variance).'
+      - 'Bias is error from assumptions that are too simple, and variance is error from being too sensitive to the particular data seen.'
+      - 'Simple models tend to have high bias and low variance, while flexible models tend to have low bias and high variance.'
+      - 'The best choice balances them, and more data lets you afford more flexibility.'
+    solution: |
+      **A model answer.** Imagine two people guessing how long a commute will take. The first always says "30 minutes," whatever the weather or traffic. They are consistently off on bad days, which is bias: their rule is too simple. The second changes their guess wildly based on the last two trips, so after one lucky day they predict 15 minutes. They react to noise, which is variance. A good predictor sits between: a rule flexible enough to use the weather and the day of the week, but based on many trips. In machine learning, a straight-line model is like the first person and an unregularized deep network on little data is like the second. We pick model complexity, regularization, and data size to balance the two, and more data lets us use more flexible models safely.
+  - slug: d7-fails-in-production
+    kind: open
+    difficulty: hard
+    question: |
+      A model did very well on a properly held-out test set, but performs badly after launch. List as many likely reasons as you can, other than ordinary overfitting, and say how you would check each.
+    hint: |
+      Compare everything about the test data with the real data: where it came from, when, how it was processed, and what changed after launch.
+    keyPoints:
+      - 'Distribution shift: real users, devices, places, or times differ from those in the test set.'
+      - 'Leakage or near-duplicates made the test set too easy, so the test score was inflated.'
+      - 'A mismatch between the training pipeline and the live pipeline, such as different preprocessing or a missing feature.'
+      - 'The label or goal in testing differs from what matters in use, or the model''s own decisions change the data it later sees.'
+    solution: |
+      **A model answer.** First, distribution shift: the test set came from the same source as the training data, but real inputs come from new users, cameras, or seasons. Compare summaries of live inputs with training inputs. Second, a too-easy test set: duplicates, the same people on both sides of the split, or leaked features. Re-split by group or by time and re-test. Third, a pipeline mismatch: the live system scales or encodes features differently, or a feature arrives late or empty. Log the exact inputs the model receives and compare. Fourth, the target itself: the test measured something convenient, such as clicks, while the business cares about something else, such as purchases. Finally, feedback loops: a model that decides who gets offers changes who appears in future data. Monitoring and small, staged launches catch most of these early.

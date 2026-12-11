@@ -652,3 +652,58 @@ lessons:
       title: 'Large Language Models explained briefly'
       channel: '3Blue1Brown'
       length: '7:58'
+  ml/svm-kernels:
+    - id: 'efR1C6CvhmE'
+      title: 'Support Vector Machines Part 1 (of 3): Main Ideas!!!'
+      channel: 'StatQuest with Josh Starmer'
+  ml/ensembles-boosting:
+    - id: 'J4Wdy0Wc_xQ'
+      title: 'StatQuest: Random Forests Part 1 - Building, Using and Evaluating'
+      channel: 'StatQuest with Josh Starmer'
+    - id: '3CC4N4z3GJc'
+      title: 'Gradient Boost Part 1 (of 4): Regression Main Ideas'
+      channel: 'StatQuest with Josh Starmer'
+  ml/unsupervised-learning:
+    - id: '4b5d3muPQmA'
+      title: 'StatQuest: K-means clustering'
+      channel: 'StatQuest with Josh Starmer'
+    - id: 'FgakZw6K1QQ'
+      title: 'StatQuest: Principal Component Analysis (PCA), Step-by-Step'
+      channel: 'StatQuest with Josh Starmer'
+  ml/optimization-landscape:
+    - id: 'IHZwWFHWa-w'
+      title: 'Gradient descent, how neural networks learn | Deep Learning Chapter 2'
+      channel: '3Blue1Brown'
+    - id: 'vMh0zPT0tLI'
+      title: 'Stochastic Gradient Descent, Clearly Explained!!!'
+      channel: 'StatQuest with Josh Starmer'
+  ml/recurrent-networks:
+    - id: 'AsNTP8Kwu80'
+      title: 'Recurrent Neural Networks (RNNs), Clearly Explained!!!'
+      channel: 'StatQuest with Josh Starmer'
+    - id: 'YCzL96nL7j0'
+      title: 'Long Short-Term Memory (LSTM), Clearly Explained'
+      channel: 'StatQuest with Josh Starmer'
+  ml/embeddings:
+    - id: 'viZrOnJclY0'
+      title: 'Word Embedding and Word2Vec, Clearly Explained!!!'
+      channel: 'StatQuest with Josh Starmer'
+  ml/graph-neural-networks:
+    - id: '8owQBFAHw7E'
+      title: 'Intro to graph neural networks (ML Tech Talks)'
+      channel: 'TensorFlow'
+  ml/why-deep-learning-works:
+    - id: '0QczhVg5HaI'
+      title: 'Why Neural Networks can learn (almost) anything'
+      channel: 'Emergent Garden'
+  ml/interpretability-fairness:
+    - id: '9haIOplEIGM'
+      title: 'Explainable AI explained! | #4 SHAP'
+      channel: 'DeepFindr'
+    - id: '59bMh59JQDo'
+      title: '3 types of bias in AI | Machine learning'
+      channel: 'Google'
+  ml/mlops-deployment:
+    - id: '06-AZXmwHjo'
+      title: 'A Chat with Andrew on MLOps: From Model-centric to Data-centric AI'
+      channel: 'DeepLearningAI'

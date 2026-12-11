@@ -1,0 +1,309 @@
+concepts:
+  - slug: c1-graph-data
+    difficulty: easy
+    question: |
+      Which of these is most naturally described as a graph?
+    choices: ['A single photo', 'A molecule, with atoms connected by bonds', 'A list of temperatures', 'A paragraph of text']
+    answer: B
+    mistakes:
+      A: 'A photo is a regular grid, which CNNs handle well.'
+      C: 'A list of numbers is a simple sequence.'
+      D: 'Text is a sequence of tokens.'
+    hint: |
+      A graph is made of things and the connections between them, with no fixed order or grid.
+    solution: |
+      Atoms are nodes and bonds are edges, the number of neighbors varies from atom to atom, and there is no natural order for listing the atoms. That irregular, connected structure is what graphs describe.
+
+      **Answer: (B) A molecule, with atoms connected by bonds**
+  - slug: c2-message-passing
+    difficulty: easy
+    question: |
+      What happens in one message-passing layer of a GNN?
+    choices: ['Every node is deleted and replaced', 'The graph is turned into an image', 'Nodes are sorted by size', 'Each node gathers its neighbors'' vectors, combines them, and updates its own vector']
+    answer: D
+    mistakes:
+      A: 'Nodes keep their identity. Their vectors are updated.'
+      B: 'GNNs work on the graph directly.'
+      C: 'Sorting is not part of message passing.'
+    hint: |
+      Messages travel along the edges.
+    solution: |
+      Each node collects its neighbors' current vectors, aggregates them with something like a sum or mean, and combines that with its own vector using learned weights. Every node does this at once, using the same weights.
+
+      **Answer: (D) Each node gathers its neighbors' vectors, combines them, and updates its own vector**
+  - slug: c3-order-free
+    difficulty: medium
+    question: |
+      Why do GNNs aggregate neighbors with a sum, mean, or maximum?
+    choices: ['These give the same result in any order, and a node''s neighbors have no natural order', 'They are the only operations computers can do', 'They make the graph smaller', 'They remove the need for weights']
+    answer: A
+    mistakes:
+      B: 'Computers can do many other operations.'
+      C: 'The graph keeps all its nodes and edges.'
+      D: 'Learned weights are still applied before or after aggregating.'
+    hint: |
+      If you list a node's neighbors in a different order, should its new vector change?
+    solution: |
+      A node's neighbors form a set, not a list. Aggregations that ignore order make each layer give the same result however the graph is stored, which keeps predictions consistent for the same molecule or network written in different orders.
+
+      **Answer: (A) These give the same result in any order, and a node's neighbors have no natural order**
+  - slug: c4-hops
+    difficulty: medium
+    question: |
+      A GNN has 3 message-passing layers. From how far away can information reach a node?
+    choices: ['Only its direct neighbors', 'The whole graph, always', 'Up to 3 edges away', 'Up to 9 edges away']
+    answer: C
+    mistakes:
+      A: 'That is one layer.'
+      B: 'Only if the graph is small enough that every node is within 3 edges.'
+      D: 'Each layer extends the reach by one edge, so it adds rather than multiplies.'
+    hint: |
+      Each layer passes information one more edge.
+    solution: |
+      After one layer, a node has heard from its neighbors. After two, from its neighbors' neighbors. After three, from nodes up to 3 edges away. This is the GNN's receptive field.
+
+      **Answer: (C) Up to 3 edges away**
+  - slug: c5-oversmoothing
+    difficulty: hard
+    question: |
+      A GNN with 30 layers performs worse than one with 3 layers. What is the most likely explanation?
+    choices: ['30 layers cannot be trained at all', 'The deep model has fewer parameters', 'The graph has too few edges', 'Repeated averaging over many layers makes nodes'' vectors nearly identical, so they can no longer be told apart']
+    answer: D
+    mistakes:
+      A: 'It trains. The vectors lose their differences.'
+      B: 'More layers usually means more parameters.'
+      C: 'Fewer edges would slow the smoothing, not cause it.'
+    hint: |
+      What happens if you keep replacing every value with the average of its neighbors?
+    solution: |
+      Each layer mixes a node's vector with its neighbors'. Repeated many times, this blurs all nodes in a connected region toward the same vector, which is oversmoothing. Shallow GNNs, residual connections, and methods that keep each node's own information help.
+
+      **Answer: (D) Repeated averaging over many layers makes nodes' vectors nearly identical, so they can no longer be told apart**
+  - slug: c6-inductive
+    difficulty: hard
+    question: |
+      A model must predict properties of brand-new molecules it has never seen. Which setting is this, and what kind of model does it need?
+    choices: ['Inductive: it needs a model with shared weights that works on any graph, not one that learns a separate vector per training node', 'Transductive: it needs the new molecules during training', 'Unsupervised: it needs no labels', 'Reinforcement learning: it needs rewards']
+    answer: A
+    mistakes:
+      B: 'The new molecules are not available during training.'
+      C: 'Predicting properties from labeled examples is supervised.'
+      D: 'There is no agent acting in an environment.'
+    hint: |
+      Will the model see these graphs during training?
+    solution: |
+      Generalizing to unseen graphs or nodes is inductive learning. Message passing with shared weights can run on any new graph. A method that memorizes one vector per training node cannot, since new nodes have no vector.
+
+      **Answer: (A) Inductive: it needs a model with shared weights that works on any graph, not one that learns a separate vector per training node**
+math:
+  - slug: m1-adjacency-ones
+    difficulty: easy
+    question: |
+      An undirected graph has 5 edges and no self-loops. How many 1s are in its adjacency matrix?
+    choices: [2.5, 5, 10, 25]
+    answer: C
+    verify: '5 * 2'
+    mistakes:
+      A: 'Each edge adds 1s, never half a 1.'
+      B: 'An undirected edge appears twice: once as $A_{ij}$ and once as $A_{ji}$.'
+      D: 'That is $5^2$, the size of a matrix for 5 nodes, not the number of 1s.'
+    hint: |
+      An edge between $i$ and $j$ sets both $A_{ij}$ and $A_{ji}$ to 1.
+    solution: |
+      Each undirected edge appears in two entries, so there are $5 \times 2 = 10$ ones.
+
+      **Answer: (C) 10**
+  - slug: m2-mean-aggregate
+    difficulty: easy
+    question: |
+      In the path A–B–C, the features are A $= 1$, B $= 2$, and C $= 6$. Node B takes the mean of itself and its neighbors. What does it get?
+    choices: [2, 3, 3.5, 9]
+    answer: B
+    verify: '(1 + 2 + 6) / 3'
+    mistakes:
+      A: 'That is B''s own value. Include its neighbors.'
+      C: 'That averages only A and C, $(1 + 6) \div 2$. Include B itself.'
+      D: 'That is the sum. Divide by 3.'
+    hint: |
+      Average 1, 2, and 6.
+    solution: |
+      $$\frac{1 + 2 + 6}{3} = 3$$
+
+      **Answer: (B) 3**
+  - slug: m3-update
+    difficulty: medium
+    question: |
+      Node B sums its neighbors' features, A $= 1$ and C $= 6$, then computes $h = \text{ReLU}(0.5 \times \text{sum} - 1)$. What is $h$?
+    choices: [2.5, 3, 3.5, 6]
+    answer: A
+    verify: 'Math.max(0, 0.5 * (1 + 6) - 1)'
+    mistakes:
+      B: 'That uses the sum 8, including B itself. Sum only the neighbors.'
+      C: 'That forgets to subtract 1.'
+      D: 'That skips multiplying by 0.5.'
+    hint: |
+      The neighbor sum is 7.
+    solution: |
+      $0.5 \times 7 - 1 = 2.5$, and ReLU keeps positive values, so $h = 2.5$.
+
+      **Answer: (A) 2.5**
+  - slug: m4-reach
+    difficulty: medium
+    question: |
+      Nodes 1, 2, 3, and so on form a long path, with each node connected to the next. After 3 GNN layers, how many nodes, counting node 1 itself, can have influenced node 1's final vector?
+    choices: [1, 2, 3, 4]
+    answer: D
+    verify: 'range(2, 20).filter((n) => n - 1 <= 3).length + 1'
+    mistakes:
+      A: 'That is one layer: only node 2.'
+      B: 'That is two layers.'
+      C: 'That counts the other nodes within 3 hops. Add node 1 itself, which always influences itself.'
+    hint: |
+      Count the nodes within 3 edges of node 1, including node 1.
+    solution: |
+      Within 3 edges of node 1 are nodes 2, 3, and 4, and node 1 also influences itself through the update. That is 4 nodes.
+
+      **Answer: (D) 4**
+  - slug: m5-gcn-weight
+    difficulty: hard
+    question: |
+      In a GCN, the entry of $\hat{A}$ between two connected nodes is $\frac{1}{\sqrt{d_i d_j}}$, with degrees counting self-loops. The nodes have degrees 2 and 3. What is the entry, to two decimal places?
+    choices: [0.17, 0.41, 0.5, 2.45]
+    answer: B
+    verify: '+(1 / Math.sqrt(2 * 3)).toFixed(2)'
+    mistakes:
+      A: 'That is $\frac{1}{6}$. Take the square root of 6 first.'
+      C: 'That is $\frac{1}{2}$, using only one degree.'
+      D: 'That is $\sqrt{6}$. Take its reciprocal.'
+    hint: |
+      $\sqrt{6} \approx 2.45$.
+    solution: |
+      $$\frac{1}{\sqrt{6}} \approx 0.41$$
+
+      **Answer: (B) 0.41**
+  - slug: m6-readout
+    difficulty: hard
+    question: |
+      A graph-level model sums its three final node values, 2, 4, and 9, and then a classifier computes $\text{score} = 0.1 \times \text{sum} + 0.5$. What is the score?
+    choices: [1, 1.5, 1.9, 2]
+    answer: D
+    verify: '+(0.1 * (2 + 4 + 9) + 0.5).toFixed(4)'
+    mistakes:
+      A: 'That uses the mean, 5. The readout is a sum.'
+      B: 'That forgets to add 0.5.'
+      C: 'Check the sum: $2 + 4 + 9 = 15$.'
+    hint: |
+      First sum the node values.
+    solution: |
+      The sum is 15, so the score is $0.1 \times 15 + 0.5 = 2$.
+
+      **Answer: (D) 2**
+deep:
+  - slug: d1-new-city
+    difficulty: medium
+    question: |
+      A GNN that sums neighbor vectors was trained on a small-town social network where users have about 20 friends. On a big-city network where many users have thousands of connections, its predictions go haywire. Why?
+    choices: ['Big cities have no edges', 'GNNs only work on small graphs', 'Summed messages grow with the number of neighbors, so high-degree nodes produce values far outside anything seen in training', 'The model forgot its weights']
+    answer: C
+    mistakes:
+      A: 'Big-city networks have far more edges.'
+      B: 'GNNs run on graphs with millions of nodes.'
+      D: 'The weights are unchanged. The inputs to them are not.'
+    hint: |
+      What happens to a sum of 2,000 vectors compared with a sum of 20?
+    solution: |
+      With sum aggregation, a node's message grows with its degree. Nodes with thousands of neighbors produce sums about 100 times larger than anything in training, which pushes the network into unfamiliar territory. Mean aggregation, degree normalization as in GCNs, or sampling a fixed number of neighbors keeps values in range.
+
+      **Answer: (C) Summed messages grow with the number of neighbors, so high-degree nodes produce values far outside anything seen in training**
+  - slug: d2-atom-order
+    difficulty: medium
+    question: |
+      A chemist notices that a model, an ordinary network fed the flattened adjacency matrix, predicts different toxicity for the same molecule depending on the order its atoms are listed in the file. What design fixes this?
+    choices: ['Use a GNN with order-free aggregation and an order-free readout, so any listing of the same molecule gives the same prediction', 'Always sort atoms alphabetically', 'Train the same model for longer', 'Use only the first 10 atoms']
+    answer: A
+    mistakes:
+      B: 'Sorting helps a little but breaks down with ties and symmetric molecules, and the model still sees a fixed-size grid.'
+      C: 'More training does not remove the dependence on order.'
+      D: 'Cutting atoms throws away information and still depends on order.'
+    hint: |
+      Which operations give the same answer for any ordering of their inputs?
+    solution: |
+      Flattening the adjacency matrix ties the network to one arbitrary ordering. A GNN aggregates neighbors with sums or means and pools node vectors the same way, so the prediction is the same for every listing of the molecule. Building this property into the model is more reliable than hoping it learns it.
+
+      **Answer: (A) Use a GNN with order-free aggregation and an order-free readout, so any listing of the same molecule gives the same prediction**
+  - slug: d3-deeper-worse
+    difficulty: hard
+    question: |
+      A team keeps adding layers to their GNN for paper-topic classification. Accuracy peaks at 3 layers and drops steadily after that, even on training data. What is the most likely cause?
+    choices: ['Overfitting the test set', 'The dataset is too large', 'Too few edges in the graph', 'Oversmoothing: each extra layer averages nodes together until their vectors become almost identical']
+    answer: D
+    mistakes:
+      A: 'Training accuracy is dropping too, which points to the model losing information, not overfitting.'
+      B: 'More data does not cause this.'
+      C: 'Fewer edges would slow mixing, not speed it up.'
+    hint: |
+      Training accuracy is falling too. What is the model losing?
+    solution: |
+      With many layers of averaging, the vectors of connected nodes converge, so even the training nodes can no longer be told apart. That is oversmoothing. Keeping GNNs shallow, adding residual connections, or using methods that preserve each node's own features help.
+
+      **Answer: (D) Oversmoothing: each extra layer averages nodes together until their vectors become almost identical**
+  - slug: d4-new-papers
+    difficulty: hard
+    question: |
+      A model learned a separate embedding vector for every paper in a citation network. New papers arrive every day, and the model cannot classify them without full retraining. What approach fits better?
+    choices: ['Retrain from scratch every hour', 'An inductive GNN that computes each node''s vector from its features and neighbors, using shared weights, so new papers can be handled immediately', 'Ignore new papers', 'Make the embedding vectors larger']
+    answer: B
+    mistakes:
+      A: 'That is expensive and still leaves gaps between retrains.'
+      C: 'New papers are the ones users most want classified.'
+      D: 'Larger vectors do not create vectors for papers that did not exist.'
+    hint: |
+      How can a model produce a vector for a node it never saw?
+    solution: |
+      A per-node embedding table is transductive: it only covers nodes present at training time. An inductive GNN computes vectors from features and neighborhoods with shared weights, so a new paper's vector comes from its text and the papers it cites, with no retraining.
+
+      **Answer: (B) An inductive GNN that computes each node's vector from its features and neighbors, using shared weights, so new papers can be handled immediately**
+  - slug: d5-heterophily
+    difficulty: medium
+    question: |
+      In a payment network, fraudsters mostly connect to ordinary users, not to each other. A GNN that averages each node with its neighbors does poorly at finding fraudsters. Why?
+    choices: ['Fraudsters have no features', 'GNNs cannot do node classification', 'The network has too many edges', 'Averaging with neighbors, who are mostly ordinary users, washes out the fraudster''s own signal']
+    answer: D
+    mistakes:
+      A: 'They have features. Averaging blurs them.'
+      B: 'Node classification is a standard GNN task.'
+      C: 'The number of edges is not the main issue.'
+    hint: |
+      Most GNNs assume connected nodes are alike. Is that true here?
+    solution: |
+      Plain message passing works best when neighbors tend to share labels. When connected nodes tend to differ, called heterophily, averaging makes a fraudster look like the ordinary users around it. Keeping a node's own features separate from its neighbors' summary, or weighting neighbors with attention, helps.
+
+      **Answer: (D) Averaging with neighbors, who are mostly ordinary users, washes out the fraudster's own signal**
+  - slug: d6-cnn-as-graph
+    kind: open
+    difficulty: medium
+    question: |
+      Explain message passing to someone who already understands convolutional networks. In what sense is an image convolution a special case of a graph network, and what does a GNN have to handle that a CNN does not?
+    hint: |
+      Think of pixels as nodes. What makes a general graph harder than a grid?
+    keyPoints:
+      - 'An image is a graph where each pixel is a node connected to its grid neighbors, and a convolution combines a pixel with its neighbors using shared weights.'
+      - 'Both use the same weights everywhere and grow their receptive field layer by layer.'
+      - 'A CNN knows each neighbor''s position, such as "above" or "left", and gives each its own weight, while a general graph has no such directions.'
+      - 'GNNs must handle varying numbers of neighbors and no order, so they use order-free aggregation such as sums or means.'
+    solution: |
+      **A model answer.** Picture each pixel as a node connected to the 8 pixels around it. A convolution updates each pixel from itself and those neighbors with weights that are the same at every location, and stacking layers lets information spread farther. That is message passing on a grid graph. The differences are what make GNNs necessary. In a grid, every pixel has the same number of neighbors in the same positions, so a CNN can give "the pixel above" its own weight. In a molecule or social network, nodes have different numbers of neighbors with no "above" or "left," so a GNN must combine neighbors with order-free operations such as sums or means, and must stay stable when some nodes have thousands of neighbors.
+  - slug: d7-friend-prediction
+    kind: open
+    difficulty: hard
+    question: |
+      You want to predict which pairs of users on a social network will become friends next month. Frame this as a graph learning problem: the inputs, the prediction, the training examples, and the pitfalls in evaluating it.
+    hint: |
+      This is an edge-level task. Where do positive and negative examples come from, and how do you avoid using the future?
+    keyPoints:
+      - 'Inputs: the friendship graph up to a cutoff date, plus user features. The prediction is a score for a pair of users, often from their two GNN vectors.'
+      - 'Positive examples are friendships formed after the cutoff, and negative examples are sampled pairs that did not become friends.'
+      - 'Split by time, so the model never sees future friendships, and remove the edges being predicted from the input graph.'
+      - 'Evaluate with ranking metrics, since true friendships are extremely rare among all possible pairs, and watch for effects such as recommending only already-popular users.'
+    solution: |
+      **A model answer.** This is link prediction. I would take the friendship graph and user features as of a cutoff date, run a GNN to get a vector for each user, and score a pair by, for example, the dot product of their vectors. Positive examples are pairs that became friends in the month after the cutoff. Negative examples are sampled pairs that didn't, since the vast majority of pairs never connect. The biggest pitfall is leakage: the edges being predicted must not be in the input graph, and the split must follow time, training on earlier months and testing on later ones. Because true new friendships are rare, accuracy is meaningless; ranking metrics such as how often real new friends appear in each user's top suggestions are better. Finally, I would check side effects, such as the model mostly suggesting already-popular users, which can make the network more unequal.

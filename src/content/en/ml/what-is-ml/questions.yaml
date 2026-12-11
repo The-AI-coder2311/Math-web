@@ -208,3 +208,112 @@ math:
       The best line lands between the slope 2 that fits the first point and the slope 2.5 that fits the second, which is a nice check.
 
       **Answer: (B) 2.4**
+deep:
+  - slug: d1-is-it-good
+    difficulty: medium
+    question: |
+      Your new model for approving refund requests is 92% accurate. Your manager asks, "Is that good?" What is the best first thing to find out?
+    choices: ['Whether 92 is closer to 100 or to 50', 'How many layers the model has', 'Whether the model was written in Python', 'What a simple baseline scores, and what each kind of mistake costs the business']
+    answer: D
+    mistakes:
+      A: 'A number alone has no meaning without something to compare it to.'
+      B: 'Model size says nothing about whether 92% is useful.'
+      C: 'The programming language has no effect on whether the results are good.'
+    hint: |
+      What would a model that always says "approve" score? And is wrongly approving as bad as wrongly refusing?
+    solution: |
+      If 90% of requests are legitimate, approving everything already scores 90%, so 92% is barely better. And a wrongly refused customer might cost far more, or less, than a wrongly approved refund. "Good" means "better than the alternatives, measured in what matters," so a baseline and the cost of each error come first.
+
+      **Answer: (D) What a simple baseline scores, and what each kind of mistake costs the business**
+  - slug: d2-noisy-labels
+    difficulty: medium
+    question: |
+      A spam filter learns from users clicking "mark as spam." Many users also click it on newsletters they once signed up for but no longer want. What will the model most likely learn?
+    choices: ['To treat some wanted newsletters as spam, because the labels say so', 'Nothing, because noisy labels stop training', 'To ignore every newsletter', 'To flag only emails with links']
+    answer: A
+    mistakes:
+      B: 'Training runs fine on noisy labels. It learns the noise along with the signal.'
+      C: 'The labels push newsletters toward spam, not toward being ignored.'
+      D: 'Nothing in the labels points at links specifically.'
+    hint: |
+      A model learns whatever pattern the labels describe, not what the designers meant.
+    solution: |
+      A supervised model copies the labeling process. Here the "spam" label partly means "email I don't want anymore," so the model learns to flag newsletters, including ones other users still want. The fix starts with the data: define the label precisely for annotators, separate "unsubscribe" from "spam," or clean the training set.
+
+      **Answer: (A) To treat some wanted newsletters as spam, because the labels say so**
+  - slug: d3-tree-extrapolation
+    difficulty: hard
+    question: |
+      A decision-tree model predicts house prices well for houses between 50 and 300 square meters, the sizes in its training data. For a new 600-square-meter house, it predicts about the same price as for a 300-square-meter house. Why?
+    choices: ['Trees always predict the average price', 'The new house must have a data error', 'A tree can only output values it learned from its training leaves, so it cannot extend a trend past the largest houses it saw', 'Trees cannot use size as a feature']
+    answer: C
+    mistakes:
+      A: 'Trees predict different prices in different regions of the data.'
+      B: 'The prediction comes from how trees work, not from the input.'
+      D: 'Size is a perfectly good feature for a tree.'
+    hint: |
+      Every prediction of a tree comes from one of its leaves. What values do the leaves hold?
+    solution: |
+      Each leaf predicts an average of training examples, so no tree output can exceed the highest training prices. Every house above 300 square meters falls into the same "biggest houses" leaf. A linear model would extend the trend, for better or worse. This is a model's inductive bias at work, and it shows why predicting outside the range of the training data is risky for any model.
+
+      **Answer: (C) A tree can only output values it learned from its training leaves, so it cannot extend a trend past the largest houses it saw**
+  - slug: d4-phone-shift
+    difficulty: hard
+    question: |
+      A skin-condition model was trained on photos from expensive phone cameras. Clinics using cheaper phones report much worse results. What is the core problem?
+    choices: ['The model has too many parameters', 'The data it meets in use differs from its training data, so its patterns no longer fit', 'The cheaper phones store the wrong labels', 'The model needs a higher learning rate']
+    answer: B
+    mistakes:
+      A: 'Model size is not the issue. The inputs changed.'
+      C: 'Phones store photos, not labels.'
+      D: 'The learning rate affects training, not how the trained model reacts to new cameras.'
+    hint: |
+      What is different between the photos in training and the photos in use?
+    solution: |
+      Cheaper cameras produce different colors, noise, and sharpness. The model learned patterns tied to the expensive cameras' images, and those patterns break on the new ones. This is called distribution shift, or domain shift. The fixes are to collect and train on photos from the cameras actually in use, use augmentation that imitates them, and monitor performance at each clinic.
+
+      **Answer: (B) The data it meets in use differs from its training data, so its patterns no longer fit**
+  - slug: d5-few-labels
+    difficulty: medium
+    question: |
+      You have 500 labeled medical scans and 2 million unlabeled ones. Which plan makes the best use of both?
+    choices: ['Ignore the unlabeled scans', 'Label all 2 million by guessing', 'Train on the 500 labeled scans for longer', 'Pretrain on the unlabeled scans with a self-supervised task, then fine-tune on the 500 labeled ones']
+    answer: D
+    mistakes:
+      A: 'That throws away a huge amount of information about what scans look like.'
+      B: 'Guessed labels would teach the model wrong answers.'
+      C: 'Training longer on 500 examples mostly leads to memorizing them.'
+    hint: |
+      Can a model learn what scans look like without being told any diagnoses?
+    solution: |
+      A self-supervised task, such as predicting a hidden patch of a scan, teaches the model general features of scans from the 2 million unlabeled images. Fine-tuning on the 500 labeled scans then only has to connect those features to diagnoses, which needs far fewer labels. This is how most modern models get the most from scarce labels.
+
+      **Answer: (D) Pretrain on the unlabeled scans with a self-supervised task, then fine-tune on the 500 labeled ones**
+  - slug: d6-curve-fitting
+    kind: open
+    difficulty: medium
+    question: |
+      A friend says, "Machine learning is nothing more than fancy curve fitting." In what ways are they right, and what does that description leave out?
+    hint: |
+      Think about what training actually does, and then about everything around training: data, the choice of model, and what happens after deployment.
+    keyPoints:
+      - 'They are right that supervised training fits a function to examples by minimizing a loss.'
+      - 'It leaves out generalization: the goal is to do well on new data, not to fit the training points.'
+      - 'It leaves out the choices that decide whether the fit is useful: the data, the labels, the features, and the model family''s inductive bias.'
+      - 'It leaves out the world around the model: deployment, shifting data, and the effects of its decisions on people.'
+    solution: |
+      **A model answer.** Mechanically, the friend has a point. Supervised learning picks a family of functions and adjusts its parameters until the function fits the examples, which is curve fitting with millions of knobs. But the description misses what makes it hard. The goal is not the curve through the training points, it is good predictions on points never seen, so generalization is the real target. Whether that works depends on choices the phrase hides: what data is collected, what the labels really mean, and what assumptions the model family makes. And a fitted curve that makes decisions about loans or medical care has effects in the world, which can change the data it later sees. So "curve fitting" describes the training step well and the discipline badly.
+  - slug: d7-dropout-plan
+    kind: open
+    difficulty: hard
+    question: |
+      A school asks you to build a model that predicts which students might drop out of an online course, so teachers can reach out early. Before writing any code, what decisions would you make? Cover the label, the features, how you would judge success, and the risks.
+    hint: |
+      What exactly counts as "dropping out," and by when? What will teachers do with a prediction, and what if it is wrong?
+    keyPoints:
+      - 'A precise label, such as "no activity for 3 weeks before the course ends," and a clear prediction time, such as after week 2.'
+      - 'Features available at prediction time only, such as early activity and quiz scores, avoiding anything that leaks the future.'
+      - 'A success measure tied to the action: for example recall among students teachers can reach, compared with a simple baseline.'
+      - 'Risks: unfair predictions for some groups, students being labeled or treated worse, privacy, and checking that outreach actually helps.'
+    solution: |
+      **A model answer.** First, define the label precisely: for example, "no logins in the last three weeks of the course." Then fix when the prediction is made, say at the end of week 2, because that decides which features are allowed. Use only information available by then, such as logins, early quiz scores, and assignment timing, and avoid anything recorded later, which would leak the answer. Next, decide what success means. Teachers can only contact a limited number of students, so measure how many future dropouts appear among the top-ranked students, and compare with a simple rule such as "missed the first assignment." Finally, think about harm. Check whether the model flags some groups of students much more than others, make sure a flag leads to support rather than lower expectations, protect students' data, and after launch, measure whether the outreach actually reduces dropouts.

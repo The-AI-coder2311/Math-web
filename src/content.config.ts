@@ -269,10 +269,19 @@ const mlQuestion = z.object({
   mistakes: z.record(z.string(), z.string()).optional(),
 });
 
-// Each topic's two question sets: src/content/<lang>/ml/<topic>/questions.yaml
+// A deep-thinking question is either a scenario with choices, like the other sets, or an
+// open question (kind: open) with no choices: a model answer in `solution` and its `keyPoints`.
+const mlDeepQuestion = mlQuestion.extend({
+  kind: z.enum(['choice', 'open']).optional(),
+  choices: z.array(text).min(2).max(6).optional(),
+  answer: z.enum(['A', 'B', 'C', 'D', 'E', 'F']).optional(),
+  keyPoints: z.array(z.string()).optional(),
+});
+
+// Each topic's three question sets: src/content/<lang>/ml/<topic>/questions.yaml
 const mlQuestions = defineCollection({
   loader: glob({ pattern: '*/ml/*/questions.yaml', base }),
-  schema: z.object({ concepts: z.array(mlQuestion), math: z.array(mlQuestion) }),
+  schema: z.object({ concepts: z.array(mlQuestion), math: z.array(mlQuestion), deep: z.array(mlDeepQuestion) }),
 });
 
 export const collections = {

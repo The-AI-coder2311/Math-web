@@ -1,0 +1,319 @@
+concepts:
+  - slug: c1-convex
+    difficulty: easy
+    question: |
+      What is the most useful property of a convex loss function?
+    choices: ['Any point where the slope is zero is the global minimum, so training cannot get stuck in a worse one', 'It has many separate minima', 'It cannot be minimized with gradient descent', 'Its slope is the same everywhere']
+    answer: A
+    mistakes:
+      B: 'A convex function has one connected lowest region, not many separate valleys.'
+      C: 'Gradient descent works especially well on convex functions.'
+      D: 'That describes a straight line. A convex bowl gets steeper away from its bottom.'
+    hint: |
+      Picture a perfectly smooth bowl. How many bottoms does it have?
+    solution: |
+      A convex function curves upward everywhere, like a bowl, so any flat point is the lowest point. Linear and logistic regression have convex losses, which is why they train reliably. Neural-network losses are not convex.
+
+      **Answer: (A) Any point where the slope is zero is the global minimum, so training cannot get stuck in a worse one**
+  - slug: c2-saddle
+    difficulty: easy
+    question: |
+      What is a saddle point?
+    choices: ['The lowest point of the loss', 'A point where the loss is infinite', 'A flat point where the surface curves up in some directions and down in others', 'The starting point of training']
+    answer: C
+    mistakes:
+      A: 'That is the global minimum.'
+      B: 'Saddle points have ordinary, finite loss values.'
+      D: 'Training can start anywhere. A saddle is a shape, not a starting place.'
+    hint: |
+      Think of the middle of a horse's saddle.
+    solution: |
+      At a saddle point, the gradient is zero, but moving in some directions raises the loss while moving in others lowers it. In large networks, most flat points are saddles, and they slow training rather than trap it.
+
+      **Answer: (C) A flat point where the surface curves up in some directions and down in others**
+  - slug: c3-why-nonconvex
+    difficulty: medium
+    question: |
+      Why does a neural network's loss have many separate minima that are exactly equally good?
+    choices: ['Because the data has noise', 'Because the learning rate is too large', 'Because the network has biases', 'Because swapping two hidden neurons, along with their weights, gives the same function, so every good solution has many copies']
+    answer: D
+    mistakes:
+      A: 'Noise affects how good the minima are, not why there are identical copies.'
+      B: 'The learning rate is about training, not the shape of the loss.'
+      C: 'Biases do not create the copies. The interchangeable neurons do.'
+    hint: |
+      Does the order of the neurons in a hidden layer matter to the function the network computes?
+    solution: |
+      Hidden neurons in a layer can be listed in any order. Swapping two of them, together with their incoming and outgoing weights, leaves the network's output unchanged. So each good set of weights has a huge number of rearranged twins, and the paths between them pass over higher ground. That alone makes the loss non-convex.
+
+      **Answer: (D) Because swapping two hidden neurons, along with their weights, gives the same function, so every good solution has many copies**
+  - slug: c4-condition-number
+    difficulty: medium
+    question: |
+      What does a large condition number mean for gradient descent?
+    choices: ['The loss is very low', 'Curvature differs a lot between directions, so a learning rate safe for the steep direction makes progress very slow in the gentle one', 'The model has too few parameters', 'Training will finish in one step']
+    answer: B
+    mistakes:
+      A: 'The condition number describes shape, not how low the loss is.'
+      C: 'It is about the loss surface, not the number of parameters.'
+      D: 'A large condition number makes training slower, not faster.'
+    hint: |
+      The condition number is the largest curvature divided by the smallest.
+    solution: |
+      With very different curvatures, the steepest direction limits the learning rate to below $\frac{2}{\text{largest curvature}}$, and with that small step, the gentle directions improve painfully slowly. Momentum, adaptive optimizers, normalization, and scaling features all reduce this problem.
+
+      **Answer: (B) Curvature differs a lot between directions, so a learning rate safe for the steep direction makes progress very slow in the gentle one**
+  - slug: c5-flat-minima
+    difficulty: hard
+    question: |
+      Two trained models have the same training loss. In model A, small random changes to the weights barely change the loss. In model B, they raise it sharply. Which is often expected to generalize better, and why?
+    choices: ['B, because sharp minima are more precise', 'Neither, since only training loss matters', 'A, because a flat minimum keeps the loss low even when the test data''s loss surface is shifted slightly from the training data''s', 'B, because it learned faster']
+    answer: C
+    mistakes:
+      A: 'Precision on training data is not the goal. Robustness to small shifts is.'
+      B: 'Models are judged on new data, where the shape of the minimum can matter.'
+      D: 'Speed of learning is not what is being compared.'
+    hint: |
+      Imagine shifting the whole loss surface a little. Which valley still has low ground under the weights?
+    solution: |
+      The loss on new data behaves like a slightly shifted version of the training loss. In a wide, flat valley, the weights still sit on low ground after the shift. In a narrow one, they may land on a steep wall. This intuition is widely used, though it is not a law, since rescaling weights can change sharpness without changing the function.
+
+      **Answer: (C) A, because a flat minimum keeps the loss low even when the test data's loss surface is shifted slightly from the training data's**
+  - slug: c6-why-not-newton
+    difficulty: hard
+    question: |
+      Newton's method can find a bowl's minimum in one step. Why isn't it used to train large neural networks?
+    choices: ['It only works on integers', 'It needs the Hessian, which has $n^2$ entries for $n$ weights, far too many to store or invert for large models', 'It always diverges', 'It ignores the gradient']
+    answer: B
+    mistakes:
+      A: 'It works on real numbers.'
+      C: 'On well-behaved problems, it converges very fast.'
+      D: 'It uses the gradient, divided by the curvature.'
+    hint: |
+      How many second derivatives are there for a model with a billion weights?
+    solution: |
+      Newton's method divides the gradient by the curvature, which in many dimensions means inverting the Hessian matrix. With a billion weights, the Hessian has $10^{18}$ entries. It is also drawn toward saddle points. Methods like Adam use cheap per-weight approximations of curvature instead.
+
+      **Answer: (B) It needs the Hessian, which has $n^2$ entries for $n$ weights, far too many to store or invert for large models**
+math:
+  - slug: m1-second-derivative
+    difficulty: easy
+    question: |
+      What is the second derivative of $f(w) = 3w^2 + 2w$?
+    choices: [2, 3, 6, 8]
+    answer: C
+    verify: 'Math.round(((3 * 1.01 ** 2 + 2 * 1.01) - 2 * (3 + 2) + (3 * 0.99 ** 2 + 2 * 0.99)) / 0.0001)'
+    mistakes:
+      A: 'That is the slope of the $2w$ term alone. Differentiate twice.'
+      B: 'That is the coefficient of $w^2$. Its second derivative is $2 \times 3$.'
+      D: 'That is the first derivative at $w = 1$, $6w + 2$. Differentiate once more.'
+    hint: |
+      The first derivative is $6w + 2$. Differentiate it again.
+    solution: |
+      $f'(w) = 6w + 2$, so $f''(w) = 6$. It is positive everywhere, so $f$ is convex.
+
+      **Answer: (C) 6**
+  - slug: m2-max-rate
+    difficulty: easy
+    question: |
+      Gradient descent on $L(w) = \frac{a}{2} w^2$ converges when $\eta < \frac{2}{a}$. For $a = 4$, what is the largest learning rate below which it converges?
+    choices: [0.25, 0.5, 1, 2]
+    answer: B
+    verify: '2 / 4'
+    mistakes:
+      A: 'That is $\frac{1}{a}$, the rate that lands on the minimum in one step. Rates up to $\frac{2}{a}$ still converge.'
+      C: 'At $\eta = 1$, each step multiplies $w$ by $1 - 4 = -3$, which diverges.'
+      D: 'That is $\frac{a}{2}$. Flip the fraction.'
+    hint: |
+      $\frac{2}{a}$ with $a = 4$.
+    solution: |
+      $$\frac{2}{4} = 0.5$$
+
+      Each step multiplies $w$ by $1 - 4\eta$, which stays between $-1$ and 1 only when $\eta < 0.5$.
+
+      **Answer: (B) 0.5**
+  - slug: m3-condition
+    difficulty: medium
+    question: |
+      A loss has curvature 20 in its steepest direction and 0.5 in its gentlest. What is its condition number?
+    choices: [10, 20, 40, 400]
+    answer: C
+    verify: '20 / 0.5'
+    mistakes:
+      A: 'That divides by 2. Divide by the smallest curvature, 0.5.'
+      B: 'That is the largest curvature alone. Divide by the smallest.'
+      D: 'That squares the ratio. The condition number is the plain ratio.'
+    hint: |
+      Largest curvature divided by smallest.
+    solution: |
+      $$\frac{20}{0.5} = 40$$
+
+      **Answer: (C) 40**
+  - slug: m4-newton-step
+    difficulty: medium
+    question: |
+      For $L(w) = 2(w - 1)^2$, starting at $w = 4$, where does one Newton step, $w - \frac{L'(w)}{L''(w)}$, land?
+    choices: [1, 2, 3, 4]
+    answer: A
+    verify: '4 - (4 * (4 - 1)) / 4'
+    mistakes:
+      B: 'Check the slope: $L''(w) = 4(w - 1) = 12$, and the curvature is 4.'
+      C: 'That moves by 1. The step is $\frac{12}{4} = 3$.'
+      D: 'The slope is not zero at 4, so Newton''s method moves.'
+    hint: |
+      $L'(w) = 4(w - 1)$ and $L''(w) = 4$.
+    solution: |
+      At $w = 4$, the slope is $4 \times 3 = 12$ and the curvature is 4, so
+
+      $$4 - \frac{12}{4} = 1$$
+
+      That is exactly the minimum, in one step, because the loss is a perfect bowl.
+
+      **Answer: (A) 1**
+  - slug: m5-slow-direction
+    difficulty: hard
+    question: |
+      Gradient descent with $\eta = 0.15$ runs on $L(x, y) = 5x^2 + 0.5y^2$, starting with $y = 1$. Along $y$, each step multiplies $y$ by $1 - \eta \times 1$. What is $y$ after 2 steps?
+    choices: [0.5, 0.7225, 0.85, 1]
+    answer: B
+    verify: '+((1 - 0.15) ** 2).toFixed(4)'
+    mistakes:
+      A: 'That would need a factor of about 0.71 per step. Here it is 0.85.'
+      C: 'That is after one step.'
+      D: 'The gradient along $y$ is not zero, so $y$ shrinks.'
+    hint: |
+      Multiply by 0.85 twice.
+    solution: |
+      $$0.85 \times 0.85 = 0.7225$$
+
+      Meanwhile $x$ shrinks by a factor of $|1 - 0.15 \times 10| = 0.5$ per step. The gentle direction is the bottleneck.
+
+      **Answer: (B) 0.7225**
+  - slug: m6-saddle-value
+    difficulty: hard
+    question: |
+      For $f(x, y) = x^2 - y^2$, the origin is a saddle point. What is $f(0, 0.1)$?
+    choices: [-0.2, -0.1, -0.02, -0.01]
+    answer: D
+    verify: '+(0 ** 2 - 0.1 ** 2).toFixed(4)'
+    mistakes:
+      A: 'That is the slope along $y$ at that point, $-2y$. Compute $f$ itself.'
+      B: 'Square the 0.1: $0.1^2 = 0.01$.'
+      C: 'That doubles the value. $f = 0 - 0.01$.'
+    hint: |
+      Put $x = 0$ and $y = 0.1$ into $x^2 - y^2$.
+    solution: |
+      $$0^2 - 0.1^2 = -0.01$$
+
+      The loss went down, even though the gradient at the origin is zero. That is what makes it a saddle rather than a minimum.
+
+      **Answer: (D) -0.01**
+deep:
+  - slug: d1-plateau
+    difficulty: medium
+    question: |
+      A network's training loss stays almost flat for 2,000 steps, then suddenly drops sharply and keeps improving. A teammate had wanted to stop at step 1,500, saying training had converged. What was most likely happening?
+    choices: ['The data changed at step 2,000', 'Training was stuck near a saddle point or plateau with a tiny gradient, then found a way down', 'The loss function was broken', 'The model had reached its global minimum']
+    answer: B
+    mistakes:
+      A: 'Nothing about the data changed. This shape is a property of the landscape.'
+      C: 'A working loss can look exactly like this.'
+      D: 'The loss then fell further, so it was not at a minimum.'
+    hint: |
+      Where is the gradient small without the loss being low?
+    solution: |
+      Near saddle points and wide plateaus, the gradient is tiny, so progress looks stalled, until training finds the downhill direction and drops quickly. A flat loss curve is not proof of convergence. Patience, momentum, and checking whether the loss is actually low help avoid stopping too early.
+
+      **Answer: (B) Training was stuck near a saddle point or plateau with a tiny gradient, then found a way down**
+  - slug: d2-full-batch
+    difficulty: medium
+    question: |
+      A team switches from mini-batches of 64 to full-batch gradient descent with the same learning rate. Training loss ends slightly lower, but test accuracy is worse. Which explanation fits best?
+    choices: ['Full-batch training uses the wrong loss', 'The test set changed', 'The model has fewer parameters', 'Without mini-batch noise, training settled into a sharper minimum that generalizes less well']
+    answer: D
+    mistakes:
+      A: 'The loss is the same. Only the gradient estimate changed.'
+      B: 'Nothing changed about the test set.'
+      C: 'The model is identical.'
+    hint: |
+      What does mini-batch noise do near narrow valleys?
+    solution: |
+      Mini-batch noise tends to bounce training out of narrow minima, so it ends in wider ones. Full-batch training follows the exact gradient into whatever valley is nearby, which can be sharp. Lower training loss with worse test accuracy matches that picture. Adding noise back, or raising the learning rate, often recovers the gap.
+
+      **Answer: (D) Without mini-batch noise, training settled into a sharper minimum that generalizes less well**
+  - slug: d3-sharpness-probe
+    difficulty: hard
+    question: |
+      You nudge each trained model's weights by small random amounts and record the training loss. Model A's loss barely rises, and model B's loss triples. Both had the same original training loss. If you had to bet, which would do better on new data?
+    choices: ['Model A, since its flat minimum is more robust to the small differences between training and test data', 'Model B, since it is more sensitive', 'They will do exactly the same', 'Model B, since its loss can change more']
+    answer: A
+    mistakes:
+      B: 'Sensitivity to tiny changes is usually a warning sign, not an advantage.'
+      C: 'Same training loss does not guarantee the same test loss.'
+      D: 'A loss that changes a lot with small nudges suggests a narrow, fragile minimum.'
+    hint: |
+      New data shifts the loss surface a little. Which model sits in the wider valley?
+    solution: |
+      This experiment measures sharpness. Model A sits in a wide valley, so the slightly different loss surface of new data still gives it low loss. Model B sits on a narrow peak of good performance. It is a bet, not a guarantee, but flatness is one of the better-supported predictors of generalization.
+
+      **Answer: (A) Model A, since its flat minimum is more robust to the small differences between training and test data**
+  - slug: d4-scaling-conditioning
+    difficulty: hard
+    question: |
+      A linear model trains slowly because one feature ranges in the thousands and another between 0 and 1. After standardizing both, a much larger learning rate works and training finishes 50 times faster. What changed in the loss landscape?
+    choices: ['The minimum moved to zero', 'The loss became non-convex', 'The curvatures along the two weight directions became similar, so the condition number dropped and the bowl became rounder', 'The gradients became zero']
+    answer: C
+    mistakes:
+      A: 'Scaling moves where the minimum is in weight space, but that is not what sped things up.'
+      B: 'A linear model with squared error stays convex after scaling.'
+      D: 'The gradients are not zero, or nothing would train.'
+    hint: |
+      A feature's scale sets the curvature along its weight's direction.
+    solution: |
+      For squared error, the curvature along a weight grows with the square of its feature's size. Features of wildly different sizes create a stretched bowl with an enormous condition number. Standardizing makes the curvatures similar, so one learning rate suits every direction and training heads more directly to the minimum.
+
+      **Answer: (C) The curvatures along the two weight directions became similar, so the condition number dropped and the bowl became rounder**
+  - slug: d5-convex-reruns
+    difficulty: medium
+    question: |
+      Logistic regression with L2 regularization is trained twice, from different starting weights, and the two runs end with noticeably different weights. What is the most likely explanation?
+    choices: ['Training stopped before converging, since this loss is convex with a single minimum that both runs should reach', 'Logistic regression has many equally good minima', 'The two runs used different data', 'Regularization creates new minima']
+    answer: A
+    mistakes:
+      B: 'With L2 regularization, the loss is strictly convex and has exactly one minimum.'
+      C: 'The question says only the starting weights changed.'
+      D: 'An L2 penalty makes the bowl more convex, not less.'
+    hint: |
+      How many minima does a strictly convex function have?
+    solution: |
+      Regularized logistic regression has exactly one minimum, so fully converged runs must agree, whatever their start. Different results mean at least one run stopped early, for example because of a loose stopping rule or too few iterations. This is a useful sanity check that only works for convex problems.
+
+      **Answer: (A) Training stopped before converging, since this loss is convex with a single minimum that both runs should reach**
+  - slug: d6-many-minima
+    kind: open
+    difficulty: hard
+    question: |
+      Neural-network losses have huge numbers of minima. Explain where they come from and why, in practice, this is usually not a problem for training.
+    hint: |
+      Think about symmetry, overparameterization, and how good the different minima are.
+    keyPoints:
+      - 'Symmetry: reordering hidden neurons or rescaling weights between layers gives identical functions, so each solution has many copies.'
+      - 'Overparameterization: with more parameters than needed, whole families of weights fit the data equally well.'
+      - 'In large networks, most minima that training finds have similar, low loss, and bad local minima are rare compared with saddle points.'
+      - 'What matters more is which kind of minimum is found, such as a flat one, and the optimizer and noise influence that.'
+    solution: |
+      **A model answer.** Many minima are exact copies of each other: shuffle the hidden neurons in a layer, along with their weights, and the network computes the same function. ReLU networks add another symmetry, since you can scale one layer's weights up and the next layer's down. Beyond copies, big networks have far more parameters than constraints, so there are vast connected regions of weights that fit the data. In practice, the minima that gradient descent finds in large networks tend to have similar, low training loss, and getting trapped in a truly bad local minimum is rare; saddle points are the more common obstacle. The interesting question is not whether training finds a minimum, but which one, since wide, flat solutions often generalize better.
+  - slug: d7-newton-debate
+    kind: open
+    difficulty: medium
+    question: |
+      A colleague argues: "Newton's method converges in far fewer steps than gradient descent, so we should use it to train our 500-million-weight network." Respond to this argument.
+    hint: |
+      Consider the cost of each step, memory, mini-batch noise, and saddle points.
+    keyPoints:
+      - 'Fewer steps is true for small, smooth problems, but each Newton step needs the Hessian, with $n^2$ entries, which is impossible to store or invert at this size.'
+      - 'With noisy mini-batch estimates, curvature estimates are unreliable, so the advantage shrinks.'
+      - 'Plain Newton steps head toward any flat point, including saddle points, which are common in networks.'
+      - 'Practical alternatives approximate curvature cheaply, such as Adam''s per-weight scaling or limited-memory quasi-Newton methods for smaller models.'
+    solution: |
+      **A model answer.** The claim is true for small, smooth problems, but it ignores the cost of each step. Newton's method needs the Hessian: for 500 million weights, that is $2.5 \times 10^{17}$ numbers, far beyond any memory, and inverting it is even worse. Training also uses noisy mini-batches, and curvature estimated from a small batch is unreliable. Worse, a Newton step moves toward any flat point, and in networks most flat points are saddles, so it can be attracted to exactly the wrong places. That is why practical optimizers approximate curvature cheaply: Adam scales each weight's step by its own gradient history, and limited-memory quasi-Newton methods such as L-BFGS work well on smaller, full-batch problems. So the idea behind Newton's method lives on, in cheap approximations.

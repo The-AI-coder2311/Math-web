@@ -210,3 +210,112 @@ math:
       $0.5 = 2^{-1}$, $0.25 = 2^{-2}$, and $0.125 = 2^{-3}$, so the logs are $-1$, $-2$, and $-3$. Their sum is $-6$. That matches the log of the product: $0.5 \times 0.25 \times 0.125 = \frac{1}{64} = 2^{-6}$.
 
       **Answer: (A) -6**
+deep:
+  - slug: d1-confident-fox
+    difficulty: medium
+    question: |
+      An image classifier was trained on cats and dogs only. Shown a photo of a fox, it says "cat" with probability 0.99. What best explains this?
+    choices: ['The model must be broken', 'Softmax spreads probability only over the classes it knows, so it must pick between cat and dog, and a high number is not the same as being right', 'Foxes are a kind of cat', 'A probability of 0.99 means the model checked the photo 99 times']
+    answer: B
+    mistakes:
+      A: 'It is working exactly as designed. The design has no way to say "none of these."'
+      C: 'Foxes are related to dogs, not cats. The point is that "fox" is not an option.'
+      D: 'A probability is the model''s output, not a count of checks.'
+    hint: |
+      The probabilities must add up to 1. What options does the model have?
+    solution: |
+      Softmax makes the probabilities over the known classes add up to 1, so there is no room for "something else." A fox looks more like a cat than a dog to this model, and it may push that preference to 0.99. High confidence on data unlike the training data is common, which is why out-of-distribution detection and calibration are separate problems from accuracy.
+
+      **Answer: (B) Softmax spreads probability only over the classes it knows, so it must pick between cat and dog, and a high number is not the same as being right**
+  - slug: d2-small-test-gap
+    difficulty: medium
+    question: |
+      A new model scores 82% on a 100-example test set, and the old one scores 80% on the same set. Your manager wants to announce that the new model is better. What is the most careful response?
+    choices: ['Agree, since 82 is bigger than 80', 'Say the old model is better, since it was tested first', 'Say accuracy cannot be compared between models', 'Point out that 2 examples out of 100 could easily be chance, and suggest a larger test or a confidence interval first']
+    answer: D
+    mistakes:
+      A: 'The gap is 2 examples. Small test sets give noisy scores.'
+      B: 'Testing order does not make a model better.'
+      C: 'Accuracy can be compared. The question is whether this gap is real.'
+    hint: |
+      How much would a score on 100 examples bounce around if you drew a different 100?
+    solution: |
+      With 100 test examples, a score around 80% typically varies by several points from one sample to another, so a 2-point gap is well within chance. Bootstrapping the test set, testing on more data, or comparing which examples each model gets right would show whether the improvement is real.
+
+      **Answer: (D) Point out that 2 examples out of 100 could easily be chance, and suggest a larger test or a confidence interval first**
+  - slug: d3-correlated-failures
+    difficulty: hard
+    question: |
+      A team estimates that each of 10 servers fails on a given day with probability 0.1, so the chance all 10 fail together is $0.1^{10}$, one in ten billion. All 10 servers share one power supply. What is wrong with the estimate?
+    choices: ['The failures are not independent, since one power cut can take down all of them, so the real chance is far higher', 'They should have added the probabilities instead', 'The chance should be $0.1 \times 10$', 'Nothing, the estimate is correct']
+    answer: A
+    mistakes:
+      B: 'Adding gives the expected number of failures, not the chance all fail at once.'
+      C: 'That equals 1, which would mean all of them always fail.'
+      D: 'Multiplying probabilities is only correct for independent events.'
+    hint: |
+      When is $P(A \text{ and } B) = P(A) \times P(B)$ true?
+    solution: |
+      Multiplying probabilities assumes independence. A shared power supply links the servers, so a single cut takes them all down, and the true chance of a total failure is at least the chance of a power cut. Models make the same mistake when they assume features or examples are independent when they are not, such as many photos of one patient.
+
+      **Answer: (A) The failures are not independent, since one power cut can take down all of them, so the real chance is far higher**
+  - slug: d4-prior-shift
+    difficulty: hard
+    question: |
+      A spam filter was trained on a dataset that was half spam. It is deployed at a company where only 5% of email is spam, and it now flags far too many real emails. Which change best fits Bayes' rule?
+    choices: ['Retrain with more layers', 'Lower the decision threshold', 'Account for the new, much lower base rate of spam, for example by adjusting the prior or raising the threshold', 'Delete every email with a link']
+    answer: C
+    mistakes:
+      A: 'The model''s view of what spam looks like may be fine. The base rate is what changed.'
+      B: 'Lowering the threshold would flag even more emails.'
+      D: 'That throws away real email too, and ignores the cause.'
+    hint: |
+      In Bayes' rule, $P(\text{spam} \mid \text{email}) \propto P(\text{email} \mid \text{spam}) \, P(\text{spam})$. Which part changed?
+    solution: |
+      The model effectively learned a prior of 50% spam. At the new company, the prior is 5%, ten times lower, so the true chance that a borderline email is spam is much lower than the model thinks. Adjusting the prior, recalibrating on local data, or raising the threshold all correct for this. This kind of change, where the share of each class moves, is called prior shift or label shift.
+
+      **Answer: (C) Account for the new, much lower base rate of spam, for example by adjusting the prior or raising the threshold**
+  - slug: d5-mean-vs-median-error
+    difficulty: medium
+    question: |
+      A house-price model reports a mean absolute error of \$50,000, but a median absolute error of only \$10,000. What does this suggest?
+    choices: ['The model is equally wrong on every house', 'Most errors are small, but a few huge errors pull the mean up', 'The median was computed wrongly', 'The model is underfitting every house']
+    answer: B
+    mistakes:
+      A: 'If every error were similar, the mean and median would be close.'
+      C: 'Mean and median often differ a lot. Here it reveals a skewed spread of errors.'
+      D: 'Underfitting would make typical errors large, not only a few.'
+    hint: |
+      The mean is sensitive to extreme values, and the median is not.
+    solution: |
+      Half the houses are off by \$10,000 or less, so a few enormous misses, perhaps mansions or data errors, must be pulling the mean up. The next step is to look at those worst cases: they may be outliers to fix in the data, or a kind of house the model handles badly.
+
+      **Answer: (B) Most errors are small, but a few huge errors pull the mean up**
+  - slug: d6-explain-test-accuracy
+    kind: open
+    difficulty: hard
+    question: |
+      A news story says: "This screening test is 99% accurate, so a positive result means you are 99% likely to have the disease." Explain what is wrong with that claim, using an imaginary population of people.
+    hint: |
+      Pick a rare disease, say 1 in 1,000 people, and imagine 100,000 people taking the test.
+    keyPoints:
+      - '"99% accurate" describes how the test treats sick and healthy people, which is $P(\text{positive} \mid \text{sick})$, not $P(\text{sick} \mid \text{positive})$.'
+      - 'With a rare disease, the healthy group is so large that its 1% of false alarms outnumber the true positives.'
+      - 'A worked count, such as 100 sick people giving 99 true positives against about 999 false positives from 99,900 healthy people.'
+      - 'So a positive result means roughly a 9% chance of disease here, and the base rate matters as much as accuracy.'
+    solution: |
+      **A model answer.** Imagine 100,000 people and a disease that affects 1 in 1,000, so 100 people are sick. The test catches 99% of them: 99 true positives. It also wrongly flags 1% of the 99,900 healthy people, which is about 999 false positives. That is about 1,098 positives, of which only 99 are sick, around 9%. The story confused "how often the test is right about a sick person" with "how often a positive person is sick." Bayes' rule connects them, and the bridge is the base rate. The rarer the disease, the more the false alarms from healthy people dominate.
+  - slug: d7-why-log-probabilities
+    kind: open
+    difficulty: medium
+    question: |
+      Machine learning losses almost always use log-probabilities instead of probabilities. Give at least two separate reasons why.
+    hint: |
+      Think about what happens to a product of thousands of small numbers on a computer, and about what happens to a derivative of a product.
+    keyPoints:
+      - 'The chance of a whole dataset is a product of many small probabilities, which a computer would round to zero. The log turns it into a sum that stays manageable.'
+      - 'Sums are easier to differentiate and to average over mini-batches than products.'
+      - 'Maximizing the likelihood and maximizing its log give the same best parameters, since the log only ever increases.'
+      - 'The log makes confident mistakes very costly, which gives useful, large gradients when the model is badly wrong.'
+    solution: |
+      **A model answer.** First, numbers. The likelihood of a dataset multiplies one probability per example, and thousands of factors like 0.9 shrink below the smallest number a computer can store. Since $\log(ab) = \log a + \log b$, the log turns that product into a sum of moderate numbers. Second, convenience. A sum splits neatly into one term per example, which is what lets us average the loss over a mini-batch and take simple derivatives. Third, nothing is lost: the log only ever increases, so the parameters that maximize the likelihood also maximize the log-likelihood. Finally, the log stretches tiny probabilities into large penalties, so a model that gives the right answer probability 0.001 gets a strong signal to change.

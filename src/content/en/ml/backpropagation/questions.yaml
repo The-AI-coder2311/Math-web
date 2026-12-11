@@ -210,3 +210,112 @@ math:
       Without the skips, it would be $0.1^3 = 0.001$. The residual connections keep the gradient alive.
 
       **Answer: (D) 1.331**
+deep:
+  - slug: d1-forgot-zero-grad
+    difficulty: medium
+    question: |
+      A training loop forgets to clear the gradients before each backward pass. The loss falls at first, then training becomes more and more unstable. Why?
+    choices: ['The forward pass stops working', 'Each step adds the new gradients onto all the old ones, so the updates keep growing in size', 'The model''s weights are reset every step', 'The data is shuffled incorrectly']
+    answer: B
+    mistakes:
+      A: 'The forward pass is unaffected. The gradients are what pile up.'
+      C: 'Nothing resets the weights. The problem is the opposite: too much change.'
+      D: 'Shuffling does not affect the stored gradients.'
+    hint: |
+      In frameworks like PyTorch, calling backward adds to whatever gradient is already stored.
+    solution: |
+      Gradients accumulate by design, which is useful for building large batches out of small ones. Without clearing them, the stored gradient becomes the sum of every gradient so far, so each update gets bigger and stale gradients keep pushing in old directions. That makes steps overshoot and training unstable. Calling `zero_grad()` once per step fixes it.
+
+      **Answer: (B) Each step adds the new gradients onto all the old ones, so the updates keep growing in size**
+  - slug: d2-memory-training
+    difficulty: medium
+    question: |
+      A model runs fine on a phone for predictions, but trying to train it on the same phone runs out of memory. What is the main reason training needs so much more memory?
+    choices: ['Training uses a bigger model', 'Predictions skip the weights', 'Training needs the test set in memory', 'Training must store every layer''s activations from the forward pass so the backward pass can use them, plus gradients and optimizer state']
+    answer: D
+    mistakes:
+      A: 'It is the same model in both cases.'
+      B: 'Predictions use all the weights.'
+      C: 'The test set is not needed during training at all.'
+    hint: |
+      What does the backward pass need from the forward pass?
+    solution: |
+      Each layer's gradient depends on the activations that flowed through it, so the forward pass must keep them all until the backward pass is done, for every example in the batch. Training also stores a gradient for every weight, and optimizers like Adam keep two more numbers per weight. A forward-only prediction can throw each activation away as soon as the next layer has used it.
+
+      **Answer: (D) Training must store every layer's activations from the forward pass so the backward pass can use them, plus gradients and optimizer state**
+  - slug: d3-big-init
+    difficulty: hard
+    question: |
+      A 50-layer ReLU network is initialized with weights drawn with standard deviation 1, whatever the layer size. Before any training, its outputs are astronomically large. Why?
+    choices: ['Each layer multiplies the size of the signal by a factor greater than 1, and over 50 layers that factor compounds, so the weight scale must depend on the number of inputs', 'ReLU makes every number larger', 'Large outputs are normal and harmless', 'The network has too few layers']
+    answer: A
+    mistakes:
+      B: 'ReLU leaves positive numbers unchanged and zeroes negative ones.'
+      C: 'Huge outputs give huge losses and exploding gradients from the first step.'
+      D: 'More layers would make the blow-up worse.'
+    hint: |
+      A neuron with 500 inputs adds up 500 weighted terms. How big is that sum if each weight has size about 1?
+    solution: |
+      Summing $n$ inputs times weights of size about 1 multiplies the signal's variance by about $n$ per layer, and 50 layers compound that. He initialization uses variance $\frac{2}{n}$, which keeps the signal's size roughly steady through ReLU layers. Good initialization is what makes deep networks trainable from the first step.
+
+      **Answer: (A) Each layer multiplies the size of the signal by a factor greater than 1, and over 50 layers that factor compounds, so the weight scale must depend on the number of inputs**
+  - slug: d4-tiny-batch-norm
+    difficulty: hard
+    question: |
+      To fit big images in memory, a team trains with a batch size of 2. Their network uses batch normalization, and training becomes erratic. What is the likely issue?
+    choices: ['Batch norm needs at least 1,000 layers', 'Batch size does not affect batch norm', 'With only 2 examples, the batch mean and variance are very noisy, so the normalization jumps around, and layer or group normalization would avoid this', 'The images are too large for any normalization']
+    answer: C
+    mistakes:
+      A: 'Batch norm works with any number of layers.'
+      B: 'Batch norm computes its statistics from the batch, so the batch size matters a great deal.'
+      D: 'Normalization works on any image size.'
+    hint: |
+      How reliable is an average computed from 2 numbers?
+    solution: |
+      Batch norm estimates each feature's mean and variance from the current batch. Two examples give wildly different estimates from one step to the next, so the network sees inconsistent inputs. Layer normalization and group normalization compute statistics within each example, so they do not depend on batch size. Accumulating gradients over several small batches is another way to train with a bigger effective batch.
+
+      **Answer: (C) With only 2 examples, the batch mean and variance are very noisy, so the normalization jumps around, and layer or group normalization would avoid this**
+  - slug: d5-clip-by-norm
+    difficulty: medium
+    question: |
+      Gradient clipping by norm rescales a gradient that is too long so its length equals a limit, keeping its direction. Why is that better than zeroing out any gradient component above the limit?
+    choices: ['It keeps the direction of the step, so the update still points downhill, only shorter', 'It makes every gradient exactly zero', 'It removes the need for a learning rate', 'It makes the gradient point uphill']
+    answer: A
+    mistakes:
+      B: 'Clipping only shrinks long gradients. Short ones are left alone.'
+      C: 'Clipped gradients are still multiplied by the learning rate.'
+      D: 'Rescaling by a positive number keeps the direction.'
+    hint: |
+      What happens to a vector's direction if you multiply it by a positive number? What if you zero some of its parts?
+    solution: |
+      Rescaling the whole gradient keeps its direction, so the update is still the best local downhill direction, only capped in length. Zeroing individual parts would change the direction arbitrarily and could stop the most important weights from moving. Clipping is a common safety net in recurrent networks and transformers.
+
+      **Answer: (A) It keeps the direction of the step, so the update still points downhill, only shorter**
+  - slug: d6-why-residuals
+    kind: open
+    difficulty: hard
+    question: |
+      Explain why adding residual connections lets a 100-layer network train well, when the same network without them fails. Use the idea of a gradient flowing backward through the layers.
+    hint: |
+      Compare the derivative of $f(x)$ with the derivative of $x + f(x)$, and think about multiplying 100 of them together.
+    keyPoints:
+      - 'Without skips, the backward gradient is multiplied by each layer''s derivative, and a long product of small factors vanishes.'
+      - 'With $y = x + f(x)$, the derivative is $1 + f''(x)$, so each block passes the gradient back nearly unchanged even when $f''(x)$ is small.'
+      - 'Each block only has to learn a small change to its input, and starting near "do nothing" is easy.'
+      - 'This lets very deep networks train, and the result held up in practice in ResNets and transformers.'
+    solution: |
+      **A model answer.** In a plain network, the gradient reaching layer 1 is a product of about 100 local derivatives. If those are typically below 1, the product shrinks to almost nothing and the early layers stop learning. A residual block computes $x + f(x)$, whose derivative is $1 + f'(x)$. Even if $f'(x)$ is tiny, each block passes the gradient back almost unchanged through the "+ x" path, so the signal reaches the earliest layers. It also changes what each block has to learn: rather than a whole new transformation, it learns a small correction to its input, and a block that starts near zero behaves like a pass-through. That is why residual connections appear in nearly every deep architecture, from ResNets to transformers.
+  - slug: d7-vanishing-fixes
+    kind: open
+    difficulty: medium
+    question: |
+      Explain vanishing gradients to someone who knows a little calculus. Then describe three different fixes and why each one works.
+    hint: |
+      Think of the chain rule as a long product. Which parts of that product can you control?
+    keyPoints:
+      - 'By the chain rule, the gradient for an early layer is a product of many factors, one per layer, and if most are below 1 the product shrinks toward zero.'
+      - 'Activations such as ReLU have slope 1 for positive inputs, unlike sigmoid''s maximum of 0.25.'
+      - 'Careful initialization, such as He initialization, keeps each layer''s factor close to 1.'
+      - 'Residual connections and normalization layers give the gradient a clean path and keep values in a healthy range.'
+    solution: |
+      **A model answer.** The chain rule says the gradient for an early weight is the product of every local derivative between it and the loss. Multiply 50 numbers that are each around 0.5, and you get about $10^{-15}$, so the early layers receive almost no signal. The fixes target the factors. First, ReLU: its slope is exactly 1 for positive inputs, while sigmoid's never exceeds 0.25. Second, initialization such as He initialization scales the weights so each layer neither shrinks nor grows the signal on average. Third, residual connections add a "+1" to every block's derivative, a direct path backward. Normalization layers help too by keeping values where activations have healthy slopes.

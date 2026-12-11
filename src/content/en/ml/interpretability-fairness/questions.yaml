@@ -1,0 +1,313 @@
+concepts:
+  - slug: c1-local-global
+    difficulty: easy
+    question: |
+      A doctor asks why the model flagged one particular patient as high risk. What kind of explanation is that?
+    choices: ['A global explanation', 'A local explanation, about a single prediction', 'A fairness metric', 'An adversarial example']
+    answer: B
+    mistakes:
+      A: 'Global explanations describe the model across all predictions.'
+      C: 'Fairness metrics compare groups, not one patient.'
+      D: 'Adversarial examples are inputs designed to fool a model.'
+    hint: |
+      Is the question about the model in general, or about one case?
+    solution: |
+      Explaining one prediction is local. Tools such as SHAP and LIME, and counterfactuals like "if this value were lower, the patient would not be flagged," give local explanations. Global explanations, like permutation importance, describe overall behavior.
+
+      **Answer: (B) A local explanation, about a single prediction**
+  - slug: c2-adversarial
+    difficulty: easy
+    question: |
+      What is an adversarial example?
+    choices: ['A training example with a wrong label', 'An example the model has never seen', 'A very large image', 'An input changed slightly, on purpose, so that the model makes a wrong prediction']
+    answer: D
+    mistakes:
+      A: 'That is label noise.'
+      B: 'New examples are ordinary test data.'
+      C: 'Size has nothing to do with it.'
+    hint: |
+      The change is small, but chosen carefully.
+    solution: |
+      An adversarial example adds a small, carefully chosen change, often invisible to people, that pushes the input across the model's decision boundary. It shows the model relies on patterns that are fragile in ways people's perception is not.
+
+      **Answer: (D) An input changed slightly, on purpose, so that the model makes a wrong prediction**
+  - slug: c3-fairness-definitions
+    difficulty: medium
+    question: |
+      What is the difference between demographic parity and equal opportunity?
+    choices: ['Demographic parity compares positive-outcome rates across groups, while equal opportunity compares true positive rates among people who truly qualify', 'They are the same', 'Equal opportunity ignores the labels', 'Demographic parity only applies to images']
+    answer: A
+    mistakes:
+      B: 'They compare different rates and can disagree.'
+      C: 'Equal opportunity depends on the true labels, since it looks at people who qualify.'
+      D: 'Both apply to any decision about people.'
+    hint: |
+      One looks at everyone in each group. The other looks only at people who truly qualify.
+    solution: |
+      Demographic parity asks whether each group gets approved at the same overall rate. Equal opportunity asks whether qualified people in each group are approved at the same rate, the recall for each group. When groups differ in base rates, these can point in different directions.
+
+      **Answer: (A) Demographic parity compares positive-outcome rates across groups, while equal opportunity compares true positive rates among people who truly qualify**
+  - slug: c4-shapley
+    difficulty: medium
+    question: |
+      What property makes Shapley values a popular way to explain a prediction?
+    choices: ['They are always positive', 'They never need the model', 'Each feature''s value is its average contribution over all joining orders, and the values add up to the prediction minus the baseline', 'They only work for linear models']
+    answer: C
+    mistakes:
+      A: 'A feature can push a prediction down, giving a negative value.'
+      B: 'Computing them requires running the model on many feature combinations.'
+      D: 'They work for any model, which is a big part of their appeal.'
+    hint: |
+      Think of the worked example: $6 + 4 = 10$.
+    solution: |
+      Shapley values share out a prediction fairly: each feature gets its average marginal contribution, and the shares add up exactly to how far the prediction is from the baseline. That makes them easy to present as "this feature added this much."
+
+      **Answer: (C) Each feature's value is its average contribution over all joining orders, and the values add up to the prediction minus the baseline**
+  - slug: c5-impossibility
+    difficulty: hard
+    question: |
+      Two groups have different true rates of loan default. Why can't a model usually satisfy calibration within each group, equal false positive rates, and equal false negative rates all at once?
+    choices: ['Because models cannot be accurate', 'Because fairness cannot be measured', 'Because the groups have the same base rates', 'Because, with different base rates, these criteria are mathematically incompatible except for a perfect model']
+    answer: D
+    mistakes:
+      A: 'Accuracy is not the obstacle. The criteria conflict with each other.'
+      B: 'Each criterion can be measured. They cannot all hold together.'
+      C: 'The conflict arises because the base rates differ.'
+    hint: |
+      This is a well-known result about fairness when groups differ in how often the outcome happens.
+    solution: |
+      When base rates differ, a well-calibrated imperfect model must make different kinds of errors at different rates in each group. So people must decide which fairness criterion matters most for the situation, which is a question of values and harms, not only of math.
+
+      **Answer: (D) Because, with different base rates, these criteria are mathematically incompatible except for a perfect model**
+  - slug: c6-ensemble-uncertainty
+    difficulty: hard
+    question: |
+      Five models in an ensemble agree closely on most inputs, but disagree wildly on one. What does the disagreement suggest?
+    choices: ['The input may be unusual or unlike the training data, so the prediction is uncertain and worth a second look', 'The ensemble is broken', 'The average prediction is certainly correct', 'The input is an adversarial example for sure']
+    answer: A
+    mistakes:
+      B: 'Disagreement on rare inputs is useful information, not a bug.'
+      C: 'Averaging hides the disagreement but does not make the prediction reliable.'
+      D: 'It might be, but many ordinary unusual inputs cause disagreement too.'
+    hint: |
+      When do independently trained models tend to agree?
+    solution: |
+      Models trained differently tend to agree on inputs like their training data, where the evidence is strong, and diverge where the data gave little guidance. Disagreement is a practical uncertainty signal, which a system can use to abstain or ask a person.
+
+      **Answer: (A) The input may be unusual or unlike the training data, so the prediction is uncertain and worth a second look**
+math:
+  - slug: m1-permutation
+    difficulty: easy
+    question: |
+      A model's accuracy is 0.90. After shuffling the "income" column, accuracy drops to 0.72. What is income's permutation importance?
+    choices: [0.18, 0.72, 0.8, 0.9]
+    answer: A
+    verify: '+(0.90 - 0.72).toFixed(2)'
+    mistakes:
+      B: 'That is the accuracy after shuffling. Subtract it from the original.'
+      C: 'That is the ratio $\frac{0.72}{0.90}$. Permutation importance is the drop.'
+      D: 'That is the original accuracy.'
+    hint: |
+      Importance is the drop in accuracy.
+    solution: |
+      $$0.90 - 0.72 = 0.18$$
+
+      **Answer: (A) 0.18**
+  - slug: m2-parity-ratio
+    difficulty: easy
+    question: |
+      A model approves 60 of 100 applicants from group A and 30 of 100 from group B. What is the ratio of B's approval rate to A's?
+    choices: [0.3, 0.5, 0.6, 2]
+    answer: B
+    verify: '(30 / 100) / (60 / 100)'
+    mistakes:
+      A: 'That is group B''s rate alone.'
+      C: 'That is group A''s rate alone.'
+      D: 'That is A''s rate divided by B''s. The question asks for B over A.'
+    hint: |
+      Divide 0.3 by 0.6.
+    solution: |
+      $$\frac{0.3}{0.6} = 0.5$$
+
+      A common rule of thumb flags ratios below 0.8 for review, so this would be flagged.
+
+      **Answer: (B) 0.5**
+  - slug: m3-shapley
+    difficulty: medium
+    question: |
+      A model predicts 0 with no features, 4 with only feature 1, 2 with only feature 2, and 10 with both. What is feature 1's Shapley value?
+    choices: [4, 5, 6, 10]
+    answer: C
+    verify: '((4 - 0) + (10 - 2)) / 2'
+    mistakes:
+      A: 'That is its contribution only when it joins first. Average both orders.'
+      B: 'That splits the 10 equally. Shapley values use each feature''s contributions.'
+      D: 'That is the full prediction, shared by both features.'
+    hint: |
+      Joining first, feature 1 adds 4. Joining second, it adds $10 - 2$.
+    solution: |
+      The two contributions are 4 and 8, so the Shapley value is $\frac{4 + 8}{2} = 6$. Feature 2 gets 4, and the two add to 10.
+
+      **Answer: (C) 6**
+  - slug: m4-tpr-gap
+    difficulty: medium
+    question: |
+      Among qualified applicants, the model approves 45 of 50 in group A and 30 of 50 in group B. What is the gap between the groups' true positive rates?
+    choices: [0.15, 0.3, 0.6, 0.9]
+    answer: B
+    verify: '+(45 / 50 - 30 / 50).toFixed(2)'
+    mistakes:
+      A: 'That is the gap in counts divided by 100. Use each group''s rate out of 50.'
+      C: 'That is group B''s rate.'
+      D: 'That is group A''s rate.'
+    hint: |
+      Rates are $\frac{45}{50}$ and $\frac{30}{50}$.
+    solution: |
+      Group A's true positive rate is 0.9 and group B's is 0.6, a gap of 0.3. Qualified people in group B are approved much less often, which violates equal opportunity.
+
+      **Answer: (B) 0.3**
+  - slug: m5-fgsm
+    difficulty: hard
+    question: |
+      An input is $x = (0.5, 0.2)$. Its loss gradient is $(3, -1)$. The fast gradient sign method uses $x' = x + \epsilon \cdot \text{sign}(\text{gradient})$ with $\epsilon = 0.01$. What is $x'$?
+    choices: ['(0.49, 0.21)', '(0.53, 0.19)', '(0.51, 0.21)', '(0.51, 0.19)']
+    answer: D
+    verify: "(() => { const x = [0.5, 0.2], g = [3, -1]; return '(' + x.map((v, i) => +(v + 0.01 * Math.sign(g[i])).toFixed(2)).join(', ') + ')'; })()"
+    mistakes:
+      A: 'That steps against the gradient, which lowers the loss. The attack raises it.'
+      B: 'That multiplies by the gradient itself. The method uses only its sign.'
+      C: 'The second gradient entry is negative, so that coordinate decreases.'
+    hint: |
+      The signs of the gradient are $+$ and $-$.
+    solution: |
+      The sign of the gradient is $(+1, -1)$, so $x' = (0.5 + 0.01, 0.2 - 0.01) = (0.51, 0.19)$. A change this small can be enough to flip a prediction.
+
+      **Answer: (D) (0.51, 0.19)**
+  - slug: m6-ensemble-mean
+    difficulty: hard
+    question: |
+      Three models in an ensemble predict 0.9, 0.2, and 0.7 for the same input. What is the ensemble's average prediction?
+    choices: [0.6, 0.7, 0.9, 1.8]
+    answer: A
+    verify: '+((0.9 + 0.2 + 0.7) / 3).toFixed(4)'
+    mistakes:
+      B: 'That is the middle value, the median. Average all three.'
+      C: 'That is the highest prediction.'
+      D: 'That is the sum. Divide by 3.'
+    hint: |
+      Add the three and divide by 3.
+    solution: |
+      $$\frac{0.9 + 0.2 + 0.7}{3} = 0.6$$
+
+      The predictions range from 0.2 to 0.9, so the models disagree a lot, which signals real uncertainty behind that 0.6.
+
+      **Answer: (A) 0.6**
+deep:
+  - slug: d1-address-years
+    difficulty: medium
+    question: |
+      SHAP shows that "years at current address" is the strongest factor in a loan model's denials. A regulator asks whether that is acceptable. What is the most responsible next step?
+    choices: ['Declare it acceptable, since the model found it', 'Delete the model', 'Investigate whether it reflects real repayment ability or acts as a proxy for a protected group, for example by comparing outcomes across groups', 'Hide the feature from the explanation']
+    answer: C
+    mistakes:
+      A: 'A strong feature can still be unfair, for example as a proxy.'
+      B: 'That skips the investigation the question calls for.'
+      D: 'Hiding it does not change what the model does and is dishonest.'
+    hint: |
+      Who tends to have lived fewer years at one address?
+    solution: |
+      Short time at one address may relate to stability, but it is also more common among young people, renters, and some communities, so it can act as a proxy. Comparing approval and error rates across groups, testing the model without the feature, and reviewing the legal and ethical context are the responsible steps.
+
+      **Answer: (C) Investigate whether it reflects real repayment ability or acts as a proxy for a protected group, for example by comparing outcomes across groups**
+  - slug: d2-dropped-column
+    difficulty: medium
+    question: |
+      A team removes the "gender" column from a hiring model and declares it fair. An audit still finds large differences in outcomes between genders. Why?
+    choices: ['Other features, such as hobbies, past job titles, or word choice, act as proxies for gender', 'The column was not really removed', 'Gender cannot affect hiring data', 'The audit must be wrong']
+    answer: A
+    mistakes:
+      B: 'Even with the column truly removed, the effect can persist.'
+      C: 'If past decisions were biased, gender patterns run through the data.'
+      D: 'Outcome differences after removal are a well-known pattern.'
+    hint: |
+      Can a model work out information it was never directly given?
+    solution: |
+      Removing a column does not remove the information if other features are correlated with it. A model trained on biased past decisions can reconstruct the pattern through proxies. That is why fairness is checked by measuring outcomes across groups, not by which columns are present.
+
+      **Answer: (A) Other features, such as hobbies, past job titles, or word choice, act as proxies for gender**
+  - slug: d3-conflicting-metrics
+    difficulty: hard
+    question: |
+      A risk model is well calibrated in two groups, but one group has a much higher false positive rate. Adjusting thresholds to equalize false positive rates would break calibration. What is the right way to think about this?
+    choices: ['One of the metrics must be computed wrongly', 'Use a bigger model to satisfy both', 'Ignore fairness and maximize accuracy', 'With different base rates, both cannot hold, so decide which error causes more harm to people, involving those affected, and document the choice']
+    answer: D
+    mistakes:
+      A: 'Both can be correct. The conflict is mathematical.'
+      B: 'Even a better model cannot satisfy both unless it is perfect.'
+      C: 'That is itself a choice, with consequences for the groups involved.'
+    hint: |
+      This is the impossibility result in action.
+    solution: |
+      When base rates differ, an imperfect model cannot be both calibrated in each group and have equal error rates across groups. So the choice depends on context: whether a false positive, such as an unnecessary investigation, or a false negative is more harmful, and to whom. That decision should be made openly, with input from the people affected, and documented.
+
+      **Answer: (D) With different base rates, both cannot hold, so decide which error causes more harm to people, involving those affected, and document the choice**
+  - slug: d4-sticker-attack
+    difficulty: hard
+    question: |
+      Researchers show that a few small stickers on a stop sign make a vision model read it as a speed limit sign, while people still see a stop sign. Which response makes a self-driving system most robust?
+    choices: ['Ban stickers everywhere', 'Combine defenses: adversarial training, checks against other sensors and maps, and treating low-confidence or inconsistent readings cautiously', 'Increase the image resolution only', 'Assume attacks never happen in practice']
+    answer: B
+    mistakes:
+      A: 'Not enforceable, and it ignores other attacks.'
+      C: 'Higher resolution alone does not remove the vulnerability.'
+      D: 'Physical attacks have been demonstrated, and safety systems must plan for them.'
+    hint: |
+      No single defense is complete. What would make one fooled sensor matter less?
+    solution: |
+      Adversarial training makes the model harder to fool, but not immune. Safety comes from layers: cross-checking with maps that know where stop signs are, using other sensors, and acting cautiously when readings conflict or confidence is low. Robustness is a property of the whole system, not only the model.
+
+      **Answer: (B) Combine defenses: adversarial training, checks against other sensors and maps, and treating low-confidence or inconsistent readings cautiously**
+  - slug: d5-confident-unknown
+    difficulty: medium
+    question: |
+      A skin-lesion classifier trained on close-up photos is shown a photo of a cat and predicts "benign mole" with 97% confidence. What capability should be added before deployment?
+    choices: ['A larger final layer', 'More training on moles only', 'A higher confidence threshold for "benign" only', 'Out-of-distribution detection or uncertainty estimates, so the system can reject inputs unlike its training data']
+    answer: D
+    mistakes:
+      A: 'The size of the final layer does not teach it to recognize unfamiliar inputs.'
+      B: 'More mole photos do not teach it what is not a mole photo.'
+      C: 'It was 97% confident, so a threshold would likely still pass it.'
+    hint: |
+      The model has no way to say "this isn't a skin photo."
+    solution: |
+      A classifier must pick among its known classes, and its confidence on unfamiliar inputs can be meaningless. Out-of-distribution detection, ensemble disagreement, or a separate "is this a valid skin photo?" check lets the system refuse inputs it was not built for and send them to a person.
+
+      **Answer: (D) Out-of-distribution detection or uncertainty estimates, so the system can reject inputs unlike its training data**
+  - slug: d6-explain-denials
+    kind: open
+    difficulty: medium
+    question: |
+      A bank must explain loan denials to applicants. Compare three options for this purpose: a global feature-importance chart, SHAP values for the applicant, and a counterfactual explanation. Which would you give the applicant, and why?
+    hint: |
+      What does the applicant actually need to know, and which explanation can they act on?
+    keyPoints:
+      - 'A global chart says what matters on average, not why this applicant was denied.'
+      - 'SHAP values show which of this applicant''s features pushed toward denial and by how much, but can be hard to act on.'
+      - 'A counterfactual says what would need to change for approval, which is the most actionable, as long as the change is realistic.'
+      - 'Explanations must be faithful to the model, understandable, and checked for fairness, and they may be required by law.'
+    solution: |
+      **A model answer.** A global importance chart is useful for regulators and engineers, but it tells the applicant nothing about their own case. SHAP values are local: they show which of the applicant's features pushed the decision toward denial and by how much, such as "high existing debt contributed most." That is honest and specific, but a list of numbers is hard to act on. A counterfactual, such as "with \$3,000 less existing debt, you would have been approved," tells the applicant what they could do. I would give the applicant a counterfactual based on realistic, changeable features, along with the top SHAP factors in plain language, and keep the global analysis for internal audits. Whatever is shown must reflect what the model really does.
+  - slug: d7-is-it-fair
+    kind: open
+    difficulty: hard
+    question: |
+      A resume-screening model has equal accuracy for men and women, but it advances 30% of men and 18% of women. Is the model fair? Discuss at least two fairness definitions and what you would recommend.
+    hint: |
+      Equal accuracy is one definition. What do demographic parity and equal opportunity say here, and what about the labels used to train it?
+    keyPoints:
+      - 'Equal accuracy does not settle fairness: different selection rates violate demographic parity.'
+      - 'Equal opportunity asks whether qualified men and women are advanced at the same rate, which needs examining true positive rates.'
+      - 'The training labels may themselves reflect past bias in who was hired, so "accuracy" may be measured against unfair targets.'
+      - 'Recommendations: measure several metrics, investigate proxies and label quality, involve stakeholders and legal review, and keep human oversight.'
+    solution: |
+      **A model answer.** Equal accuracy is one notion of fairness, but it is not the only one. By demographic parity, the model is not fair: women are advanced at 60% of the rate men are, below the common 80% rule of thumb. By equal opportunity, I would need to check whether qualified women are advanced as often as qualified men; if not, the model disadvantages them where it matters most. A deeper problem is the labels: if the model learned from past hiring decisions, "accuracy" means agreeing with past choices, which may have been biased. I would compute several fairness metrics, look for proxy features, review how labels were created, consult legal and HR experts and affected employees about which criterion fits, and keep people making the final decisions, with the model as a tool rather than a gatekeeper.

@@ -1,0 +1,313 @@
+concepts:
+  - slug: c1-what-embedding
+    difficulty: easy
+    question: |
+      What is an embedding?
+    choices: ['A compressed image file', 'A list of rules written by experts', 'A learned vector that represents an item, so that similar items get nearby vectors', 'The final prediction of a model']
+    answer: C
+    mistakes:
+      A: 'Embeddings are learned vectors, not file formats.'
+      B: 'Embeddings are learned from data, not written by hand.'
+      D: 'An embedding is an internal representation that predictions can be made from.'
+    hint: |
+      Think of placing every word at a point in space.
+    solution: |
+      An embedding maps an item, such as a word, image, or product, to a vector of numbers learned during training. The space is organized so that items that are similar for the training task end up close together.
+
+      **Answer: (C) A learned vector that represents an item, so that similar items get nearby vectors**
+  - slug: c2-distributional
+    difficulty: easy
+    question: |
+      Word2vec learns that "tea" and "coffee" have similar vectors. What idea makes this possible?
+    choices: ['Words that appear in similar contexts tend to have similar meanings', 'Words with similar spellings have similar meanings', 'A dictionary was used during training', 'Short words are always similar']
+    answer: A
+    mistakes:
+      B: '"Tea" and "coffee" are spelled very differently.'
+      C: 'Word2vec learns from raw text, not dictionaries.'
+      D: 'Length has nothing to do with meaning.'
+    hint: |
+      What words tend to appear near both "tea" and "coffee"?
+    solution: |
+      This is the distributional hypothesis. Both words show up near "cup," "hot," "drink," and "morning," so predicting their neighbors requires similar vectors. Meaning is learned from patterns of use.
+
+      **Answer: (A) Words that appear in similar contexts tend to have similar meanings**
+  - slug: c3-contrastive
+    difficulty: medium
+    question: |
+      What does a contrastive learning objective do?
+    choices: ['Assigns a class label to every image', 'Increases the contrast of photos', 'Removes all negatives from training', 'Pulls embeddings of matching pairs together and pushes non-matching pairs apart']
+    answer: D
+    mistakes:
+      A: 'Contrastive learning often needs no class labels at all.'
+      B: 'The name refers to contrasting pairs, not image brightness.'
+      C: 'Negatives are usually essential, to prevent collapse.'
+    hint: |
+      The objective compares pairs: some should match, and some should not.
+    solution: |
+      A contrastive loss rewards high similarity between matching pairs, such as two views of one photo or an image and its caption, and low similarity with everything else. The embedding learns which features matter for telling items apart.
+
+      **Answer: (D) Pulls embeddings of matching pairs together and pushes non-matching pairs apart**
+  - slug: c4-linear-probe
+    difficulty: medium
+    question: |
+      What is a linear probe?
+    choices: ['Retraining an entire network from scratch', 'Training only a simple linear classifier on top of a frozen pretrained network''s embeddings', 'Measuring the length of every embedding', 'A tool for finding bugs in code']
+    answer: B
+    mistakes:
+      A: 'A probe reuses the pretrained network without changing it.'
+      C: 'It is a classifier, not a measurement of lengths.'
+      D: 'In machine learning, a probe tests what a representation contains.'
+    hint: |
+      "Linear" refers to the small model you train. What happens to the big network?
+    solution: |
+      The pretrained network stays frozen, and only a linear classifier is trained on its embeddings. If the probe does well, the representation already contains the information the task needs. It is cheap and a good first step before full fine-tuning.
+
+      **Answer: (B) Training only a simple linear classifier on top of a frozen pretrained network's embeddings**
+  - slug: c5-zero-shot
+    difficulty: hard
+    question: |
+      How can CLIP classify photos into categories it was never trained to recognize?
+    choices: ['It secretly saw every category during training', 'It guesses at random', 'Images and text share one embedding space, so it can embed a description like "a photo of a zebra" and find the closest images', 'It retrains itself for each new category']
+    answer: C
+    mistakes:
+      A: 'It was trained on image-caption pairs, not a fixed list of categories.'
+      B: 'Its zero-shot accuracy is far above chance.'
+      D: 'Zero-shot means no extra training for the new category.'
+    hint: |
+      What does CLIP's text encoder produce, and where does it land?
+    solution: |
+      CLIP trains an image encoder and a text encoder so that matching images and captions land close together. Any category name can be written as text and embedded, and the most similar images are the predictions. No new training is needed, which is zero-shot classification.
+
+      **Answer: (C) Images and text share one embedding space, so it can embed a description like "a photo of a zebra" and find the closest images**
+  - slug: c6-bias
+    difficulty: hard
+    question: |
+      Word embeddings trained on a large collection of web text place "nurse" much closer to "she" than to "he." What is the most accurate explanation?
+    choices: ['The embedding algorithm has a bug', 'Embeddings never reflect their training data', 'The word "nurse" is spelled like "she"', 'The embeddings absorbed patterns in how the text uses these words, including stereotypes']
+    answer: D
+    mistakes:
+      A: 'The algorithm is working as designed. It is learning from biased usage.'
+      B: 'Embeddings reflect their training data very closely.'
+      C: 'Spelling has nothing to do with it.'
+    hint: |
+      Embeddings are learned from which words appear near which others.
+    solution: |
+      Embeddings encode co-occurrence patterns, and human text contains stereotyped associations. The geometry reflects the data, not facts about people. When such embeddings are used in search or hiring tools, those associations can affect decisions, so they need to be measured and addressed.
+
+      **Answer: (D) The embeddings absorbed patterns in how the text uses these words, including stereotypes**
+math:
+  - slug: m1-table-size
+    difficulty: easy
+    question: |
+      An embedding table covers a vocabulary of 50,000 words with 300 numbers per word. How many parameters does it have?
+    choices: ['50,300', '300,000', '15,000,000', '150,000,000']
+    answer: C
+    verify: '50000 * 300'
+    mistakes:
+      A: 'That adds the two numbers. Each word has its own 300 numbers.'
+      B: 'That is 1,000 words. The vocabulary has 50,000.'
+      D: 'That is 10 times too big. Recheck $50000 \times 300$.'
+    hint: |
+      One row of 300 numbers for each of the 50,000 words.
+    solution: |
+      $$50000 \times 300 = 15000000$$
+
+      **Answer: (C) 15,000,000**
+  - slug: m2-cosine-parallel
+    difficulty: easy
+    question: |
+      What is the cosine similarity of the embeddings $(1, 2)$ and $(2, 4)$?
+    choices: [0, 1, 2, 10]
+    answer: B
+    verify: '(() => { const a = [1, 2], b = [2, 4]; return +((a[0] * b[0] + a[1] * b[1]) / (Math.hypot(...a) * Math.hypot(...b))).toFixed(4); })()'
+    mistakes:
+      A: 'A cosine similarity of 0 means right angles. These point the same way.'
+      C: 'That is the ratio of their lengths. Cosine similarity ignores length.'
+      D: 'That is the dot product. Divide by both lengths.'
+    hint: |
+      $(2, 4)$ is exactly twice $(1, 2)$. What angle is between them?
+    solution: |
+      The dot product is $2 + 8 = 10$, and the lengths are $\sqrt{5}$ and $\sqrt{20}$, whose product is 10. So the cosine similarity is $\frac{10}{10} = 1$. Same direction means maximum similarity.
+
+      **Answer: (B) 1**
+  - slug: m3-analogy
+    difficulty: medium
+    question: |
+      In a toy embedding space, "king" is $(3, 5)$, "man" is $(2, 1)$, and "woman" is $(2, 3)$. What is king − man + woman?
+    choices: ['(3, 7)', '(1, 3)', '(7, 9)', '(3, 3)']
+    answer: A
+    verify: "'(' + [3 - 2 + 2, 5 - 1 + 3].join(', ') + ')'"
+    mistakes:
+      B: 'That is king minus man, without adding woman.'
+      C: 'That adds all three vectors. Subtract man.'
+      D: 'That subtracts woman too. The formula adds it.'
+    hint: |
+      Work out each coordinate separately.
+    solution: |
+      First coordinate: $3 - 2 + 2 = 3$. Second: $5 - 1 + 3 = 7$. The result is $(3, 7)$, where "queen" would ideally be.
+
+      **Answer: (A) (3, 7)**
+  - slug: m4-contrastive-prob
+    difficulty: medium
+    question: |
+      In a contrastive loss, the exponentials of the similarities are 6 for the true partner and 1 for each of two other items. What probability does softmax give the true partner?
+    choices: ['$\frac{1}{8}$', '$\frac{1}{3}$', '$\frac{3}{4}$', '$\frac{6}{7}$']
+    answer: C
+    verify: 'fraction(6, 6 + 1 + 1)'
+    mistakes:
+      A: 'That is the probability of one of the other items.'
+      B: 'That treats all three as equally likely.'
+      D: 'That counts only one of the two other items.'
+    hint: |
+      Divide 6 by the sum of all three.
+    solution: |
+      $$\frac{6}{6 + 1 + 1} = \frac{6}{8} = \frac{3}{4}$$
+
+      **Answer: (C) $\frac{3}{4}$**
+  - slug: m5-contrastive-loss
+    difficulty: hard
+    question: |
+      Continuing the example, the model gives its true partner probability $\frac{3}{4}$. What is the cross-entropy loss with base-2 logs, $-\log_2 p$, to two decimal places?
+    choices: [0.25, 0.42, 0.75, 2]
+    answer: B
+    verify: '+(-Math.log2(3 / 4)).toFixed(2)'
+    mistakes:
+      A: 'That is $1 - p$. Take the log.'
+      C: 'That is the probability itself.'
+      D: 'That is the loss for $p = \frac{1}{4}$.'
+    hint: |
+      $\log_2 0.75$ is a little below 0.
+    solution: |
+      $$-\log_2 0.75 \approx 0.42$$
+
+      Pushing the partner's probability closer to 1 drives this toward 0.
+
+      **Answer: (B) 0.42**
+  - slug: m6-nearest-cosine
+    difficulty: hard
+    question: |
+      A search query's embedding is $(1, 0)$. The stored items are A $= (2, 0.5)$, B $= (1, 1)$, and C $= (0.5, -0.1)$. Which item is most similar by cosine similarity?
+    choices: ['All three tie', 'Vector A', 'Vector B', 'Vector C']
+    answer: D
+    verify: "(() => { const q = [1, 0]; const items = { A: [2, 0.5], B: [1, 1], C: [0.5, -0.1] }; const cos = (v) => (q[0] * v[0] + q[1] * v[1]) / Math.hypot(...v); const best = Object.entries(items).sort((x, y) => cos(y[1]) - cos(x[1]))[0][0]; return 'Vector ' + best; })()"
+    mistakes:
+      A: 'Their directions differ, so their cosine similarities differ.'
+      B: 'A has the largest dot product, but it is long. Divide by length.'
+      C: 'B points 45 degrees away from the query.'
+    hint: |
+      Divide each item's first coordinate by its length. Which is closest to 1?
+    hint2: |
+      A: $\frac{2}{\sqrt{4.25}} \approx 0.97$. B: $\frac{1}{\sqrt{2}} \approx 0.71$. Now compute C.
+    solution: |
+      The cosine similarity with $(1, 0)$ is the first coordinate divided by the length. A gives about 0.970, B about 0.707, and C gives $\frac{0.5}{\sqrt{0.26}} \approx 0.981$. C is shortest, but points most nearly the same way as the query.
+
+      **Answer: (D) Vector C**
+deep:
+  - slug: d1-cheap-vs-expensive
+    difficulty: medium
+    question: |
+      A shopping site's search uses general-purpose text embeddings. A search for "cheap laptop" returns expensive laptops first. Why might this happen?
+    choices: ['The search index is out of date', 'Laptops cannot be embedded', 'Cosine similarity is computed backwards', 'The embeddings mostly capture topic, so "cheap laptop" and "expensive laptop" look nearly the same, and price is not what they were trained to separate']
+    answer: D
+    mistakes:
+      A: 'An outdated index would miss products, not swap price ranges.'
+      B: 'Product text embeds fine.'
+      C: 'Cosine similarity is symmetric, so it has no backwards.'
+    hint: |
+      What did the embedding's training reward as "similar"?
+    solution: |
+      General embeddings group texts that are about the same thing, and both phrases are about laptops. Attributes like price, or even negation, may barely move the vector. The fix is to combine embeddings with structured filters, such as a price range, or to train embeddings on the site's own data, such as which products shoppers click after each query.
+
+      **Answer: (D) The embeddings mostly capture topic, so "cheap laptop" and "expensive laptop" look nearly the same, and price is not what they were trained to separate**
+  - slug: d2-medical-notes
+    difficulty: medium
+    question: |
+      Embeddings trained on general web text perform poorly for finding similar hospital notes, which are full of abbreviations and medical terms. What is the most promising fix?
+    choices: ['Use shorter embeddings', 'Continue training, or fine-tune, the embedding model on medical text so it learns that domain''s language', 'Remove all medical terms from the notes', 'Switch to Euclidean distance']
+    answer: B
+    mistakes:
+      A: 'Shorter vectors hold less information, which does not address the vocabulary.'
+      C: 'Those terms carry most of the meaning.'
+      D: 'The distance measure is not the problem. The representation is.'
+    hint: |
+      What did the model never see enough of during training?
+    solution: |
+      A representation is only as good as its training data. Web text rarely contains "SOB" meaning shortness of breath, or other hospital shorthand. Further training on medical text, or using a model pretrained in that domain, adapts the space to the vocabulary that matters.
+
+      **Answer: (B) Continue training, or fine-tune, the embedding model on medical text so it learns that domain's language**
+  - slug: d3-collapse
+    difficulty: hard
+    question: |
+      A student trains image embeddings by only pulling two altered views of each photo together, with no negatives. The loss quickly drops to zero, but the embeddings are useless for search. What happened?
+    choices: ['The network mapped every image to nearly the same point, which makes every pair match perfectly', 'The images were too large', 'The augmentations were too weak', 'Zero loss always means a perfect model']
+    answer: A
+    mistakes:
+      B: 'Image size is not the issue.'
+      C: 'Weak augmentations give weaker features, but not this total failure.'
+      D: 'A loss can be zero for a useless reason, as here.'
+    hint: |
+      What is the easiest way to make every pair of views identical?
+    solution: |
+      If the objective only rewards matching pairs, the trivial solution is a constant output: every view of every photo gets the same vector, so the loss is zero. This is collapse. Negatives that must be pushed apart, or other safeguards, make the trivial solution expensive.
+
+      **Answer: (A) The network mapped every image to nearly the same point, which makes every pair match perfectly**
+  - slug: d4-resume-search
+    difficulty: hard
+    question: |
+      A recruiting tool ranks resumes by embedding similarity to a job description. An audit finds it ranks resumes mentioning women's sports teams lower for engineering jobs. What is the best response?
+    choices: ['Ignore it, since the embeddings are mathematical', 'Delete the word "women" from all resumes', 'Treat it as embedding bias: measure it across groups, adjust the system and data, and add human review before decisions', 'Use longer embeddings']
+    answer: C
+    mistakes:
+      A: 'Math learned from biased data can produce biased results.'
+      B: 'Removing a word hides one symptom, and the bias can show up through many others.'
+      D: 'Embedding length does not address learned associations.'
+    hint: |
+      Where did the association between those words and engineering come from?
+    solution: |
+      The embeddings learned associations from text in which engineering skews male, and the tool turns them into unequal rankings. Responsible responses include measuring outcomes by group, testing changes to the representation or training data, reconsidering whether similarity search should decide rankings at all, and keeping people in the loop for hiring decisions.
+
+      **Answer: (C) Treat it as embedding bias: measure it across groups, adjust the system and data, and add human review before decisions**
+  - slug: d5-probe-result
+    difficulty: medium
+    question: |
+      A linear probe on frozen pretrained image embeddings reaches 91% on a new task. Full fine-tuning reaches 93% but takes 50 times longer and sometimes overfits. What does the probe result tell you?
+    choices: ['The pretrained representation already contains most of what this task needs', 'Fine-tuning is broken', 'Linear probes always beat fine-tuning', 'The task is impossible']
+    answer: A
+    mistakes:
+      B: 'Fine-tuning gave a gain, at a cost.'
+      C: 'Fine-tuning usually wins on accuracy, as here.'
+      D: 'Both methods score above 90%.'
+    hint: |
+      If a simple linear classifier works this well, how much does the network need to change?
+    solution: |
+      A strong linear probe means the frozen features already separate the classes well. Fine-tuning adds a little more accuracy at a high cost, so the choice depends on whether 2 points matter enough to justify the time and the overfitting risk.
+
+      **Answer: (A) The pretrained representation already contains most of what this task needs**
+  - slug: d6-meaning-geometry
+    kind: open
+    difficulty: medium
+    question: |
+      People say that in embeddings "meaning is captured by geometry." Explain what this means, and give at least one way in which the idea breaks down.
+    hint: |
+      Think about distance, direction, and what the training task rewarded.
+    keyPoints:
+      - 'Similar items end up close together, so distance or cosine similarity measures relatedness.'
+      - 'Directions can line up with relationships, which is why analogies sometimes work with vector arithmetic.'
+      - 'Closeness reflects whatever the training task rewarded, such as topic or co-occurrence, which may not be the kind of similarity you care about.'
+      - 'Geometry can also encode unwanted patterns, such as stereotypes, and analogies often fail.'
+    solution: |
+      **A model answer.** Training places items so that ones used in similar ways end up near each other, so distance becomes a measure of relatedness, and you can search, cluster, or recommend by geometry. Some relationships even become directions: moving from "man" to "woman" is roughly the same step as from "king" to "queen." But the idea breaks down in several ways. "Similar" means whatever the training task rewarded, so opposites that appear in the same contexts, like "hot" and "cold," can be close. Analogy arithmetic works on famous examples and fails on many others. And the geometry faithfully encodes biases in the data. So embeddings capture a useful shadow of meaning, not meaning itself.
+  - slug: d7-plant-disease
+    kind: open
+    difficulty: hard
+    question: |
+      You have 1,000 labeled photos of rare plant diseases. Describe how you would use pretrained embeddings to build a classifier, and how you would decide between a linear probe and full fine-tuning.
+    hint: |
+      Think about which pretrained model to start from, how to evaluate fairly with little data, and what results would push you toward each option.
+    keyPoints:
+      - 'Start from a model pretrained on a large, varied image collection, or better, on plant or nature images if available.'
+      - 'Begin with a linear probe on frozen embeddings as a fast baseline, evaluated with cross-validation since the data is small.'
+      - 'Try fine-tuning, perhaps only the last layers, with augmentation and early stopping, and compare against the probe.'
+      - 'Choose based on the accuracy gain versus cost and overfitting risk, check results per disease, and test on photos from new farms or cameras.'
+    solution: |
+      **A model answer.** I would pick a strong pretrained image model, ideally one trained on varied photos including plants. First, a linear probe: compute embeddings for all 1,000 photos with the network frozen, train a logistic regression on them, and measure accuracy with 5-fold cross-validation, since a single small validation set would be noisy. That is my baseline, and it takes minutes. Next, fine-tuning: unfreeze the last block or two, use a small learning rate, augmentation such as flips, crops, and color changes, and early stopping. If fine-tuning beats the probe by more than the variation between folds, it is worth the cost; if not, the probe is simpler and less likely to overfit. Either way, I would check accuracy for each disease, because rare classes can hide behind a good average, and test on photos from a different farm or camera before trusting the model.

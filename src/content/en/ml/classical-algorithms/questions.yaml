@@ -204,3 +204,112 @@ math:
       The total is $6 + 3 + 1 = 10$. The top two keep $6 + 3 = 9$ of it, which is $\frac{9}{10}$, or 90%. Dropping the third feature loses only 10% of the variation.
 
       **Answer: (D) 90**
+deep:
+  - slug: d1-knn-many-features
+    difficulty: medium
+    question: |
+      A KNN classifier works well with 5 features. With 10,000 features and only 500 training examples, its accuracy falls to about chance. What is the most likely reason?
+    choices: ['KNN cannot handle more than 100 features', 'In very high dimensions, distances between points become nearly all the same, so the "nearest" neighbors are hardly nearer than any others', 'The examples are sorted in the wrong order', 'K must equal the number of features']
+    answer: B
+    mistakes:
+      A: 'There is no hard limit. The trouble is what distances mean in high dimensions.'
+      C: 'KNN compares every example, so the order does not matter.'
+      D: 'K is the number of neighbors. It has nothing to do with the number of features.'
+    hint: |
+      With thousands of mostly irrelevant features, how much does one useful feature affect the total distance?
+    solution: |
+      Distance adds up differences over every feature. With 10,000 features, most of them noise, the useful differences drown, and all points end up roughly equally far apart. Then the nearest neighbors are nearly random. This is one face of the curse of dimensionality. Choosing relevant features or reducing dimensions with PCA helps.
+
+      **Answer: (B) In very high dimensions, distances between points become nearly all the same, so the "nearest" neighbors are hardly nearer than any others**
+  - slug: d2-why-forest
+    difficulty: medium
+    question: |
+      A single deep decision tree scores 99% on training data and 78% on validation data. A random forest of 300 such trees scores 86% on validation data. What explains the improvement?
+    choices: ['Averaging many trees, each trained on different random samples, cancels out much of each tree''s variance', 'The forest has fewer parameters than one tree', 'Forests use the validation set during training', 'More trees always means a smaller training error']
+    answer: A
+    mistakes:
+      B: 'A forest of 300 trees has far more parameters than one.'
+      C: 'That would be leakage. Forests train only on training data.'
+      D: 'The training error was already tiny. The gain is on new data.'
+    hint: |
+      The single tree overfits. What happens when you average many models whose mistakes are partly independent?
+    solution: |
+      Each deep tree memorizes its own sample, noise included, so each one is high-variance. Because the trees see different random rows and features, their mistakes differ, and averaging their votes cancels much of that noise while keeping the shared signal. That cuts variance without adding bias, which is why random forests are such strong defaults.
+
+      **Answer: (A) Averaging many trees, each trained on different random samples, cancels out much of each tree's variance**
+  - slug: d3-rings
+    difficulty: hard
+    question: |
+      Your data forms two rings, one inside the other. Running k-means with $K = 2$ splits the picture into a left half and a right half instead of the inner and outer rings. Why?
+    choices: ['K-means needs labels', 'The data has too few points', 'K should have been 1', 'K-means assigns each point to its nearest center, which makes compact, roughly round clusters, so it cannot represent rings']
+    answer: D
+    mistakes:
+      A: 'K-means is unsupervised and never uses labels.'
+      B: 'More points would give the same split, since the problem is the shape.'
+      C: 'Then everything would be one cluster.'
+    hint: |
+      Where would the centers of the two rings be?
+    solution: |
+      Both rings have the same center, the middle of the picture. K-means defines clusters by nearest center, so it can only draw straight boundaries between round blobs, and the best it can do is cut the picture in half. Density-based methods such as DBSCAN follow the rings, because they connect points that are close to each other rather than to a center. Every algorithm has a shape it assumes.
+
+      **Answer: (D) K-means assigns each point to its nearest center, which makes compact, roughly round clusters, so it cannot represent rings**
+  - slug: d4-boosting-too-long
+    difficulty: hard
+    question: |
+      A gradient-boosting model's validation error falls for the first 300 trees, then rises steadily up to 5,000 trees while the training error keeps falling. What should you do?
+    choices: ['Add more trees until the validation error falls again', 'Use the training error to pick the number of trees', 'Stop at around 300 trees, using early stopping, or lower the learning rate and allow more trees', 'Switch to the test set to choose the number of trees']
+    answer: C
+    mistakes:
+      A: 'The rise is overfitting. More trees make it worse.'
+      B: 'The training error keeps falling no matter what, so it cannot tell you when to stop.'
+      D: 'Choosing anything with the test set makes its final score dishonest.'
+    hint: |
+      Each new tree fixes the remaining errors on the training set. What is left to fix after a while?
+    solution: |
+      Boosting keeps fitting whatever training errors remain, and eventually those are mostly noise. Validation error turns upward when that happens. Early stopping keeps the number of trees at the validation minimum. A smaller learning rate makes each tree contribute less, so the model improves more slowly and smoothly and often generalizes better.
+
+      **Answer: (C) Stop at around 300 trees, using early stopping, or lower the learning rate and allow more trees**
+  - slug: d5-pca-drops-signal
+    difficulty: medium
+    question: |
+      You use PCA to reduce 50 features to the top 5 directions before training a classifier, and accuracy drops sharply. How can that happen?
+    choices: ['PCA ignores the labels, so the low-variance directions it dropped may have been the ones that separate the classes', 'PCA always removes the most useful information', 'PCA changes the labels', 'Five dimensions cannot hold any information']
+    answer: A
+    mistakes:
+      B: 'PCA often helps. It only keeps whatever varies most, useful or not.'
+      C: 'PCA never touches the labels.'
+      D: 'Five dimensions can hold plenty, if they are the right five.'
+    hint: |
+      What does PCA rank directions by? Does that ranking know anything about the classes?
+    solution: |
+      PCA keeps the directions where the features vary the most, and it never looks at the labels. A direction with little variance can still be exactly the one that splits the classes, such as a small measurement difference between healthy and diseased samples. Supervised methods, or keeping more components and checking validation accuracy, avoid throwing that away.
+
+      **Answer: (A) PCA ignores the labels, so the low-variance directions it dropped may have been the ones that separate the classes**
+  - slug: d6-first-model
+    kind: open
+    difficulty: medium
+    question: |
+      Your team has a table of 20,000 customers with 40 features and wants to predict who will cancel. Which model would you try first, which second, and why might you not start with a deep neural network?
+    hint: |
+      Think about a simple baseline, about what wins on tables of data, and about time, data size, and explanation.
+    keyPoints:
+      - 'Start with a simple baseline, such as logistic regression, to get a reference score and a quick sense of which features matter.'
+      - 'Try gradient-boosted trees next, since they are usually the strongest choice for tables of this size, with little preparation.'
+      - 'Deep networks shine on images, sound, and text, but on 20,000 table rows they rarely beat boosted trees and are slower to tune.'
+      - 'Interpretability, speed, and the cost of maintaining the model matter too.'
+    solution: |
+      **A model answer.** I would start with logistic regression: it trains in seconds, sets a baseline any other model must beat, and its weights hint at which features matter. Second, I would try gradient-boosted trees such as XGBoost or LightGBM. On tables of tens of thousands of rows with mixed features, they are usually the most accurate option, they handle missing values and nonlinear patterns, and they need little scaling. A deep network is not wrong, but on data like this it rarely wins, it takes longer to tune, and it is harder to explain to the people who will act on its predictions. If boosting beats the baseline by a wide margin, I would then spend effort on features and on checking the model's errors rather than on fancier models.
+  - slug: d7-naive-but-works
+    kind: open
+    difficulty: hard
+    question: |
+      Naive Bayes assumes that the words in an email are independent once you know whether it is spam, which is plainly false for real language. Explain why the classifier often works well anyway.
+    hint: |
+      To classify, does Naive Bayes need correct probabilities, or only the right ranking between spam and not spam?
+    keyPoints:
+      - 'Classification only needs the right class to score higher, not accurate probabilities.'
+      - 'Correlated words get counted more than once, which distorts the scores in similar ways for both classes, so the winner often stays the same.'
+      - 'The method has few parameters and learns from little data, so it has low variance.'
+      - 'Its probabilities tend to be badly overconfident, so they should not be trusted as real chances.'
+    solution: |
+      **A model answer.** To pick a class, Naive Bayes only needs the spam score to beat the not-spam score; the exact probabilities don't matter. When words like "free" and "prize" go together, the model counts that evidence twice, which exaggerates its confidence. But the exaggeration often pushes in the same direction as the truth, so the ranking is usually still right. The method is also very simple, one count per word per class, so it learns well from small datasets and rarely overfits. The cost shows in its probabilities: they are often extreme, like 0.9999, and should not be read as real chances without calibration.

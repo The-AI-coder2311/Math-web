@@ -1,0 +1,317 @@
+concepts:
+  - slug: c1-hidden-state
+    difficulty: easy
+    question: |
+      What is the hidden state of an RNN?
+    choices: ['The final prediction', 'A vector that summarizes the sequence seen so far, passed from one step to the next', 'The list of training examples', 'The learning rate']
+    answer: B
+    mistakes:
+      A: 'A prediction can be made from the hidden state, but they are not the same thing.'
+      C: 'The hidden state is computed from one sequence as it is read.'
+      D: 'The learning rate is a training setting.'
+    hint: |
+      What does the network carry forward from one word to the next?
+    solution: |
+      At each step, the RNN combines the new input with its previous hidden state to make a new one. The hidden state is the network's running memory of everything it has read so far.
+
+      **Answer: (B) A vector that summarizes the sequence seen so far, passed from one step to the next**
+  - slug: c2-shared-weights
+    difficulty: easy
+    question: |
+      Why can one RNN read sequences of any length?
+    choices: ['It uses the same weights at every time step, so it never needs new weights for later positions', 'It pads every sequence to the same length', 'It only reads the first word', 'It has one weight per possible position']
+    answer: A
+    mistakes:
+      B: 'Padding is a convenience for batches, not why RNNs handle any length.'
+      C: 'It reads every element in turn.'
+      D: 'That would limit it to a fixed maximum length.'
+    hint: |
+      Does step 50 use different weights from step 1?
+    solution: |
+      The same $W$, $U$, and $b$ are applied at every step, like a loop. A longer sequence means more steps, not more weights.
+
+      **Answer: (A) It uses the same weights at every time step, so it never needs new weights for later positions**
+  - slug: c3-why-forget
+    difficulty: medium
+    question: |
+      Why do plain RNNs struggle to connect words that are 100 steps apart?
+    choices: ['They have too few weights', 'They cannot read words', 'Their vocabulary is too small', 'Signals and gradients pass through the same multiplication 100 times, so they fade or blow up']
+    answer: D
+    mistakes:
+      A: 'The number of weights is not the issue. The repeated multiplication is.'
+      B: 'They read words fine, one at a time.'
+      C: 'Vocabulary size has nothing to do with long-range memory.'
+    hint: |
+      What happens to 0.9 multiplied by itself 100 times?
+    solution: |
+      Each step passes the hidden state, and on the way back the gradient, through the same weights. Over 100 steps, that compounds: factors a little below 1 shrink to almost nothing, and factors above 1 explode. So the network cannot learn long-range connections.
+
+      **Answer: (D) Signals and gradients pass through the same multiplication 100 times, so they fade or blow up**
+  - slug: c4-forget-gate
+    difficulty: medium
+    question: |
+      In an LSTM, what does a forget gate value near 1 mean?
+    choices: ['Erase the memory', 'Write nothing new', 'Keep almost all of the old cell state', 'Output nothing']
+    answer: C
+    mistakes:
+      A: 'A forget gate near 0 erases the memory.'
+      B: 'Writing is controlled by the input gate.'
+      D: 'Output is controlled by the output gate.'
+    hint: |
+      The cell update is $c_t = f_t \cdot c_{t-1} + i_t \cdot g_t$.
+    solution: |
+      The forget gate multiplies the old cell state. Near 1, the memory passes through almost unchanged, and so does its gradient, which is how LSTMs keep information over long spans. The name is a bit backwards: a forget gate of 1 means "don't forget."
+
+      **Answer: (C) Keep almost all of the old cell state**
+  - slug: c5-bidirectional
+    difficulty: hard
+    question: |
+      Why can't a bidirectional RNN be used to predict the next word as someone types?
+    choices: ['It reads the sequence in both directions, so it needs the future words, which do not exist yet', 'It has too many parameters', 'It cannot be trained', 'It only works on numbers']
+    answer: A
+    mistakes:
+      B: 'Size is not the problem. Missing information is.'
+      C: 'Bidirectional RNNs train fine.'
+      D: 'They work on text as well as any RNN.'
+    hint: |
+      What does the backward half of the network read first?
+    solution: |
+      The backward RNN starts at the end of the sequence, so every position's output depends on later words. When predicting the next word, those words haven't been typed. Bidirectional models are great when the whole sequence is available, such as labeling a finished sentence.
+
+      **Answer: (A) It reads the sequence in both directions, so it needs the future words, which do not exist yet**
+  - slug: c6-exposure-bias
+    difficulty: hard
+    question: |
+      A decoder trained with teacher forcing writes fluent text at first, then sometimes spirals into nonsense after one wrong word. What is the likely cause?
+    choices: ['The learning rate was too small', 'During training it always read the true previous word, so it never practiced recovering from its own mistakes', 'The vocabulary was too large', 'Teacher forcing makes training impossible']
+    answer: B
+    mistakes:
+      A: 'The issue is what the model saw, not how fast it learned.'
+      C: 'Vocabulary size does not explain mistakes compounding.'
+      D: 'Teacher forcing trains well. The trouble appears at generation time.'
+    hint: |
+      What did the decoder read during training, and what does it read when generating?
+    solution: |
+      With teacher forcing, every training input is a correct word. At generation time, the model reads its own outputs, and after one error it is in situations it never saw in training, so mistakes can compound. This is called exposure bias. Gradually feeding the model its own predictions during training helps.
+
+      **Answer: (B) During training it always read the true previous word, so it never practiced recovering from its own mistakes**
+math:
+  - slug: m1-unroll
+    difficulty: easy
+    question: |
+      A simple recurrence is $h_t = 0.5 h_{t-1} + x_t$, with $h_0 = 0$. The inputs are 2, 0, and 4. What is $h_3$?
+    choices: [4, 4.5, 5, 6]
+    answer: B
+    verify: '(() => { let h = 0; for (const x of [2, 0, 4]) h = 0.5 * h + x; return h; })()'
+    mistakes:
+      A: 'That keeps only the last input. Carry forward $0.5 \times h_2$.'
+      C: 'Check $h_2$: it is $0.5 \times 2 + 0 = 1$.'
+      D: 'That adds the inputs without the 0.5 factor.'
+    hint: |
+      $h_1 = 2$. Then compute $h_2$ and $h_3$ in turn.
+    solution: |
+      $h_1 = 2$, $h_2 = 0.5 \times 2 + 0 = 1$, and $h_3 = 0.5 \times 1 + 4 = 4.5$.
+
+      **Answer: (B) 4.5**
+  - slug: m2-rnn-params
+    difficulty: easy
+    question: |
+      A plain RNN has inputs of size 3 and a hidden state of size 4. It has $W$ ($4 \times 4$), $U$ ($4 \times 3$), and a bias of size 4. How many parameters is that?
+    choices: [16, 28, 32, 48]
+    answer: C
+    verify: '4 * 4 + 4 * 3 + 4'
+    mistakes:
+      A: 'That counts only $W$.'
+      B: 'That forgets the 4 biases.'
+      D: 'That treats every matrix as 4 by 4. $U$ is $4 \times 3 = 12$.'
+    hint: |
+      Add the entries of $W$, $U$, and $b$.
+    solution: |
+      $$16 + 12 + 4 = 32$$
+
+      This count does not depend on the length of the sequence.
+
+      **Answer: (C) 32**
+  - slug: m3-explode
+    difficulty: medium
+    question: |
+      In a simple RNN, each step back in time multiplies the gradient by 1.5. By what factor has it grown after 6 steps, to two decimal places?
+    choices: [1.5, 2.25, 9, 11.39]
+    answer: D
+    verify: '+(1.5 ** 6).toFixed(2)'
+    mistakes:
+      A: 'That is one step.'
+      B: 'That is two steps.'
+      C: 'That is $1.5 \times 6$. The factors multiply.'
+    hint: |
+      Multiply 1.5 by itself 6 times.
+    solution: |
+      $$1.5^6 \approx 11.39$$
+
+      After 20 steps it would be over 3,000. This is the exploding gradient problem, which gradient clipping guards against.
+
+      **Answer: (D) 11.39**
+  - slug: m4-lstm-cell
+    difficulty: medium
+    question: |
+      An LSTM step has forget gate $f_t = 0.9$, old cell state $c_{t-1} = 10$, input gate $i_t = 0.5$, and new information $g_t = 2$. What is $c_t = f_t c_{t-1} + i_t g_t$?
+    choices: [1, 9, 10, 11]
+    answer: C
+    verify: '0.9 * 10 + 0.5 * 2'
+    mistakes:
+      A: 'That is only the new information part.'
+      B: 'That is only the kept memory. Add $0.5 \times 2$.'
+      D: 'That adds $g_t$ without the input gate. Multiply by 0.5 first.'
+    hint: |
+      Kept memory plus written information.
+    solution: |
+      $$0.9 \times 10 + 0.5 \times 2 = 9 + 1 = 10$$
+
+      **Answer: (C) 10**
+  - slug: m5-lstm-memory
+    difficulty: hard
+    question: |
+      An LSTM's cell state starts at 10. For 20 steps, the forget gate stays at 0.95 and nothing new is written. What is the cell state afterward, to two decimal places?
+    choices: [0.5, 3.58, 5, 9.5]
+    answer: B
+    verify: '+(10 * 0.95 ** 20).toFixed(2)'
+    mistakes:
+      A: 'That subtracts $0.95 \times 10$ instead of multiplying repeatedly.'
+      C: 'That assumes it halves. Compute $0.95^{20}$.'
+      D: 'That is after one step.'
+    hint: |
+      Multiply 10 by 0.95, twenty times.
+    solution: |
+      $$10 \times 0.95^{20} \approx 10 \times 0.358 = 3.58$$
+
+      More than a third of the memory survives 20 steps. A plain RNN shrinking by 0.5 per step would keep about 0.00001 of it.
+
+      **Answer: (B) 3.58**
+  - slug: m6-lstm-params
+    difficulty: hard
+    question: |
+      An LSTM has inputs of size 3 and a hidden state of size 4. It has four sets of weights, each the same size as a plain RNN's: a $4 \times 4$ matrix, a $4 \times 3$ matrix, and a bias of 4. How many parameters is that?
+    choices: [32, 96, 112, 128]
+    answer: D
+    verify: '4 * (4 * 4 + 4 * 3 + 4)'
+    mistakes:
+      A: 'That is one set, a plain RNN. An LSTM has four.'
+      B: 'That counts three sets. There are three gates plus the new information.'
+      C: 'That forgets the biases: $4 \times 28$.'
+    hint: |
+      One set has $16 + 12 + 4$ parameters.
+    solution: |
+      One set has 32 parameters, and there are 4 sets:
+
+      $$4 \times 32 = 128$$
+
+      **Answer: (D) 128**
+deep:
+  - slug: d1-loses-topic
+    difficulty: medium
+    question: |
+      A character-level RNN trained on news articles writes sentences that look fine locally, but after a paragraph it drifts to a different topic. What is the most likely reason?
+    choices: ['Its memory of earlier text fades, so after a few hundred characters it no longer holds the topic', 'The vocabulary is too small', 'It is overfitting the training articles', 'Character-level models cannot write sentences']
+    answer: A
+    mistakes:
+      B: 'A character vocabulary is small by design and still writes fluent words.'
+      C: 'Overfitting would copy training articles, not drift between topics.'
+      D: 'It is writing sentences. It is losing the thread.'
+    hint: |
+      How many steps back is the start of the paragraph, counted in characters?
+    solution: |
+      At the character level, a paragraph is hundreds of steps long, and an RNN's memory fades over that distance, even with gates. The model keeps short-range patterns such as spelling and grammar but loses long-range ones such as topic. Attention-based models handle these long dependencies much better.
+
+      **Answer: (A) Its memory of earlier text fades, so after a few hundred characters it no longer holds the topic**
+  - slug: d2-watch-speech
+    difficulty: medium
+    question: |
+      A team needs keyword spotting that runs continuously on a smartwatch with very little memory, processing audio as it arrives. Why might a small recurrent model be a better fit than a transformer?
+    choices: ['RNNs are always more accurate', 'Transformers cannot process audio', 'An RNN uses a fixed-size hidden state and a constant cost per step, while a transformer''s cost grows with the length of the context it keeps', 'RNNs do not need training']
+    answer: C
+    mistakes:
+      A: 'Transformers are often more accurate. The advantage here is cost.'
+      B: 'Transformers process audio well when resources allow.'
+      D: 'Every model needs training.'
+    hint: |
+      What happens to each model's memory use as the audio stream goes on for hours?
+    solution: |
+      An RNN carries only its hidden state forward, so each new slice of audio costs the same small amount, forever. A transformer attends over its stored context, so it must cap or manage a growing memory. On tiny devices with endless streams, recurrent models and their modern relatives, state-space models, are often the practical choice.
+
+      **Answer: (C) An RNN uses a fixed-size hidden state and a constant cost per step, while a transformer's cost grows with the length of the context it keeps**
+  - slug: d3-cheating-bilstm
+    difficulty: hard
+    question: |
+      A team trains a bidirectional LSTM to predict the next word, and it reaches almost perfect accuracy on training and validation data. When they use it to autocomplete typing, it is useless. Why?
+    choices: ['The validation set was too small', 'The backward half could read the very word it was asked to predict, so it learned to copy it rather than to predict', 'LSTMs cannot autocomplete', 'The model needs more layers']
+    answer: B
+    mistakes:
+      A: 'Even a large validation set built the same way would show the same false success.'
+      C: 'A forward-only LSTM can autocomplete reasonably well.'
+      D: 'More layers would not remove the leak.'
+    hint: |
+      During training, which direction of the network could see the answer?
+    solution: |
+      The backward RNN reads the sequence from the end, so at each position it has already seen the following word, the answer. The model learns to pass it through. In real typing, that word does not exist yet. This is leakage built into the architecture. Next-word prediction needs a model that only sees the past, such as a forward RNN or a transformer with a causal mask.
+
+      **Answer: (B) The backward half could read the very word it was asked to predict, so it learned to copy it rather than to predict**
+  - slug: d4-rnn-nan
+    difficulty: hard
+    question: |
+      An RNN trains fine on short sentences, but when long documents are added, the loss occasionally spikes and turns into NaN. What is the most targeted fix?
+    choices: ['Remove the long documents forever', 'Lower the number of hidden units to 1', 'Switch to a bidirectional model', 'Clip the gradients to a maximum size, since long sequences multiply many factors and can make gradients explode']
+    answer: D
+    mistakes:
+      A: 'That avoids the symptom and loses valuable data.'
+      B: 'That would make the model nearly useless.'
+      C: 'Running both directions does not fix exploding gradients.'
+    hint: |
+      What happens to a product of many factors slightly above 1 as the sequence gets longer?
+    solution: |
+      Backpropagating through hundreds of steps multiplies many factors together, and occasionally that product becomes enormous, giving a huge update and NaNs. Gradient clipping caps the gradient's size while keeping its direction, which is the standard fix. An LSTM or GRU and a lower learning rate also help.
+
+      **Answer: (D) Clip the gradients to a maximum size, since long sequences multiply many factors and can make gradients explode**
+  - slug: d5-not-bad
+    difficulty: medium
+    question: |
+      A bag-of-words sentiment model rates the review "The movie was not bad at all" as negative, while an RNN rates it positive. What does this show?
+    choices: ['Bag-of-words models are always wrong', 'Word order and context change meaning, and a sequence model can capture "not bad" while a word-count model sees "not" and "bad" separately', 'The RNN must be overfitting', 'The review is mislabeled']
+    answer: B
+    mistakes:
+      A: 'Bag-of-words models are strong baselines for many tasks. They miss order.'
+      C: 'Getting this example right is a sign of understanding order, not overfitting.'
+      D: 'The review is positive, as written.'
+    hint: |
+      What does a bag-of-words model know about which word comes after "not"?
+    solution: |
+      A bag-of-words model only counts words, so "not" and "bad" both push toward negative. A sequence model reads "not" and then "bad," and can learn that the pair together means something positive. Many meaning changes, such as negation and sarcasm, depend on order and context.
+
+      **Answer: (B) Word order and context change meaning, and a sequence model can capture "not bad" while a word-count model sees "not" and "bad" separately**
+  - slug: d6-cell-state
+    kind: open
+    difficulty: hard
+    question: |
+      Explain how an LSTM's cell state lets it remember information much longer than a plain RNN. Use the idea of multiplying by numbers over many steps.
+    hint: |
+      Compare what happens to a memory in $h_t = \tanh(W h_{t-1} + \ldots)$ with $c_t = f_t c_{t-1} + i_t g_t$.
+    keyPoints:
+      - 'In a plain RNN, the memory is transformed by the same weight matrix and squashed by tanh at every step, so it changes and fades quickly.'
+      - 'The LSTM''s cell state is updated by addition, and the old value is only multiplied by the forget gate.'
+      - 'When the forget gate is near 1, the memory and its gradient pass through many steps nearly unchanged, such as $0.95^{20} \approx 0.36$ versus $0.5^{20}$.'
+      - 'The gates are learned, so the network decides when to hold, overwrite, or reveal information.'
+    solution: |
+      **A model answer.** In a plain RNN, everything it remembers is rewritten at every step: multiplied by the same weight matrix, added to the new input, and squashed by tanh. A piece of information from 50 steps ago has been transformed 50 times and is mostly gone, and the gradient that would teach the network to keep it shrinks the same way. An LSTM keeps a separate cell state that is updated mostly by addition: the old value is multiplied by the forget gate and new information is added. If the forget gate stays near 1, the memory flows forward almost untouched, for example keeping about 36% after 20 steps with a gate of 0.95, compared with nearly nothing at a factor of 0.5. The same path carries gradients backward. And because the gates are computed from the input, the network learns when to hold onto something, such as the subject of a sentence, and when to let it go.
+  - slug: d7-when-rnn
+    kind: open
+    difficulty: medium
+    question: |
+      Transformers have replaced recurrent networks for most language tasks. Make the case for situations where you would still choose a recurrent model, and say what you would give up.
+    hint: |
+      Think about memory, devices, streaming data, and dataset size.
+    keyPoints:
+      - 'Streaming data, such as audio or sensor readings, where inputs arrive continuously and must be processed step by step.'
+      - 'Small devices with tight memory, since an RNN''s state stays a fixed size while a transformer''s context grows.'
+      - 'Small datasets or simple sequence patterns, where a small recurrent model is cheaper and less prone to overfitting.'
+      - 'The trade-offs: slower training that cannot run in parallel over time, and weaker handling of very long-range dependencies.'
+    solution: |
+      **A model answer.** I would still consider a recurrent model for streaming problems, such as listening for a wake word, monitoring a machine's vibration, or tracking a heart rhythm, where data arrives forever and each new reading should be handled immediately at a fixed cost. On a tiny device, an RNN's fixed-size hidden state is a big advantage over a transformer's growing context. For small datasets with simple sequence patterns, a small GRU can also be cheaper and harder to overfit than a transformer. What I would give up is training speed, since recurrent models process steps one after another, and accuracy on long-range dependencies, where attention is much stronger. Newer state-space models aim to keep the streaming advantage while training in parallel, so they are worth testing too.

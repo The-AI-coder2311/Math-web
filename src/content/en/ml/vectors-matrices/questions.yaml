@@ -216,3 +216,112 @@ math:
       Multiply: the first entry is $2 \times 1 + 1 \times 1 = 3$, and the second is $1 \times 1 + 2 \times 1 = 3$. So the matrix sends $(1, 1)$ to $(3, 3)$, which is $(1, 1)$ stretched by 3. The eigenvalue is 3.
 
       **Answer: (C) 3**
+deep:
+  - slug: d1-popular-items
+    difficulty: medium
+    question: |
+      A shopping app scores how well a product suits a user with the dot product of the user's vector and the product's vector. The team notices that a handful of very popular products top everyone's list, even for users whose tastes don't match them. What is the most likely cause?
+    choices: ['Dot products ignore direction completely', 'Popular products ended up with long vectors, and the dot product rewards length as well as direction', 'The user vectors are at right angles to every product', 'Matrix multiplication gives different answers in a different order']
+    answer: B
+    mistakes:
+      A: 'Direction matters a lot in a dot product. The trouble is that length matters too.'
+      C: 'If every product were at right angles to a user, every score would be 0, and nothing would top the list.'
+      D: 'Order matters for multiplying matrices, but a dot product of two vectors is the same either way.'
+    hint: |
+      The dot product equals the two lengths multiplied together, times how closely the directions agree. What could make one product's score high for everybody?
+    solution: |
+      $a \cdot b = |a| \, |b| \cos \theta$. A product vector that grew very long during training scores high with almost everyone, even when the directions only roughly agree. Training often makes popular items' vectors long, because they appear in so many examples. Two common fixes are to compare with cosine similarity, which divides out the lengths, or to subtract a popularity term on purpose. Choosing between them is a product decision, since sometimes popularity is a fair signal.
+
+      **Answer: (B) Popular products ended up with long vectors, and the dot product rewards length as well as direction**
+  - slug: d2-silent-transpose
+    difficulty: medium
+    question: |
+      A layer should turn a batch of 10 examples with 20 features into 10 outputs per example, a result of shape (10, 10). A teammate's code computes `W @ X.T` instead of `X @ W.T`. The program runs without any error. Why is this bug especially dangerous?
+    choices: ['Matrix multiplication with a transpose is slower', 'The weights are changed permanently', 'The transpose turns every number negative', 'With 10 examples and 10 outputs, the wrong result has the same shape, so nothing complains, but its rows now mean neurons instead of examples']
+    answer: D
+    mistakes:
+      A: 'Speed is not the problem here. The results are wrong.'
+      B: 'Reading the weights in a different order does not change them.'
+      C: 'A transpose only moves numbers around. It never changes their signs.'
+    hint: |
+      Work out the shape each version gives. What would usually happen if the batch size were 32 instead of 10?
+    solution: |
+      `X @ W.T` gives (10, 10) with one row per example. `W @ X.T` gives (10, 10) with one row per neuron: it is the transpose of the right answer. Most of the time, a mix-up like this crashes because the shapes don't fit. Here the batch size happens to equal the number of outputs, so the shapes match by coincidence. Later code then treats each neuron as if it were an example. Experienced engineers avoid test cases where different sizes happen to be equal, so that shape bugs show up as errors.
+
+      **Answer: (D) With 10 examples and 10 outputs, the wrong result has the same shape, so nothing complains, but its rows now mean neurons instead of examples**
+  - slug: d3-high-dimensions
+    difficulty: hard
+    question: |
+      You draw many random vectors in 1,000 dimensions and find that almost every pair has a cosine similarity close to 0. What does this suggest about using high-dimensional embeddings?
+    choices: ['There is room for a huge number of nearly unrelated directions, so an embedding space can keep many separate ideas apart', 'High-dimensional vectors cannot be compared at all', 'Random vectors in high dimensions are all identical', 'Embeddings should use as few dimensions as possible']
+    answer: A
+    mistakes:
+      B: 'They can be compared. Random ones tend to be close to unrelated.'
+      C: 'A cosine similarity near 0 means nearly at right angles, which is the opposite of identical.'
+      D: 'This finding is an argument for having enough dimensions, not for squeezing them down.'
+    hint: |
+      In 2 dimensions, only 2 directions can be at right angles to each other. What changes as the number of dimensions grows?
+    solution: |
+      In high dimensions, random directions are almost always close to perpendicular, so there are vastly more "nearly separate" directions than there are dimensions. That gives a model room to store many concepts without them interfering much. It also means that a strongly positive similarity between two learned embeddings is a strong signal, since chance alone rarely produces one.
+
+      **Answer: (A) There is room for a huge number of nearly unrelated directions, so an embedding space can keep many separate ideas apart**
+  - slug: d4-repeated-matrix
+    difficulty: hard
+    question: |
+      A model applies the same matrix to a vector 50 times in a row, as a simple recurrent network does. The matrix's largest eigenvalue is 1.2. What tends to happen to the vector?
+    choices: ['It stays the same length', 'It shrinks toward zero', 'It grows enormously, since repeated stretching by about 1.2 multiplies to roughly 9,000', 'It turns into an eigenvector with eigenvalue 0']
+    answer: C
+    mistakes:
+      A: 'That would need every eigenvalue to have size exactly 1.'
+      B: 'Shrinking happens when the eigenvalues are all below 1 in size.'
+      D: 'The eigenvalues belong to the matrix and do not change as it is applied.'
+    hint: |
+      Most vectors have some part along the eigenvector with the largest eigenvalue. What happens to that part each time?
+    solution: |
+      Each multiplication stretches the part of the vector along the top eigenvector by 1.2, and $1.2^{50}$ is roughly 9,100. That part soon dominates and the vector explodes. With a top eigenvalue of 0.8, the vector would shrink toward zero instead. This is the linear-algebra root of exploding and vanishing gradients in recurrent networks.
+
+      **Answer: (C) It grows enormously, since repeated stretching by about 1.2 multiplies to roughly 9,000**
+  - slug: d5-one-hot-lookup
+    difficulty: medium
+    question: |
+      A model turns each word into a one-hot vector of length 50,000 and multiplies it by a (50,000, 300) embedding matrix. Why do real libraries use a table lookup here instead of a matrix multiplication?
+    choices: ['Lookups give slightly different, better answers', 'Multiplying a one-hot vector by the matrix picks out one row, so a lookup gives the identical result without millions of multiplications by 0', 'Matrix multiplication is not allowed with one-hot vectors', 'The embedding matrix has to stay secret']
+    answer: B
+    mistakes:
+      A: 'The results are exactly the same. Only the speed differs.'
+      C: 'It is allowed and gives the right answer. It is only wasteful.'
+      D: 'Secrecy has nothing to do with how the numbers are computed.'
+    hint: |
+      Multiply $(0, 1, 0)$ by a matrix with 3 rows. What comes out?
+    solution: |
+      A one-hot vector has a single 1, so the product is the matching row of the matrix, and all the other rows are multiplied by 0. Looking that row up directly gives the identical vector with no wasted arithmetic. Knowing the math tells you when a shortcut is exact, which is how much of deep learning engineering works.
+
+      **Answer: (B) Multiplying a one-hot vector by the matrix picks out one row, so a lookup gives the identical result without millions of multiplications by 0**
+  - slug: d6-layer-as-matmul
+    kind: open
+    difficulty: hard
+    question: |
+      Explain to a friend who knows only school algebra why a whole layer of a neural network can be written as one matrix multiplication, and why that matters for how fast networks run.
+    hint: |
+      Start with one neuron as a dot product. What happens when you stack several neurons' weights together?
+    keyPoints:
+      - 'Each neuron computes a dot product of its weights with the inputs, plus a bias.'
+      - 'Putting every neuron''s weights in the rows of one matrix makes a single matrix-vector product compute all the neurons at once.'
+      - 'A batch of examples is a matrix too, so one matrix-matrix product handles every example and every neuron together.'
+      - 'These products are many independent multiply-and-add steps, which GPUs run in parallel, so writing layers this way makes them very fast.'
+    solution: |
+      **A model answer.** A neuron takes each input, multiplies it by a weight, adds everything up, and adds a bias. That is a dot product. If a layer has 64 neurons, you can write their 64 weight lists as the 64 rows of a matrix. Multiplying that matrix by the input vector takes the dot product of every row with the input, which gives all 64 neuron outputs in one step. Training processes many examples at once, so stack the examples as rows of another matrix: one matrix-matrix product then computes every neuron for every example. None of those small dot products depends on another, so hardware like a GPU can do thousands at the same time. That is why the math is written this way, and why deep learning became practical once GPUs were available.
+  - slug: d7-dot-or-cosine
+    kind: open
+    difficulty: medium
+    question: |
+      You are building a search tool that compares a question's embedding with the embeddings of thousands of documents. Would you rank documents by dot product or by cosine similarity? Explain what each one measures, and describe a case where the choice changes the ranking.
+    hint: |
+      What extra information does the length of an embedding carry, and do you want it to affect the ranking?
+    keyPoints:
+      - 'The dot product depends on both direction and length, while cosine similarity keeps only direction.'
+      - 'Length can carry meaning, such as how common or how confident something is, or it can be noise from training.'
+      - 'A concrete example where a long but loosely related vector beats a short, closely aligned one under the dot product, but not under cosine similarity.'
+      - 'The right choice depends on how the embeddings were trained and on testing both on real queries.'
+    solution: |
+      **A model answer.** The dot product equals the two lengths times the cosine of the angle between them, so it rewards both pointing the same way and being long. Cosine similarity divides out the lengths and keeps only the direction. Suppose a vague, popular document has a long embedding and points somewhat toward the query, while a short, precise document points almost exactly at it. The dot product might rank the vague one first, and cosine similarity would rank the precise one first. If the embedding model was trained with cosine similarity, which is common for search, use cosine. If length was trained to mean something useful, the dot product may be better. Either way, the honest answer is to test both on real queries and measure which gives better results.
