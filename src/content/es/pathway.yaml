@@ -112,3 +112,7 @@ levels:
       - slug: complex-numbers
         title: Números complejos
         blurb: Un nuevo tipo de número que resuelve ecuaciones y describe rotaciones.
+      - slug: level-4-review
+        title: Repaso mixto del Nivel 4
+        blurb: Problemas de todo el Nivel 4, mezclados.
+        review: true

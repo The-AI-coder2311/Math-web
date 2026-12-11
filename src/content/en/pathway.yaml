@@ -114,3 +114,7 @@ levels:
       - slug: complex-numbers
         title: Complex Numbers
         blurb: A new kind of number that solves equations and describes rotations.
+      - slug: level-4-review
+        title: Level 4 Mixed Review
+        blurb: Problems from all of Level 4, shuffled together. On the AMC 12 and the AIME, nothing tells you which tool a problem needs.
+        review: true

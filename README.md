@@ -150,7 +150,7 @@ Every lesson has a "Watch a video" box near the top, listed in `src/content/en/v
 | 1: First Steps | Complete beginners, early AMC 8 questions | All 6 units are written |
 | 2: Contest Ready | Middle and later AMC 8 questions, MATHCOUNTS | All 7 units are written |
 | 3: Road to the AMC 10 | Students who finished Level 2 | All 7 units are written |
-| 4: The AMC 12 and the AIME | High school contest math, AMC 12 and AIME | All 5 units are written (English only), plus two AIME practice exams |
+| 4: The AMC 12 and the AIME | High school contest math, AMC 12 and AIME | All 5 units and the Mixed Review are written (English only), plus two AIME practice exams |
 
 Problems can be marked `easy`, `medium`, or `hard`. Use `hard` for problems that combine ideas or need a step the student has to come up with on their own.
 

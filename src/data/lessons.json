@@ -372,6 +372,19 @@
         "review": false,
         "lessons": 3,
         "problems": 30
+      },
+      {
+        "level": 4,
+        "levelTitle": "Level 4: The AMC 12 and the AIME",
+        "difficulty": "Expert",
+        "competitions": [
+          "AMC 12"
+        ],
+        "slug": "level-4-review",
+        "title": "Level 4 Mixed Review",
+        "review": true,
+        "lessons": 0,
+        "problems": 20
       }
     ],
     "lessons": [
@@ -2324,6 +2337,19 @@
         "slug": "complex-numbers",
         "title": "Números complejos",
         "review": false,
+        "lessons": 0,
+        "problems": 0
+      },
+      {
+        "level": 4,
+        "levelTitle": "Nivel 4: El AMC 12 y el AIME",
+        "difficulty": "Experto",
+        "competitions": [
+          "AMC 12"
+        ],
+        "slug": "level-4-review",
+        "title": "Repaso mixto del Nivel 4",
+        "review": true,
         "lessons": 0,
         "problems": 0
       }
