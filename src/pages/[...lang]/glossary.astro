@@ -23,7 +23,7 @@ const terms = file.data.terms
 const letterOf = (term: string) => term.normalize('NFD').charAt(0).toUpperCase();
 const letters = [...new Set(terms.map((entry) => letterOf(entry.term)))];
 ---
-<Base title={text.title} description={text.description} lang={lang}>
+<Base title={text.title} description={text.description} lang={lang} current="glossary">
   <h1>{text.title}</h1>
   <p>{text.intro}</p>
   <nav aria-label={text.lettersLabel}>

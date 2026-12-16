@@ -9,7 +9,7 @@ interface Props {
   title: string;
   description: string;
   lang: Locale;
-  current?: 'learn' | 'ml' | 'contests' | 'competitions' | 'formulas' | 'teachers' | 'about';
+  current?: 'learn' | 'ml' | 'contests' | 'competitions' | 'formulas' | 'glossary' | 'teachers' | 'about';
   /** For a page that shouldn't be in search results or the sitemap, such as the 404 page. */
   noindex?: boolean;
 }
@@ -27,15 +27,38 @@ const pagePath = Astro.url.pathname
 const alternates = locales
   .filter((other) => other !== lang)
   .map((other) => ({ lang: other, exists: pageExists(other, pagePath), url: hrefIn(other, pageExists(other, pagePath) ? pagePath : '') }));
-const navItems = [
-  { key: 'learn', label: text.nav.learn, url: href(lang, 'pathway/') },
-  { key: 'ml', label: text.nav.ml, url: href(lang, 'ml/') },
-  { key: 'contests', label: text.nav.contests, url: href(lang, 'contests/') },
-  { key: 'competitions', label: text.nav.competitions, url: href(lang, 'competitions/') },
-  { key: 'formulas', label: text.nav.formulas, url: href(lang, 'formulas/') },
-  { key: 'teachers', label: text.nav.teachers, url: href(lang, 'teachers/') },
-  { key: 'about', label: text.nav.about, url: href(lang, 'about/') },
-];
+// The header menu, in two groups. Items marked menuOnly appear only in the phone menu, so the
+// desktop row stays short. A link is marked as the current page when its address matches exactly,
+// and as the current section when the page passes its key as `current`.
+const navGroups = [
+  {
+    title: text.nav.groupLearn,
+    items: [
+      { key: 'learn', label: text.nav.pathway, path: 'pathway/' },
+      { key: 'quiz', label: text.nav.quiz, path: 'pathway/start/', menuOnly: true },
+      { key: 'contests', label: text.nav.contests, path: 'contests/' },
+      { key: 'aime', label: text.nav.aime, path: 'contests/aime/', menuOnly: true },
+      { key: 'formulas', label: text.nav.formulas, path: 'formulas/' },
+      { key: 'glossary', label: text.nav.glossary, path: 'glossary/', menuOnly: true },
+    ],
+  },
+  {
+    title: text.nav.groupMore,
+    items: [
+      { key: 'ml', label: text.nav.ml, path: 'ml/' },
+      { key: 'competitions', label: text.nav.competitions, path: 'competitions/' },
+      { key: 'teachers', label: text.nav.teachers, path: 'teachers/' },
+      { key: 'about', label: text.nav.about, path: 'about/', menuOnly: true },
+    ],
+  },
+].map((group) => ({
+  ...group,
+  items: group.items.map((item) => ({
+    ...item,
+    url: href(lang, item.path),
+    state: pagePath === item.path ? 'page' : item.key === current ? 'true' : undefined,
+  })),
+}));
 ---
 <!doctype html>
 <html lang={lang}>
@@ -67,7 +90,7 @@ const navItems = [
   <body data-scroll-label={text.scrollLabel}>
     <a class="skip-link no-print" href="#main">{text.skipLink}</a>
     <header class="site-header no-print">
-      <div class="wrap site-header-inner">
+      <div class="wrap wrap-header site-header-inner">
         <a class="logo-link" href={href(lang)}><Logo /></a>
         <button class="menu-toggle needs-js" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
@@ -76,11 +99,18 @@ const navItems = [
           {text.nav.menu}
         </button>
         <nav id="site-nav" aria-label={text.nav.label}>
-          <ul>
-            {navItems.map((item) => (
-              <li><a href={item.url} aria-current={item.key === current ? 'page' : undefined}>{item.label}</a></li>
-            ))}
-          </ul>
+          {navGroups.map((group, g) => (
+            <div class="nav-group">
+              <p class="nav-group-title" id={`nav-group-${g}`}>{group.title}</p>
+              <ul aria-labelledby={`nav-group-${g}`}>
+                {group.items.map((item) => (
+                  <li class={item.menuOnly ? 'menu-only' : undefined}>
+                    <a href={item.url} aria-current={item.state}>{item.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </nav>
         <ul class="language-switch">
           {alternates.map((other) => (
@@ -112,6 +142,7 @@ const navItems = [
         <p class="muted">{text.footer.disclaimer}</p>
         <nav aria-label={text.footer.navLabel}>
           <ul class="footer-links">
+            <li><a href={href(lang, 'about/')}>{text.nav.about}</a></li>
             <li><a href={href(lang, 'glossary/')}>{text.footer.glossary}</a></li>
             <li><a href={href(lang, 'get-involved/')}>{text.footer.getInvolved}</a></li>
             <li><a href={href(lang, 'accessibility/')}>{text.footer.accessibility}</a></li>
