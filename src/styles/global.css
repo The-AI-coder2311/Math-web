@@ -2124,6 +2124,15 @@ h2 {
   outline-color: var(--brand-ink);
 }
 
+/* "Welcome back!" is a themed card, so it uses the theme's text color, not the hero's. */
+.hero .callout {
+  color: var(--text);
+}
+
+.hero .callout :focus-visible {
+  outline-color: var(--accent);
+}
+
 .hero-hint {
   margin-bottom: 0;
 }
