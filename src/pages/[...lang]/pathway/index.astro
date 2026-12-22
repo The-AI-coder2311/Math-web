@@ -1,5 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import Tally from '../../../components/Tally.astro';
 import ProgressBar from '../../../components/ProgressBar.astro';
 import ProgressCode from '../../../components/ProgressCode.astro';
 import Resume from '../../../components/Resume.astro';
@@ -52,6 +53,7 @@ const levels = await Promise.all(
   ) : (
     <details class="level" id={`level-${level.number}`} open={level.number === 1} data-level={level.number} data-status={text.levelStatus('{solved}', '{total}')}>
       <summary>
+        <Tally count={level.number} />
         <h2>{level.title}</h2>
         <span class="muted needs-js" data-level-status></span>
       </summary>

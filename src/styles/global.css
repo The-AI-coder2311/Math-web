@@ -1,14 +1,21 @@
 :root {
-  --bg: #fffdf8;
+  --bg: #ffffff;
   --surface: #ffffff;
-  --text: #2b2622;
-  --muted: #5f564e;
-  --border: #d9d0c5;
-  --accent: #b4461a;
-  --accent-soft: #fbeee6;
+  --text: #231913;
+  --muted: #64574e;
+  --border: #ddd4cc;
+  --accent: #b23f0f;
+  --accent-soft: #fff0e6;
   --on-accent: #ffffff;
   --good: #1d6b43;
   --radius: 14px;
+  /* The orange fields and the dark band keep the same colors in both themes. */
+  --brand: #ff8140;
+  --brand-ink: #231913;
+  --band: #2c1a12;
+  --band-text: #fff4ec;
+  --band-accent: #ffab7d;
+  --display: 'Lexend', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   color-scheme: light;
 }
 
@@ -1108,7 +1115,7 @@ select {
 }
 
 .question-nav a.is-answered::after {
-  content: '¹3';
+  content: '\2713';
   position: absolute;
   top: 0;
   right: 0.2rem;
@@ -1121,7 +1128,7 @@ select {
 }
 
 .question-nav a.is-flagged::before {
-  content: '91';
+  content: '\2691';
   position: absolute;
   top: 0;
   left: 0.2rem;
@@ -1968,5 +1975,381 @@ details.level > summary:hover h2 {
   .site-header nav a {
     display: flex;
     width: 100%;
+  }
+}
+
+/* ---- Look and feel: headings, tally marks, and the full-width home page ---- */
+h1,
+h2,
+h3,
+.btn,
+.logo text,
+.certificate-heading,
+.level-name,
+.jump-card strong {
+  font-family: var(--display);
+  font-weight: 700;
+}
+
+h1,
+h2 {
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 1.1;
+}
+
+h2 {
+  font-size: 1.6rem;
+}
+
+.btn {
+  border-radius: 10px;
+}
+
+.btn-primary:hover {
+  filter: brightness(0.92);
+  text-decoration: none;
+}
+
+.tally {
+  display: block;
+  width: auto;
+  height: 2.5rem;
+  stroke-width: 5.5;
+}
+
+.site-footer {
+  color: var(--band-text);
+  background: var(--band);
+  border-top: 0;
+}
+
+.site-footer .muted {
+  color: #d9c3b6;
+}
+
+.site-footer a {
+  color: var(--band-accent);
+}
+
+.site-footer :focus-visible,
+.potw-band :focus-visible {
+  outline-color: var(--band-accent);
+}
+
+/* On a phone, the links stay hidden until Menu is pressed. */
+@media (max-width: 40rem) {
+  .site-header nav:not(.is-open) {
+    display: none;
+  }
+}
+
+.wrap-wide {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+.wrap-header {
+  max-width: 76rem;
+}
+
+/* Wide screens have room for the logo and the links on one row. The Spanish links are
+   longer, so they keep their own row. */
+@media (min-width: 76rem) {
+  :root:not(:lang(es)) .site-header-inner {
+    flex-wrap: nowrap;
+  }
+
+  :root:not(:lang(es)) .site-header nav {
+    order: 0;
+    width: auto;
+  }
+
+  .logo-link {
+    flex: none;
+  }
+}
+
+.full-width .hero {
+  padding: 0;
+  color: var(--brand-ink);
+  background: var(--brand);
+  overflow: hidden;
+}
+
+.hero-inner {
+  display: grid;
+  gap: 1rem 3rem;
+  align-items: center;
+  padding-block: 2.5rem;
+}
+
+.hero .mission {
+  margin: 0 0 1rem;
+  font-size: clamp(1.75rem, 3.6vw, 2.9rem);
+  line-height: 1.14;
+}
+
+.hero-reassure {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.hero .btn {
+  color: var(--brand-ink);
+  border-color: var(--brand-ink);
+}
+
+.hero .btn:hover {
+  background: rgb(35 25 19 / 0.12);
+}
+
+.hero .btn-primary {
+  color: #ffffff;
+  background: var(--brand-ink);
+}
+
+.hero .btn-primary:hover {
+  background: #45342a;
+  filter: none;
+}
+
+.hero > * :focus-visible {
+  outline-color: var(--brand-ink);
+}
+
+.hero-hint {
+  margin-bottom: 0;
+}
+
+.hero-tally {
+  width: 100%;
+  height: auto;
+  stroke-width: 6;
+}
+
+.hero-tally .tally-cross {
+  stroke: #ffffff;
+}
+
+/* On a phone, the big tally would push the levels off the screen. */
+@media (max-width: 55.99rem) {
+  .hero-tally {
+    display: none;
+  }
+}
+
+@media (min-width: 56rem) {
+  .hero-inner {
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    padding-block: 3.5rem;
+  }
+}
+
+.full-width .home-section {
+  margin-block: 3.5rem;
+}
+
+.home-section > h2,
+.potw h2 {
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+}
+
+@media (min-width: 62rem) {
+  .level-cards,
+  .jump-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.level-card {
+  align-items: flex-start;
+  padding: 1.25rem;
+  background: var(--accent-soft);
+  border-color: transparent;
+}
+
+.level-number {
+  place-items: center start;
+  width: 4rem;
+  height: auto;
+  color: var(--accent);
+  background: none;
+  border-radius: 0;
+}
+
+@media (min-width: 40rem) {
+  .level-card {
+    flex-direction: column;
+  }
+
+  .level-number .tally {
+    height: 3.5rem;
+  }
+}
+
+.level-name {
+  font-size: 1.15rem;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.level-name,
+.jump-card strong {
+  color: var(--text);
+}
+
+.level-card:hover .level-name,
+.jump-card:hover strong {
+  color: var(--accent);
+}
+
+/* Problem of the Week, on a dark band */
+.potw-band {
+  color: var(--band-text);
+  background: var(--band);
+}
+
+.potw-band .potw {
+  margin: 0;
+  padding: 3rem 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+
+.potw-band .potw .prose {
+  max-width: 46rem;
+  font-size: 1.3rem;
+}
+
+.potw-band .muted {
+  color: #d9c3b6;
+}
+
+.potw-band a:not(.btn),
+.potw-band .choice-letter {
+  color: var(--band-accent);
+}
+
+.potw-band .btn-primary {
+  color: var(--brand-ink);
+  background: var(--brand);
+  border-color: var(--brand);
+}
+
+@media (min-width: 40rem) {
+  .potw-band .potw-choices {
+    grid-template-columns: repeat(auto-fit, minmax(9rem, max-content));
+    gap: 0.5rem 2.5rem;
+    margin-block: 1.25rem 1.5rem;
+  }
+}
+
+/* With room to spare, the choices sit beside the question. */
+@media (min-width: 62rem) {
+  .potw-band .potw {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    column-gap: 4rem;
+    justify-items: start;
+  }
+
+  .potw-band .potw > * {
+    grid-column: 1;
+  }
+
+  .potw-band .potw .potw-choices {
+    grid-column: 2;
+    grid-row: 1 / span 5;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    align-self: center;
+    width: 100%;
+    margin: 0;
+    font-size: 1.3rem;
+  }
+
+  .potw-band .potw-choices li {
+    padding: 0.7rem 0;
+    border-bottom: 1px solid #6b5347;
+  }
+}
+
+/* Plain ruled links, so they don't compete with the levels above them */
+.jump-grid {
+  gap: 0 2rem;
+}
+
+.jump-card {
+  padding: 1rem 0;
+  background: none;
+  border: 0;
+  border-top: 2px solid var(--border);
+  border-radius: 0;
+}
+
+.why-grid {
+  gap: 1.5rem 2rem;
+}
+
+.why-grid h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.15rem;
+}
+
+/* Pathway page: the level's tally sits beside its heading. */
+details.level > summary {
+  align-items: center;
+  padding: 0.9rem 1rem;
+  background: var(--accent-soft);
+  border-bottom: 0;
+  border-radius: var(--radius);
+}
+
+details.level > summary .tally {
+  flex: none;
+  color: var(--accent);
+  height: 2.25rem;
+}
+
+/* The arrow moves to the end of the row, so it can't be mistaken for part of the tally. */
+details.level > summary h2::before,
+details.level[open] > summary h2::before {
+  content: none;
+}
+
+details.level > summary::after {
+  content: '\25B8';
+  margin-left: auto;
+  color: var(--accent);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+details.level[open] > summary::after {
+  content: '\25BE';
+}
+
+details.level + details.level {
+  margin-top: 1.25rem;
+}
+
+@media print {
+  .site-header,
+  .hero-tally {
+    display: none;
+  }
+
+  h1,
+  h2,
+  h3 {
+    letter-spacing: normal;
   }
 }

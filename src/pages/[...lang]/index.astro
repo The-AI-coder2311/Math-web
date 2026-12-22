@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ProblemOfTheWeek from '../../components/ProblemOfTheWeek.astro';
+import Tally from '../../components/Tally.astro';
 import Resume from '../../components/Resume.astro';
 import { getLevels } from '../../lib/content';
 import { site } from '../../site.config';
@@ -19,26 +20,31 @@ const levels = (await getLevels(lang)).map((level, i) => ({
   units: level.units.filter((unit) => !unit.review).length,
 }));
 ---
-<Base title={home.title} description={home.description} lang={lang}>
+<Base title={home.title} description={home.description} lang={lang} fullWidth>
   <section class="hero">
-    <h1 class="mission">{home.mission}</h1>
-    <p class="muted">{home.reassure}</p>
-    <Resume lang={lang} />
-    <div class="btn-row hero-actions">
-      <a class="btn btn-primary" href={href(lang, 'pathway/')}>{home.startCta}</a>
-      <a class="btn" href={href(lang, 'pathway/start/')}>{home.quizCta}</a>
+    <div class="wrap-wide hero-inner">
+      <div class="hero-text">
+        <h1 class="mission">{home.mission}</h1>
+        <p class="hero-reassure">{home.reassure}</p>
+        <Resume lang={lang} />
+        <div class="btn-row hero-actions">
+          <a class="btn btn-primary" href={href(lang, 'pathway/')}>{home.startCta}</a>
+          <a class="btn" href={href(lang, 'pathway/start/')}>{home.quizCta}</a>
+        </div>
+        <p class="hero-hint">{home.quizHint}</p>
+      </div>
+      <Tally count={5} class="hero-tally" />
     </div>
-    <p class="muted hero-hint">{home.quizHint}</p>
   </section>
 
-  <section class="home-section" aria-labelledby="levels-title">
+  <section class="home-section wrap-wide" aria-labelledby="levels-title">
     <h2 id="levels-title">{home.levelsTitle}</h2>
     <p>{home.levelsIntro}</p>
     <ol class="level-cards">
       {levels.map((level) => (
         <li>
           <a class="card level-card" href={href(lang, `pathway/#level-${level.number}`)}>
-            <span class="level-number" aria-hidden="true">{level.number}</span>
+            <span class="level-number"><Tally count={level.number} /></span>
             <span class="level-body">
               <strong class="level-name">{level.title}</strong>
               <span class="level-for">{home.levelFor[level.number]}</span>
@@ -51,9 +57,11 @@ const levels = (await getLevels(lang)).map((level, i) => ({
     </ol>
   </section>
 
-  <ProblemOfTheWeek lang={lang} />
+  <div class="potw-band">
+    <div class="wrap-wide"><ProblemOfTheWeek lang={lang} /></div>
+  </div>
 
-  <nav class="home-section" aria-labelledby="jump-title">
+  <nav class="home-section wrap-wide" aria-labelledby="jump-title">
     <h2 id="jump-title">{home.jumpTitle}</h2>
     <ul class="jump-grid" aria-label={home.jumpLabel}>
       {home.destinations.map((item) => (
@@ -68,11 +76,11 @@ const levels = (await getLevels(lang)).map((level, i) => ({
     </ul>
   </nav>
 
-  <section class="home-section" aria-labelledby="why-title">
+  <section class="home-section wrap-wide" aria-labelledby="why-title">
     <h2 id="why-title">{home.whyTitle(site.name)}</h2>
     <ul class="card-grid why-grid">
       {home.cards.map((card) => (
-        <li class="card">
+        <li>
           <h3>{card.title}</h3>
           <p>{card.text}</p>
         </li>

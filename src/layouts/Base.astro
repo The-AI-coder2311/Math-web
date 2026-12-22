@@ -1,4 +1,5 @@
 ---
+import '@fontsource/lexend/latin-700.css';
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
 import { analytics, analyticsOn, site } from '../site.config';
@@ -12,9 +13,11 @@ interface Props {
   current?: 'learn' | 'ml' | 'contests' | 'competitions' | 'formulas' | 'glossary' | 'teachers' | 'about';
   /** For a page that shouldn't be in search results or the sitemap, such as the 404 page. */
   noindex?: boolean;
+  /** Lets the page's sections run the full width of the screen. Each one then needs its own .wrap-wide. */
+  fullWidth?: boolean;
 }
 
-const { title, description, lang, current, noindex } = Astro.props;
+const { title, description, lang, current, noindex, fullWidth } = Astro.props;
 const text = t(lang);
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 // The current page's address without the hosting base path or language, like "pathway/".
@@ -135,9 +138,9 @@ const navGroups = [
         </button>
       </div>
     </header>
-    <main id="main" class="wrap" tabindex="-1"><slot /></main>
+    <main id="main" class={fullWidth ? 'full-width' : 'wrap'} tabindex="-1"><slot /></main>
     <footer class="site-footer no-print">
-      <div class="wrap">
+      <div class="wrap wrap-header">
         <p>{analyticsOn ? text.footer.freeCounted : text.footer.free}</p>
         <p class="muted">{text.footer.disclaimer}</p>
         <nav aria-label={text.footer.navLabel}>
