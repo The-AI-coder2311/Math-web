@@ -186,7 +186,7 @@ main:focus {
 
 .wrap-wide,
 main.wrap.is-wide {
-  max-width: 74rem;
+  max-width: 80rem;
 }
 
 main.wrap {
@@ -267,6 +267,7 @@ main.is-wide details > p {
 }
 
 .site-header .logo-link {
+  flex: none;
   margin-right: auto;
 }
 
@@ -303,13 +304,13 @@ main.is-wide details > p {
   background: var(--surface-2);
 }
 
-.site-header nav a[aria-current='page'] {
+.site-header nav a[aria-current] {
   color: var(--accent);
   background: var(--accent-soft);
 }
 
 /* On a wide screen, the links sit in one row between the logo and the buttons. */
-@media (min-width: 72rem) {
+@media (min-width: 80rem) {
   .site-header-inner {
     flex-wrap: nowrap;
   }
@@ -329,6 +330,8 @@ main.is-wide details > p {
   }
 
   .site-header nav a {
+    padding: 0 0.65rem;
+    font-size: 0.92rem;
     white-space: nowrap;
   }
 }
@@ -404,7 +407,7 @@ main.is-wide details > p {
 
 /* Below desktop width, the header is one row: logo, Menu, language, and theme. Without
    JavaScript there is no Menu button, and a <noscript> rule keeps the links showing. */
-@media (max-width: 71.99rem) {
+@media (max-width: 79.99rem) {
   .menu-toggle {
     display: inline-flex;
   }
@@ -2584,5 +2587,61 @@ details.level > summary:hover h2 {
   .home-section,
   .cta-band {
     margin-top: 3.5rem;
+  }
+}
+
+/* ---- Header menu: two groups of links ---- */
+.nav-group ul {
+  align-items: center;
+}
+
+/* The group names are read by screen readers everywhere, but only shown behind the Menu button. */
+.nav-group-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  margin: 0;
+}
+
+.site-header nav .menu-only {
+  display: none;
+}
+
+@media (min-width: 80rem) {
+  .site-header nav {
+    display: flex;
+    gap: 0.15rem;
+  }
+}
+
+@media (max-width: 79.99rem) {
+  .nav-group + .nav-group {
+    margin-top: 0.75rem;
+  }
+
+  .nav-group-title {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    margin: 0 0 0.15rem 0.8rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .site-header nav .menu-only {
+    display: block;
+  }
+
+  /* The current section is colored, and only the exact page is filled in. */
+  .site-header nav a[aria-current='true'] {
+    background: none;
   }
 }

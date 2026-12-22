@@ -3,7 +3,7 @@ import type { en } from './en';
 // Spanish interface text. Keep the same shape as en.ts. Longer writing lives in src/content/es/.
 export const es: typeof en = {
   skipLink: 'Saltar al contenido principal',
-  nav: { learn: 'Empezar a aprender', ml: 'Aprendizaje automático', contests: 'Concursos de práctica', competitions: 'Competencias', formulas: 'Fórmulas', teachers: 'Para maestros', about: 'Quiénes somos', label: 'Principal', menu: 'Menú' },
+  nav: { pathway: 'Ruta de aprendizaje', quiz: 'Prueba de ubicación', aime: 'Guía del AIME', glossary: 'Glosario', groupLearn: 'Aprender', groupMore: 'Más', learn: 'Empezar a aprender', ml: 'Aprendizaje automático', contests: 'Concursos de práctica', competitions: 'Competencias', formulas: 'Fórmulas', teachers: 'Para maestros', about: 'Quiénes somos', label: 'Principal', menu: 'Menú' },
   theme: { toDark: 'Cambiar a modo oscuro', toLight: 'Cambiar a modo claro' },
   language: {
     name: 'Español',
@@ -25,9 +25,6 @@ export const es: typeof en = {
     learnTitle: 'Aprende',
     practiceTitle: 'Practica',
     communityTitle: 'Comunidad',
-    placement: 'Prueba de ubicación',
-    aime: 'Guía del AIME',
-    about: 'Quiénes somos',
   },
   scrollLabel: 'Contenido desplazable. Usa las flechas del teclado para desplazarte.',
   home: {

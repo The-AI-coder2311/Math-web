@@ -9,7 +9,7 @@ interface Props {
   title: string;
   description: string;
   lang: Locale;
-  current?: 'learn' | 'ml' | 'contests' | 'competitions' | 'formulas' | 'teachers' | 'about';
+  current?: 'learn' | 'ml' | 'contests' | 'competitions' | 'formulas' | 'glossary' | 'teachers' | 'about';
   /** For a page that shouldn't be in search results or the sitemap, such as the 404 page. */
   noindex?: boolean;
   /** For a page laid out in columns, like the home page: a wider page instead of one reading column. */
@@ -29,21 +29,45 @@ const pagePath = Astro.url.pathname
 const alternates = locales
   .filter((other) => other !== lang)
   .map((other) => ({ lang: other, exists: pageExists(other, pagePath), url: hrefIn(other, pageExists(other, pagePath) ? pagePath : '') }));
-const navItems = [
-  { key: 'learn', label: text.nav.learn, url: href(lang, 'pathway/') },
-  { key: 'ml', label: text.nav.ml, url: href(lang, 'ml/') },
-  { key: 'contests', label: text.nav.contests, url: href(lang, 'contests/') },
-  { key: 'competitions', label: text.nav.competitions, url: href(lang, 'competitions/') },
-  { key: 'formulas', label: text.nav.formulas, url: href(lang, 'formulas/') },
-  { key: 'teachers', label: text.nav.teachers, url: href(lang, 'teachers/') },
-];
-// The footer's link columns. About us lives here rather than in the header, to keep the header short.
+// The header menu, in two groups. Items marked menuOnly appear only behind the Menu button, so the
+// desktop row stays short. A link is marked as the current page when its address matches exactly,
+// and as the current section when the page passes its key as `current`.
+const navGroups = [
+  {
+    title: text.nav.groupLearn,
+    items: [
+      { key: 'learn', label: text.nav.pathway, path: 'pathway/' },
+      { key: 'quiz', label: text.nav.quiz, path: 'pathway/start/', menuOnly: true },
+      { key: 'contests', label: text.nav.contests, path: 'contests/' },
+      { key: 'aime', label: text.nav.aime, path: 'contests/aime/', menuOnly: true },
+      { key: 'formulas', label: text.nav.formulas, path: 'formulas/' },
+      { key: 'glossary', label: text.nav.glossary, path: 'glossary/', menuOnly: true },
+    ],
+  },
+  {
+    title: text.nav.groupMore,
+    items: [
+      { key: 'ml', label: text.nav.ml, path: 'ml/' },
+      { key: 'competitions', label: text.nav.competitions, path: 'competitions/' },
+      { key: 'teachers', label: text.nav.teachers, path: 'teachers/' },
+      { key: 'about', label: text.nav.about, path: 'about/', menuOnly: true },
+    ],
+  },
+].map((group) => ({
+  ...group,
+  items: group.items.map((item) => ({
+    ...item,
+    url: href(lang, item.path),
+    state: pagePath === item.path ? 'page' : item.key === current ? 'true' : undefined,
+  })),
+}));
+// The footer's link columns. About us is here and in the phone menu, but not in the desktop header, to keep that short.
 const footerColumns = [
   {
     title: text.footer.learnTitle,
     links: [
-      { label: text.nav.learn, path: 'pathway/' },
-      { label: text.footer.placement, path: 'pathway/start/' },
+      { label: text.nav.pathway, path: 'pathway/' },
+      { label: text.nav.quiz, path: 'pathway/start/' },
       { label: text.nav.formulas, path: 'formulas/' },
       { label: text.footer.glossary, path: 'glossary/' },
       { label: text.nav.ml, path: 'ml/' },
@@ -53,7 +77,7 @@ const footerColumns = [
     title: text.footer.practiceTitle,
     links: [
       { label: text.nav.contests, path: 'contests/' },
-      { label: text.footer.aime, path: 'contests/aime/' },
+      { label: text.nav.aime, path: 'contests/aime/' },
       { label: text.nav.competitions, path: 'competitions/' },
     ],
   },
@@ -61,7 +85,7 @@ const footerColumns = [
     title: text.footer.communityTitle,
     links: [
       { label: text.nav.teachers, path: 'teachers/' },
-      { label: text.footer.about, path: 'about/' },
+      { label: text.nav.about, path: 'about/' },
       { label: text.footer.getInvolved, path: 'get-involved/' },
       { label: text.footer.accessibility, path: 'accessibility/' },
       { label: text.footer.sitemap, path: 'sitemap/' },
@@ -108,11 +132,18 @@ const footerColumns = [
           {text.nav.menu}
         </button>
         <nav id="site-nav" aria-label={text.nav.label}>
-          <ul>
-            {navItems.map((item) => (
-              <li><a href={item.url} aria-current={item.key === current ? 'page' : undefined}>{item.label}</a></li>
-            ))}
-          </ul>
+          {navGroups.map((group, g) => (
+            <div class="nav-group">
+              <p class="nav-group-title" id={`nav-group-${g}`}>{group.title}</p>
+              <ul aria-labelledby={`nav-group-${g}`}>
+                {group.items.map((item) => (
+                  <li class={item.menuOnly ? 'menu-only' : undefined}>
+                    <a href={item.url} aria-current={item.state}>{item.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </nav>
         <ul class="language-switch">
           {alternates.map((other) => (
