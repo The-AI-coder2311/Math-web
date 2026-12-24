@@ -26,7 +26,7 @@ $$b^2 = d^2 + n^2 - 2nx$$
 
 Multiply the first by $n$ and the second by $m$. Then the $x$ terms are $+2mnx$ and $-2mnx$, so they cancel when you add:
 
-$$b^2m + c^2n = d^2(m + n) + mn(m + n) = a(d^2 + mn)$$
+$$\begin{aligned} &b^2m + c^2n \\ &\quad = d^2(m + n) + mn(m + n) \\ &\quad = a(d^2 + mn) \end{aligned}$$
 
 That's the theorem. The height never appears in the final formula, which is why it saves so much work.
 
@@ -96,7 +96,7 @@ $$4m_a^2 = 2b^2 + 2c^2 - a^2$$
 
 and the same with the letters rotated. Now add all three. Each side squared appears twice with a 2 and once with a $-1$, which makes 3. So
 
-$$m_a^2 + m_b^2 + m_c^2 = \frac{3}{4}(a^2 + b^2 + c^2)$$
+$$\begin{aligned} &m_a^2 + m_b^2 + m_c^2 \\ &\quad = \tfrac{3}{4}(a^2 + b^2 + c^2) \end{aligned}$$
 
 This also tells you about the **centroid** $G$, the point where the medians meet. It's $\frac{2}{3}$ of the way along each median from the corner, as you can check with [mass points](/pathway/triangle-power-tools/01-mass-points/) by putting a mass of 1 at every corner. So $GA^2 + GB^2 + GC^2$ is $\frac{4}{9}$ of the medians' total, which is $\frac{4}{9} \times \frac{3}{4} = \frac{1}{3}$ of the sides' total.
 
