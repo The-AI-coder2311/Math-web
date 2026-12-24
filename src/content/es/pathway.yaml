@@ -87,6 +87,12 @@ levels:
       - slug: pigeonholes-invariants
         title: Palomares, invariantes y juegos
         blurb: Demuestra que algo tiene que pasar, que nunca puede pasar, y encuentra la jugada ganadora.
+      - slug: functions-floors
+        title: Valor absoluto, parte entera y funciones
+        blurb: Tres símbolos que asustan, y las imágenes que los hacen fáciles de entender.
+      - slug: triangle-power-tools
+        title: Herramientas avanzadas para triángulos
+        blurb: Puntos de masa, Ceva, Menelao y Stewart encuentran razones y longitudes que parecen imposibles.
       - slug: level-3-review
         title: Repaso mixto del Nivel 3
         blurb: Problemas de todo el Nivel 3, mezclados.

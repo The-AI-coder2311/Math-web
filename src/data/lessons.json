@@ -302,11 +302,37 @@
         "competitions": [
           "AMC 10"
         ],
+        "slug": "functions-floors",
+        "title": "Absolute Value, Floors & Functions",
+        "review": false,
+        "lessons": 3,
+        "problems": 30
+      },
+      {
+        "level": 3,
+        "levelTitle": "Level 3: Road to the AMC 10",
+        "difficulty": "Advanced",
+        "competitions": [
+          "AMC 10"
+        ],
+        "slug": "triangle-power-tools",
+        "title": "Triangle Power Tools",
+        "review": false,
+        "lessons": 3,
+        "problems": 30
+      },
+      {
+        "level": 3,
+        "levelTitle": "Level 3: Road to the AMC 10",
+        "difficulty": "Advanced",
+        "competitions": [
+          "AMC 10"
+        ],
         "slug": "level-3-review",
         "title": "Level 3 Mixed Review",
         "review": true,
         "lessons": 0,
-        "problems": 20
+        "problems": 24
       },
       {
         "level": 4,
@@ -1746,6 +1772,96 @@
         "path": "pathway/pigeonholes-invariants/03-winning-games/"
       },
       {
+        "level": 3,
+        "levelTitle": "Level 3: Road to the AMC 10",
+        "difficulty": "Advanced",
+        "competitions": [
+          "AMC 10"
+        ],
+        "unit": "functions-floors",
+        "topic": "Absolute Value, Floors & Functions",
+        "slug": "01-absolute-value",
+        "title": "Absolute Value Is Distance",
+        "summary": "Read absolute value as distance on a number line, and problems with bars turn into pictures you can solve by counting steps.",
+        "minutes": 13,
+        "path": "pathway/functions-floors/01-absolute-value/"
+      },
+      {
+        "level": 3,
+        "levelTitle": "Level 3: Road to the AMC 10",
+        "difficulty": "Advanced",
+        "competitions": [
+          "AMC 10"
+        ],
+        "unit": "functions-floors",
+        "topic": "Absolute Value, Floors & Functions",
+        "slug": "02-the-floor-function",
+        "title": "The Floor Function",
+        "summary": "The floor rounds a number down to an integer. Learn to trap it between inequalities, group equal values, and count multiples with it.",
+        "minutes": 13,
+        "path": "pathway/functions-floors/02-the-floor-function/"
+      },
+      {
+        "level": 3,
+        "levelTitle": "Level 3: Road to the AMC 10",
+        "difficulty": "Advanced",
+        "competitions": [
+          "AMC 10"
+        ],
+        "unit": "functions-floors",
+        "topic": "Absolute Value, Floors & Functions",
+        "slug": "03-functions-as-machines",
+        "title": "Functions as Machines",
+        "summary": "Treat a function as a machine with an input and an output, and you can chain functions, run them backward, and solve for functions nobody gave you a formula for.",
+        "minutes": 13,
+        "path": "pathway/functions-floors/03-functions-as-machines/"
+      },
+      {
+        "level": 3,
+        "levelTitle": "Level 3: Road to the AMC 10",
+        "difficulty": "Advanced",
+        "competitions": [
+          "AMC 10"
+        ],
+        "unit": "triangle-power-tools",
+        "topic": "Triangle Power Tools",
+        "slug": "01-mass-points",
+        "title": "Mass Points",
+        "summary": "Put weights on the corners of a triangle so that every side balances, and the ratios inside the triangle appear with almost no algebra.",
+        "minutes": 14,
+        "path": "pathway/triangle-power-tools/01-mass-points/"
+      },
+      {
+        "level": 3,
+        "levelTitle": "Level 3: Road to the AMC 10",
+        "difficulty": "Advanced",
+        "competitions": [
+          "AMC 10"
+        ],
+        "unit": "triangle-power-tools",
+        "topic": "Triangle Power Tools",
+        "slug": "02-ceva-and-menelaus",
+        "title": "Ceva and Menelaus",
+        "summary": "Two theorems about the three sides of a triangle. One tells you when three segments meet at a point, and the other tells you when three points are on a line.",
+        "minutes": 13,
+        "path": "pathway/triangle-power-tools/02-ceva-and-menelaus/"
+      },
+      {
+        "level": 3,
+        "levelTitle": "Level 3: Road to the AMC 10",
+        "difficulty": "Advanced",
+        "competitions": [
+          "AMC 10"
+        ],
+        "unit": "triangle-power-tools",
+        "topic": "Triangle Power Tools",
+        "slug": "03-stewart-and-medians",
+        "title": "Stewart's Theorem and Medians",
+        "summary": "Find the exact length of any segment from a corner of a triangle to the opposite side, with shortcuts for medians, isosceles triangles and angle bisectors.",
+        "minutes": 13,
+        "path": "pathway/triangle-power-tools/03-stewart-and-medians/"
+      },
+      {
         "level": 4,
         "levelTitle": "Level 4: The AMC 12 and the AIME",
         "difficulty": "Expert",
@@ -2279,6 +2395,32 @@
         ],
         "slug": "pigeonholes-invariants",
         "title": "Palomares, invariantes y juegos",
+        "review": false,
+        "lessons": 0,
+        "problems": 0
+      },
+      {
+        "level": 3,
+        "levelTitle": "Nivel 3: Camino al AMC 10",
+        "difficulty": "Avanzado",
+        "competitions": [
+          "AMC 10"
+        ],
+        "slug": "functions-floors",
+        "title": "Valor absoluto, parte entera y funciones",
+        "review": false,
+        "lessons": 0,
+        "problems": 0
+      },
+      {
+        "level": 3,
+        "levelTitle": "Nivel 3: Camino al AMC 10",
+        "difficulty": "Avanzado",
+        "competitions": [
+          "AMC 10"
+        ],
+        "slug": "triangle-power-tools",
+        "title": "Herramientas avanzadas para triángulos",
         "review": false,
         "lessons": 0,
         "problems": 0

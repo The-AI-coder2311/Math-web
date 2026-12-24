@@ -45,7 +45,7 @@ plans:
   - slug: amc-10
     title: 6-Week AMC 10 Plan
     competition: AMC 10
-    summary: A real step up, for students who finished Level 2. It covers all of Level 3.
+    summary: A real step up, for students who finished Level 2. It covers six core units of Level 3.
     weeks:
       - unit: algebra-toolkit
         tip: Before anyone calculates, ask whether the expression can be factored.

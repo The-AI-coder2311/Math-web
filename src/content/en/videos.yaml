@@ -256,6 +256,21 @@ lessons:
       title: 'Art of Problem Solving: Percent Introduction'
       channel: 'Art of Problem Solving'
       length: '8:15'
+  functions-floors/01-absolute-value:
+    - id: 'u6zDpUL5RkU'
+      title: 'Absolute value equations | Linear equations | Algebra I | Khan Academy'
+      channel: 'Khan Academy'
+      length: '10:41'
+  functions-floors/02-the-floor-function:
+    - id: '0WMsiF6Bm-k'
+      title: 'The Floor Function (Greatest Integer Function)'
+      channel: 'Mathispower4u'
+      length: '8:19'
+  functions-floors/03-functions-as-machines:
+    - id: 'wUNWjd4bMmw'
+      title: 'Introduction to function composition | Functions and their graphs | Algebra II | Khan Academy'
+      channel: 'Khan Academy'
+      length: '6:15'
   intro-probability/01-count-what-you-want:
     - id: 'KzfWUEJjG18'
       title: 'Math Antics - Basic Probability'
@@ -507,6 +522,21 @@ lessons:
       title: 'Art of Problem Solving: Counting Paths on a Grid'
       channel: 'Art of Problem Solving'
       length: '8:48'
+  triangle-power-tools/01-mass-points:
+    - id: 'SykoWge-78I'
+      title: 'Mass Points Explained'
+      channel: 'mathophilia'
+      length: '9:38'
+  triangle-power-tools/02-ceva-and-menelaus:
+    - id: '7SlrC8A8rFA'
+      title: 'Stewart''s Theorem and Menelaus and Ceva | Six Minutes: AMC 12, Part 33'
+      channel: 'Six Minutes'
+      length: '6:56'
+  triangle-power-tools/03-stewart-and-medians:
+    - id: 'OyLmPjnAIPI'
+      title: 'Stewart''s Theorem PROOF! Find the Length of Line Segment AD using Stewart''s Theorem |  Applications'
+      channel: 'PreMath'
+      length: '11:47'
   triangles/01-angle-chasing:
     - id: 'ndqxxAUDF5Y'
       title: 'Exterior Angle Theorem For Triangles, Practice Problems - Geometry'

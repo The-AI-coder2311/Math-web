@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300" font-family="system-ui, sans-serif" font-size="17">
+  <title>Masses on a triangle</title>
+  <rect width="360" height="300" fill="#ffffff"/>
+  <path d="M150 40 30 250H330Z" fill="#f1f4ff" stroke="#14162b" stroke-width="3" stroke-linejoin="round"/>
+  <g fill="none" stroke="#2338d9" stroke-width="3" stroke-linecap="round">
+    <path d="M150 40V250M30 250 210 110"/>
+  </g>
+  <g fill="#14162b" text-anchor="middle">
+    <circle cx="150" cy="40" r="5"/><circle cx="30" cy="250" r="5"/><circle cx="330" cy="250" r="5"/><circle cx="150" cy="250" r="5"/><circle cx="210" cy="110" r="5"/><circle cx="150" cy="156.7" r="5"/>
+    <text x="150" y="26">A: 4</text><text x="32" y="276">B: 3</text><text x="326" y="276">C: 2</text><text x="150" y="276">D: 5</text><text x="240" y="106">E: 6</text><text x="136" y="148">P</text>
+  </g>
+</svg>

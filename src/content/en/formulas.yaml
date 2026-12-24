@@ -134,9 +134,10 @@ sections:
           - name: The floor of a number
             math: '\lfloor x \rfloor = n \text{ means } n \le x < n + 1'
             note: 'The floor is the greatest whole number that is not above $x$.'
-            stretch: true
+            lesson: functions-floors/02-the-floor-function
           - name: Absolute value as distance
             text: '$|x - a|$ is the distance from $x$ to $a$ on the number line.'
+            lesson: functions-floors/01-absolute-value
           - name: Remainder theorem
             text: 'When $p(x)$ is divided by $x - a$, the remainder is $p(a)$. So $x - a$ is a factor exactly when $p(a) = 0$.'
             stretch: true
@@ -548,10 +549,18 @@ sections:
           - name: Stewart's theorem
             math: 'b^2 m + c^2 n = a(d^2 + mn)'
             note: 'A segment of length $d$ runs from corner $A$ to side $a$, cutting it into $m$ next to $B$ and $n$ next to $C$. To remember it: "a man and his dad put a bomb in the sink."'
-            stretch: true
+            lesson: triangle-power-tools/03-stewart-and-medians
+          - name: Length of a median
+            math: '4d^2 = 2b^2 + 2c^2 - a^2'
+            note: 'The median of length $d$ lands on side $a$.'
+            lesson: triangle-power-tools/03-stewart-and-medians
+          - name: Ceva's theorem
+            math: '\frac{AF}{FB} \cdot \frac{BD}{DC} \cdot \frac{CE}{EA} = 1'
+            note: 'True when $AD$, $BE$ and $CF$ meet at one point. Menelaus has the same formula for one line crossing all three sides.'
+            lesson: triangle-power-tools/02-ceva-and-menelaus
           - name: Balancing with masses
             text: 'Put masses at the corners, in inverse proportion to the pieces a segment creates. The balance gives every ratio. This is called mass points.'
-            stretch: true
+            lesson: triangle-power-tools/01-mass-points
       - title: Sine, cosine, and tangent to know
         table:
           caption: 'Sine, cosine, and tangent of 30, 45, and 60 degrees'

@@ -89,6 +89,12 @@ levels:
       - slug: pigeonholes-invariants
         title: Pigeonholes, Invariants & Games
         blurb: Prove that something must happen, prove that it never can, and find the winning move.
+      - slug: functions-floors
+        title: Absolute Value, Floors & Functions
+        blurb: Three symbols that scare people, and the pictures that make them friendly.
+      - slug: triangle-power-tools
+        title: Triangle Power Tools
+        blurb: Mass points, Ceva, Menelaus and Stewart find ratios and lengths that look impossible.
       - slug: level-3-review
         title: Level 3 Mixed Review
         blurb: Problems from all of Level 3, shuffled together. Real contests don't tell you the topic, so you have to work it out.
