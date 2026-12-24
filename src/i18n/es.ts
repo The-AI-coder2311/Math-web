@@ -27,12 +27,10 @@ export const es: typeof en = {
     title: 'Concursos de matemáticas, desde cero',
     description:
       'Lecciones gratis y fáciles de seguir para estudiantes que nunca han participado en un concurso de matemáticas, y un kit para maestros que quieren formar un equipo.',
-    mission:
-      'Ayudamos a estudiantes que nunca han competido a prepararse para su primer concurso de matemáticas, y ayudamos a sus maestros a formar un equipo.',
-    reassure: 'No necesitas experiencia. De verdad.',
+    headline: 'Aprende a ver el truco y úsalo en un concurso',
+    intro: 'Lecciones y problemas gratis que empiezan desde cero y llegan hasta el AIME. No necesitas experiencia. De verdad.',
     startCta: 'Empezar a aprender',
     quizCta: 'Hacer la prueba de ubicación',
-    quizHint: '¿No sabes por dónde empezar? La prueba de 10 preguntas te sugiere un nivel.',
     levelsTitle: 'Elige tu nivel',
     levelsIntro: 'Cada nivel se basa en el anterior. Empieza en el Nivel 1 si nunca has ido a un concurso de matemáticas.',
     levelFor: {

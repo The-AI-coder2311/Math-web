@@ -25,12 +25,10 @@ export const en = {
     title: 'Math competitions, starting from zero',
     description:
       'Free, beginner-friendly lessons for students new to math competitions, and a kit for teachers starting a math team.',
-    mission:
-      'We help students who have never competed get ready for their first math competition, and help their teachers start a team.',
-    reassure: 'No experience needed. Really.',
+    headline: 'Learn to see the trick, then use it in a contest',
+    intro: 'Free lessons and problems that start from zero and climb to the AIME. No experience needed. Really.',
     startCta: 'Start learning',
     quizCta: 'Take the placement quiz',
-    quizHint: 'Not sure where to begin? The 10-question quiz suggests a level.',
     levelsTitle: 'Choose your level',
     levelsIntro: 'Each level builds on the one before it. Start at Level 1 if you have never been to a math contest.',
     levelFor: {

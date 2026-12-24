@@ -1,49 +1,48 @@
 :root {
   --bg: #ffffff;
   --surface: #ffffff;
-  --text: #231913;
-  --muted: #64574e;
-  --border: #ddd4cc;
-  --accent: #b23f0f;
-  --accent-soft: #fff0e6;
+  --text: #14162b;
+  --muted: #565a7a;
+  --border: #d9def0;
+  --accent: #2338d9;
+  --accent-soft: #f1f4ff;
   --on-accent: #ffffff;
   --good: #1d6b43;
-  --radius: 14px;
-  /* The orange fields and the dark band keep the same colors in both themes. */
-  --brand: #ff8140;
-  --brand-ink: #231913;
-  --band: #2c1a12;
-  --band-text: #fff4ec;
-  --band-accent: #ffab7d;
-  --display: 'Lexend', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --radius: 20px;
+  --grid: #dbe3fc;
+  --yellow: #ffd84a;
+  --coral: #ff9385;
+  --display: 'Spectral', Georgia, 'Times New Roman', serif;
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --bg: #1b1815;
-    --surface: #26221e;
-    --text: #f4efe8;
-    --muted: #c4baae;
-    --border: #4a433b;
-    --accent: #f4a56e;
-    --accent-soft: #3a2a20;
-    --on-accent: #1b1815;
+    --bg: #11131f;
+    --surface: #1a1d2e;
+    --text: #eef0fb;
+    --muted: #b4b9d6;
+    --border: #343955;
+    --accent: #a9b8ff;
+    --accent-soft: #1d2136;
+    --on-accent: #11131f;
     --good: #7bd3a3;
+    --grid: #2a3052;
     color-scheme: dark;
   }
 }
 
 :root[data-theme='dark'] {
-  --bg: #1b1815;
-  --surface: #26221e;
-  --text: #f4efe8;
-  --muted: #c4baae;
-  --border: #4a433b;
-  --accent: #f4a56e;
-  --accent-soft: #3a2a20;
-  --on-accent: #1b1815;
+  --bg: #11131f;
+  --surface: #1a1d2e;
+  --text: #eef0fb;
+  --muted: #b4b9d6;
+  --border: #343955;
+  --accent: #a9b8ff;
+  --accent-soft: #1d2136;
+  --on-accent: #11131f;
   --good: #7bd3a3;
+  --grid: #2a3052;
   color-scheme: dark;
 }
 
@@ -417,13 +416,6 @@ main.wrap {
 /* Home */
 .hero {
   padding: 1.5rem 0 1rem;
-}
-
-.hero .mission {
-  font-size: clamp(1.35rem, 4.5vw, 1.8rem);
-  font-weight: 700;
-  line-height: 1.3;
-  margin: 0.25rem 0 0.75rem;
 }
 
 .card-grid {
@@ -1783,10 +1775,6 @@ details.level > summary:hover h2 {
   margin-bottom: 0.5rem;
 }
 
-.hero-hint {
-  margin-top: 0;
-}
-
 .home-section {
   margin-top: 2.5rem;
 }
@@ -1830,19 +1818,6 @@ details.level > summary:hover h2 {
 .level-card {
   gap: 0.9rem;
   align-items: center;
-}
-
-.level-number {
-  display: inline-grid;
-  flex: none;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: #fff;
-  background: var(--accent);
-  border-radius: 50%;
 }
 
 .level-body,
@@ -1978,67 +1953,58 @@ details.level > summary:hover h2 {
   }
 }
 
-/* ---- Look and feel: headings, tally marks, and the full-width home page ---- */
+/* ---- Look and feel: serif headings, soft rounded shapes, and the full-width home page ---- */
 h1,
 h2,
 h3,
-.btn,
-.logo text,
 .certificate-heading,
-.level-name,
-.jump-card strong {
+.level-name {
   font-family: var(--display);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 h1,
 h2 {
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 
 h1 {
-  font-size: clamp(2rem, 6vw, 3rem);
-  line-height: 1.1;
+  font-size: clamp(2.2rem, 6vw, 3.1rem);
+  line-height: 1.08;
 }
 
 h2 {
-  font-size: 1.6rem;
+  font-size: 1.75rem;
 }
 
-.btn {
-  border-radius: 10px;
+h3 {
+  font-size: 1.3rem;
 }
 
 .btn-primary:hover {
-  filter: brightness(0.92);
+  filter: brightness(0.9);
   text-decoration: none;
 }
 
-.tally {
-  display: block;
-  width: auto;
-  height: 2.5rem;
-  stroke-width: 5.5;
-}
-
+.site-header,
 .site-footer {
-  color: var(--band-text);
-  background: var(--band);
-  border-top: 0;
+  border: 0;
 }
 
-.site-footer .muted {
-  color: #d9c3b6;
+.site-header nav a[aria-current] {
+  box-shadow: none;
 }
 
-.site-footer a {
-  color: var(--band-accent);
+.language-switch a {
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 400;
+  text-decoration: none;
 }
 
-.site-footer :focus-visible,
-.potw-band :focus-visible {
-  outline-color: var(--band-accent);
+.language-switch a:hover {
+  color: var(--accent);
 }
 
 /* On a phone, the links stay hidden until Menu is pressed. */
@@ -2076,98 +2042,100 @@ h2 {
   }
 }
 
+/* Home */
 .full-width .hero {
   padding: 0;
-  color: var(--brand-ink);
-  background: var(--brand);
-  overflow: hidden;
 }
 
 .hero-inner {
   display: grid;
-  gap: 1rem 3rem;
+  gap: 2rem 4rem;
   align-items: center;
-  padding-block: 2.5rem;
+  padding-block: 1.5rem 0;
 }
 
-.hero .mission {
-  margin: 0 0 1rem;
-  font-size: clamp(1.75rem, 3.6vw, 2.9rem);
-  line-height: 1.14;
+.hero h1 {
+  margin: 0 0 1.25rem;
+  font-size: clamp(2.5rem, 5.4vw, 4rem);
+  line-height: 1.04;
 }
 
-.hero-reassure {
+.hero-intro {
+  max-width: 32rem;
   margin: 0;
+  color: var(--muted);
   font-size: 1.25rem;
 }
 
-.hero .btn {
-  color: var(--brand-ink);
-  border-color: var(--brand-ink);
+.hero .btn-row {
+  align-items: center;
+  margin: 2rem 0 0;
 }
 
-.hero .btn:hover {
-  background: rgb(35 25 19 / 0.12);
+/* Only one button in the hero is filled. The quiz is a quieter second choice. */
+.hero .btn:not(.btn-primary) {
+  border-color: transparent;
 }
 
-.hero .btn-primary {
-  color: #ffffff;
-  background: var(--brand-ink);
-}
-
-.hero .btn-primary:hover {
-  background: #45342a;
-  filter: none;
-}
-
-.hero > * :focus-visible {
-  outline-color: var(--brand-ink);
-}
-
-/* "Welcome back!" is a themed card, so it uses the theme's text color, not the hero's. */
-.hero .callout {
-  color: var(--text);
-}
-
-.hero .callout :focus-visible {
-  outline-color: var(--accent);
-}
-
-.hero-hint {
-  margin-bottom: 0;
-}
-
-.hero-tally {
+.hero-figure {
+  display: block;
   width: 100%;
-  height: auto;
-  stroke-width: 6;
+  border-radius: 32px;
 }
 
-.hero-tally .tally-cross {
-  stroke: #ffffff;
+.hero-figure .paper {
+  fill: var(--accent-soft);
 }
 
-/* On a phone, the big tally would push the levels off the screen. */
-@media (max-width: 55.99rem) {
-  .hero-tally {
-    display: none;
-  }
+.hero-figure pattern path {
+  stroke: var(--grid);
+  stroke-width: 2;
 }
 
-@media (min-width: 56rem) {
+.fig-triangle {
+  fill: var(--bg);
+  stroke: var(--bg);
+}
+
+.fig-nine {
+  fill: var(--yellow);
+  stroke: var(--yellow);
+}
+
+.fig-sixteen {
+  fill: var(--coral);
+  stroke: var(--coral);
+}
+
+.fig-twenty-five {
+  fill: #2f45e6;
+  stroke: #2f45e6;
+}
+
+.hero-figure text {
+  fill: #14162b;
+  font-family: var(--display);
+  font-weight: 600;
+}
+
+.hero-figure .on-blue {
+  fill: #ffffff;
+}
+
+@media (min-width: 52rem) {
   .hero-inner {
-    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-    padding-block: 3.5rem;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   }
 }
 
 .full-width .home-section {
-  margin-block: 3.5rem;
+  margin-block: 5rem;
 }
 
 .home-section > h2,
 .potw h2 {
-  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  margin-top: 0;
+  font-size: clamp(1.8rem, 3vw, 2.3rem);
 }
 
 @media (min-width: 62rem) {
@@ -2179,33 +2147,15 @@ h2 {
 
 .level-card {
   align-items: flex-start;
-  padding: 1.25rem;
+  padding: 1.5rem;
   background: var(--accent-soft);
-  border-color: transparent;
-}
-
-.level-number {
-  place-items: center start;
-  width: 4rem;
-  height: auto;
-  color: var(--accent);
-  background: none;
-  border-radius: 0;
-}
-
-@media (min-width: 40rem) {
-  .level-card {
-    flex-direction: column;
-  }
-
-  .level-number .tally {
-    height: 3.5rem;
-  }
+  border: 2px solid transparent;
+  border-radius: 24px;
 }
 
 .level-name {
-  font-size: 1.15rem;
-  line-height: 1.3;
+  font-size: 1.35rem;
+  line-height: 1.2;
   text-wrap: balance;
 }
 
@@ -2219,89 +2169,57 @@ h2 {
   color: var(--accent);
 }
 
-/* Problem of the Week, on a dark band */
-.potw-band {
-  color: var(--band-text);
-  background: var(--band);
-}
-
-.potw-band .potw {
+/* Problem of the Week, on one soft panel */
+.full-width .potw {
   margin: 0;
-  padding: 3rem 0;
-  background: none;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  background: var(--accent-soft);
   border: 0;
-  border-radius: 0;
+  border-radius: 32px;
 }
 
-.potw-band .potw .prose {
-  max-width: 46rem;
-  font-size: 1.3rem;
-}
-
-.potw-band .muted {
-  color: #d9c3b6;
-}
-
-.potw-band a:not(.btn),
-.potw-band .choice-letter {
-  color: var(--band-accent);
-}
-
-.potw-band .btn-primary {
-  color: var(--brand-ink);
-  background: var(--brand);
-  border-color: var(--brand);
-}
-
-@media (min-width: 40rem) {
-  .potw-band .potw-choices {
-    grid-template-columns: repeat(auto-fit, minmax(9rem, max-content));
-    gap: 0.5rem 2.5rem;
-    margin-block: 1.25rem 1.5rem;
-  }
+.full-width .potw .prose {
+  font-size: 1.25rem;
 }
 
 /* With room to spare, the choices sit beside the question. */
 @media (min-width: 62rem) {
-  .potw-band .potw {
+  .full-width .potw {
     display: grid;
     grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
     column-gap: 4rem;
     justify-items: start;
   }
 
-  .potw-band .potw > * {
+  .full-width .potw > * {
     grid-column: 1;
   }
 
-  .potw-band .potw .potw-choices {
+  .full-width .potw .potw-choices {
     grid-column: 2;
     grid-row: 1 / span 5;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
     align-self: center;
+    gap: 1.1rem;
     width: 100%;
     margin: 0;
-    font-size: 1.3rem;
-  }
-
-  .potw-band .potw-choices li {
-    padding: 0.7rem 0;
-    border-bottom: 1px solid #6b5347;
+    font-size: 1.25rem;
   }
 }
 
-/* Plain ruled links, so they don't compete with the levels above them */
 .jump-grid {
-  gap: 0 2rem;
+  gap: 1.75rem 2rem;
 }
 
 .jump-card {
-  padding: 1rem 0;
+  padding: 0;
   background: none;
   border: 0;
-  border-top: 2px solid var(--border);
-  border-radius: 0;
+  border-radius: 8px;
+}
+
+.jump-text,
+.why-grid p {
+  color: var(--muted);
 }
 
 .why-grid {
@@ -2310,25 +2228,62 @@ h2 {
 
 .why-grid h3 {
   margin: 0 0 0.35rem;
-  font-size: 1.15rem;
 }
 
-/* Pathway page: the level's tally sits beside its heading. */
+/* Curved corners on the smaller parts of lessons and practice */
+.choice,
+.video-play,
+.prose section[data-box],
+.prose details.check,
+.reveal-body,
+.mistake {
+  border-radius: 14px;
+}
+
+.question-nav a,
+.letter-nav a,
+.text-input,
+textarea,
+select {
+  border-radius: 12px;
+}
+
+.prose section[data-box] {
+  padding-inline: 1.4rem;
+  background: var(--accent-soft);
+  border: 0;
+}
+
+.prose section[data-box='summary'] {
+  border: 2px solid var(--accent);
+}
+
+.prose blockquote {
+  padding: 1rem 1.4rem;
+  border: 0;
+  border-radius: 14px;
+}
+
+.callout {
+  border-color: transparent;
+}
+
+/* Stacked under the main button on a phone, the quiz link lines up with the text. */
+@media (max-width: 40rem) {
+  .hero .btn:not(.btn-primary) {
+    padding-inline: 0;
+  }
+}
+
+/* Pathway page: each level's heading is a soft bar, with the arrow at the end. */
 details.level > summary {
   align-items: center;
-  padding: 0.9rem 1rem;
+  padding: 0.9rem 1.25rem;
   background: var(--accent-soft);
   border-bottom: 0;
   border-radius: var(--radius);
 }
 
-details.level > summary .tally {
-  flex: none;
-  color: var(--accent);
-  height: 2.25rem;
-}
-
-/* The arrow moves to the end of the row, so it can't be mistaken for part of the tally. */
 details.level > summary h2::before,
 details.level[open] > summary h2::before {
   content: none;
@@ -2351,8 +2306,7 @@ details.level + details.level {
 }
 
 @media print {
-  .site-header,
-  .hero-tally {
+  .hero-figure {
     display: none;
   }
 

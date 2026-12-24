@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ProblemOfTheWeek from '../../components/ProblemOfTheWeek.astro';
-import Tally from '../../components/Tally.astro';
+import HeroFigure from '../../components/HeroFigure.astro';
 import Resume from '../../components/Resume.astro';
 import { getLevels } from '../../lib/content';
 import { site } from '../../site.config';
@@ -24,16 +24,15 @@ const levels = (await getLevels(lang)).map((level, i) => ({
   <section class="hero">
     <div class="wrap-wide hero-inner">
       <div class="hero-text">
-        <h1 class="mission">{home.mission}</h1>
-        <p class="hero-reassure">{home.reassure}</p>
+        <h1>{home.headline}</h1>
+        <p class="hero-intro">{home.intro}</p>
         <Resume lang={lang} />
         <div class="btn-row hero-actions">
           <a class="btn btn-primary" href={href(lang, 'pathway/')}>{home.startCta}</a>
           <a class="btn" href={href(lang, 'pathway/start/')}>{home.quizCta}</a>
         </div>
-        <p class="hero-hint">{home.quizHint}</p>
       </div>
-      <Tally count={5} class="hero-tally" />
+      <HeroFigure />
     </div>
   </section>
 
@@ -44,7 +43,6 @@ const levels = (await getLevels(lang)).map((level, i) => ({
       {levels.map((level) => (
         <li>
           <a class="card level-card" href={href(lang, `pathway/#level-${level.number}`)}>
-            <span class="level-number"><Tally count={level.number} /></span>
             <span class="level-body">
               <strong class="level-name">{level.title}</strong>
               <span class="level-for">{home.levelFor[level.number]}</span>
@@ -57,9 +55,7 @@ const levels = (await getLevels(lang)).map((level, i) => ({
     </ol>
   </section>
 
-  <div class="potw-band">
-    <div class="wrap-wide"><ProblemOfTheWeek lang={lang} /></div>
-  </div>
+  <div class="wrap-wide"><ProblemOfTheWeek lang={lang} /></div>
 
   <nav class="home-section wrap-wide" aria-labelledby="jump-title">
     <h2 id="jump-title">{home.jumpTitle}</h2>

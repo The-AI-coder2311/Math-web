@@ -1,0 +1,24 @@
+---
+// The Pythagorean Theorem on graph paper: a 3-4-5 triangle with a square on each side.
+// Each shape is drawn slightly small with a thick round stroke, which rounds its corners.
+---
+<svg class="hero-figure" viewBox="-42 -42 700 700" aria-hidden="true">
+  <defs>
+    <pattern id="hero-grid" width="56" height="56" patternUnits="userSpaceOnUse">
+      <path d="M56 0H0V56" fill="none" />
+    </pattern>
+  </defs>
+  <rect class="paper" x="-42" y="-42" width="700" height="700" />
+  <rect x="-42" y="-42" width="700" height="700" fill="url(#hero-grid)" />
+  <g stroke-width="44" stroke-linejoin="round">
+    <path class="fig-triangle" stroke-width="28" d="M214 260 366 374H214Z" />
+    <path class="fig-nine" d="M54 250H170V366H54Z" />
+    <path class="fig-sixteen" d="M222 418H394V590H222Z" />
+    <path class="fig-twenty-five" d="M232.4 218.8 414.8 355.6 551.6 173.2 369.2 36.4Z" />
+  </g>
+  <g font-size="50" text-anchor="middle">
+    <text x="112" y="325">9</text>
+    <text x="308" y="521">16</text>
+    <text class="on-blue" x="392" y="213">25</text>
+  </g>
+</svg>
