@@ -78,6 +78,8 @@ $$1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 + 9 = 45$$
 
 **¿Hay forma de comprobarlo?** Sí. Los números que terminan en 0, como 30 o 70, siempre tienen un dígito de las decenas mayor, y hay 9 de ellos. Ahora toma los números sin ceros y con dos dígitos diferentes. Vienen en parejas invertidas, como 34 y 43, y hay $9 \times 8 = 72$ de ellos. Exactamente un número de cada pareja tiene el dígito de las decenas mayor, así que es la mitad de 72, o sea 36. Y $9 + 36 = 45$. Coincide.
 
+![Todos los números de dos dígitos en una cuadrícula, donde los que tienen las decenas mayores que las unidades forman una escalera.](/diagrams/counting/tens-beat-ones)
+
 <section data-box="deeper">
 
 ## Para ir más a fondo

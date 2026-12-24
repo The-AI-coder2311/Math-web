@@ -62,6 +62,8 @@ El número $47\square2$ es divisible entre 9. ¿Qué dígito va en el cuadro?
 
 **¿Qué pregunta en realidad?** ¿Qué dígito lleva el 13 hasta un múltiplo de 9? El siguiente múltiplo de 9 es 18, así que el cuadro es 5. El que sigue es 27, que necesitaría un 14, y eso no es un dígito. Así que la única respuesta es 5.
 
+![Los dígitos 4, 7, una casilla y 2, con su suma dibujada como puntos en filas de nueve.](/diagrams/number-sense/digit-sum-test)
+
 ## Ejemplo 3: Usar dos reglas juntas
 
 El número de 3 dígitos $5\square6$ es divisible entre 4 **y** entre 3. ¿Cuántos dígitos podrían ir en el cuadro?

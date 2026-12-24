@@ -26,6 +26,8 @@ $$z = \frac{-1 \pm \sqrt{-3}}{2} = -\frac{1}{2} \pm \frac{\sqrt{3}}{2}i$$
 
 **The key facts about $\omega = -\frac{1}{2} + \frac{\sqrt{3}}{2}i$:** $\omega^3 = 1$ and $1 + \omega + \omega^2 = 0$. The second root is $\omega^2$, which is also the conjugate $\bar{\omega}$.
 
+![Points equally spaced around the unit circle, joined into a regular polygon with one corner at 1.](/diagrams/complex-numbers/roots-on-the-circle)
+
 ## Example 2: Simplifying with ω
 
 Let $\omega$ be a cube root of 1 other than 1. Find $\omega^{100} + \omega^{50} + 1$.

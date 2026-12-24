@@ -50,6 +50,8 @@ La tabla tiene tres 4, así que la probabilidad es $\frac{3}{36}$, o $\frac{1}{1
 
 </details>
 
+![Una tabla de 6 por 6 con los totales de dos dados y un total resaltado a lo largo de una diagonal.](/diagrams/intro-probability/two-dice)
+
 ## Ejemplo 2: Dobles
 
 ¿Cuál es la probabilidad de que dos dados muestren el mismo número?

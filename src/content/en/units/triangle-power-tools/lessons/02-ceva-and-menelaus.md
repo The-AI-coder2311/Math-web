@@ -42,6 +42,8 @@ The middle ratio is 1, so $\frac{5}{2} \cdot 1 \cdot \frac{CE}{EA} = 1$, and the
 
 </details>
 
+![A triangle with segments AD, BE and CF passing through one point, where F and D can move.](/diagrams/triangle-power-tools/ceva-in-motion)
+
 ## Example 2: Do they meet?
 
 The points on the sides give $AF = 2$, $FB = 5$, $BD = 5$, $DC = 3$, $CE = 6$ and $EA = 4$. Do the three segments meet at one point?

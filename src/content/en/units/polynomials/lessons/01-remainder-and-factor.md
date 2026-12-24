@@ -34,6 +34,8 @@ Plug in $x = -1$: $-1 - 1 + 1 = -1$. The remainder is $-1$.
 
 </details>
 
+![The graph of x squared minus 3x plus 4, with its height marked at the chosen value of x.](/diagrams/polynomials/remainder-on-the-graph)
+
 ## Example 2: A missing coefficient
 
 For what value of $k$ is $x - 3$ a factor of $x^3 - kx + 6$?

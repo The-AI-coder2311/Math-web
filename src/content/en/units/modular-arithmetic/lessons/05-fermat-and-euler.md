@@ -24,6 +24,8 @@ The left side has six 3s, so it's $3^6 \times 6!$. The right side is $6!$. Since
 
 **Check:** $3^6 = 729 = 7 \times 104 + 1$. It works.
 
+![The numbers 1 to 6 in two rows, with arrows showing where multiplication mod 7 sends each one.](/diagrams/modular-arithmetic/shuffle-mod-seven)
+
 ## Example 1: Using Fermat
 
 What's the remainder when $3^{100}$ is divided by 7?

@@ -34,6 +34,8 @@ $\cos 120° = -\frac{1}{2}$, así que $c^2 = 9 + 25 + 15 = 49$ y $c = 7$.
 
 </details>
 
+![Un triángulo con lados 5 y 8, donde el ángulo entre ellos se abre y se cierra.](/diagrams/trigonometry/law-of-cosines)
+
 ## Ejemplo 2: Encontrar un ángulo con los tres lados
 
 Un triángulo tiene lados 7, 8 y 13. Encuentra su ángulo más grande.

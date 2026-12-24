@@ -40,6 +40,8 @@ $5^2 + 12^2 = 25 + 144 = 169$, and $13 \times 13 = 169$. So the hypotenuse is 13
 
 </details>
 
+![A right triangle with its two legs and its hypotenuse labeled.](/diagrams/basic-geometry/right-triangle)
+
 ## Example 2: Finding a leg
 
 A 10-foot ladder leans against a wall, with its bottom 6 feet from the wall. How high up does it reach?

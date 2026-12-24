@@ -45,6 +45,8 @@ La regla del cociente da $\log_3 \frac{54}{2} = \log_3 27 = 3$.
 
 </details>
 
+![Dos barras cuyas longitudes son los logaritmos de dos números, una tras otra, encima de una barra para el logaritmo de su producto.](/diagrams/logarithms/slide-rule)
+
 ## Ejemplo 2: Baja la potencia
 
 Encuentra $\log_2 \left(8^5\right)$.

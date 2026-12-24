@@ -46,6 +46,8 @@ De vuelta a la biblioteca. Mide el tiempo en horas después de las 3:00, así qu
 
 **El patrón:** si cada uno espera $w$ horas, el área de desencuentro son dos triángulos con catetos $1 - w$, así que la probabilidad de encontrarse es $1 - (1 - w)^2$.
 
+![Un cuadrado para las dos horas de llegada, con una banda a lo largo de la diagonal donde las dos personas se encuentran.](/diagrams/expected-value/meeting-square)
+
 ## Ejemplo 4: Dardos en un cuadrado
 
 Un dardo cae en un punto al azar dentro de un cuadrado de lado 2. Dentro hay un círculo de radio 1 que toca los cuatro lados. ¿Cuál es la probabilidad de que el dardo caiga dentro del círculo?

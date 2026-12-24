@@ -60,6 +60,8 @@ Let $k$ be Kai's age, so Mo is $3k$. In 4 years, $3k + 4 = 2(k + 4)$, which give
 
 </details>
 
+![Two bars comparing the ages of Ana and Ben, which both shrink as you go back in time.](/diagrams/equations-word-problems/years-ago)
+
 ## Example 3: Number stories with digits
 
 The tens digit of a 2-digit number is 3 more than the ones digit. The number equals 7 times the sum of its digits. What's the number?

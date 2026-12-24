@@ -18,6 +18,8 @@ A esto se le llama **forma desarrollada**. Las letras nos dejan hablar de todos 
 
 Ahora podemos resolver el misterio del principio. El número con dígitos $a$ y $b$ es $10a + b$, y el número invertido es $10b + a$. Al restarlos, obtienes $9a - 9b$, que es 9 veces la diferencia de los dígitos. Así que la respuesta siempre es múltiplo de 9. Compruébalo con 73 y 37: los dígitos se diferencian en 4, y $9 \times 4 = 36$.
 
+![Cuadrados grandes para las centenas, barras para las decenas y cuadritos para las unidades.](/diagrams/number-sense/place-value-blocks)
+
 ## Ejemplo 1: El mayor y el menor
 
 Usando cada uno de los dígitos 4, 0, 7 y 2 exactamente una vez, ¿cuál es la diferencia entre el mayor y el menor número de 4 dígitos que puedes formar?

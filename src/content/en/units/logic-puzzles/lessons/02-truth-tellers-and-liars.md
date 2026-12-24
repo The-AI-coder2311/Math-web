@@ -92,6 +92,8 @@ Six people sit around a round table. Each person says, "The person on my left is
 
 **What about 5 seats?** Going around an odd number of seats, alternating can't work, since you'd come back to the start with the wrong type. So 5 people couldn't all say this.
 
+![Six people around a round table, alternating between truth-tellers and liars.](/diagrams/logic-puzzles/round-table)
+
 <section data-box="deeper">
 
 ## Going deeper

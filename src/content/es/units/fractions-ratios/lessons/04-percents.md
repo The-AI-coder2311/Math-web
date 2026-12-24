@@ -37,6 +37,8 @@ Inviértelos: el 25% de 16 es un cuarto de 16, que es 4.
 
 </details>
 
+![Una cuadrícula de 10 por 10 con el porcentaje elegido de cuadros sombreado.](/diagrams/fractions-ratios/percent-grid)
+
 ## Ejemplo 2: ¿Qué porcentaje es?
 
 Un grupo tiene 40 estudiantes, y 14 de ellos caminan a la escuela. ¿Qué porcentaje camina?

@@ -25,6 +25,8 @@ The values add up to $6 + 4 = 10$, the full prediction. That adding-up property 
 
 A **counterfactual explanation** answers a practical question: what would need to change for a different outcome? "If your income were \$5,000 higher, the loan would have been approved." It's often the most useful explanation for the person affected.
 
+![A bar for feature 1 worth 6 and a bar for feature 2 worth 4, adding up to a prediction of 10.](/diagrams/ml/interpretability-fairness)
+
 ## Measuring fairness
 
 Fairness has several mathematical definitions, and they capture different ideas:

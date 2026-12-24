@@ -26,6 +26,8 @@ Each input's influence halves at every later step. The 2 from step 1 contributes
 
 Counting parameters: with inputs of size 3 and a hidden state of size 4, $W$ is $4 \times 4$, $U$ is $4 \times 3$, and $b$ has 4 entries, for $16 + 12 + 4 = 32$ parameters, however long the sequence.
 
+![A chain of five boxes reading the cat sat down now, with each word's share of the memory.](/diagrams/ml/recurrent-networks)
+
 ## Training through time
 
 To train an RNN, you **unroll** it: draw one copy of the network per time step, with arrows carrying the hidden state forward. Backpropagation then runs through the whole unrolled chain, which is called **backpropagation through time**. The gradient that reaches step 1 from step 50 has passed through 49 copies of the same weights.

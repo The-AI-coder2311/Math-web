@@ -38,6 +38,8 @@ It's the midpoint of a diagonal, like $AC$. The average of $(0, 0)$ and $(4, 4)$
 
 </details>
 
+![The square ABCD on a 4 by 4 grid, with line AM and diagonal BD crossing at P and triangle ABP shaded.](/diagrams/coordinate-geometry/square-on-a-grid)
+
 ## Example 2: Reflections
 
 A **reflection** flips a point over a line, like a mirror. Here are the common ones:

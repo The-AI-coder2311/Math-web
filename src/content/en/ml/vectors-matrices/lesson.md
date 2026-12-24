@@ -29,6 +29,8 @@ Why does machine learning care? Imagine a model that guesses a house price from 
 
 The dot product also measures how much two vectors point the same way. If it's large and positive, they point roughly the same way. If it's zero, they're at right angles. If it's negative, they point roughly opposite ways. Language models use this to judge how related two words are.
 
+![Two arrows from the origin, a and b, on a grid.](/diagrams/ml/vectors-matrices)
+
 ## Matrix multiplication
 
 A matrix times a vector is a stack of dot products, one per row:

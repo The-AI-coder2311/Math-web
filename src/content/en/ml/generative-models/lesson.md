@@ -60,6 +60,8 @@ $z = 1 + 2 \times 0.5 = 2$.
 
 </details>
 
+![A ring of points that turns into scattered noise as more noise is added.](/diagrams/ml/generative-models)
+
 <section data-box="deeper">
 
 ## Going deeper

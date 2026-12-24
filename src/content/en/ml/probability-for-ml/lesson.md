@@ -54,6 +54,8 @@ You only look at the 20 instrument players, and 15 of them sing. So it's $\frac{
 
 </details>
 
+![A bar of everyone who tests positive, split into people who have the condition and false alarms.](/diagrams/ml/probability-for-ml)
+
 ## Logarithms turn products into sums
 
 A model's chance of getting a whole dataset right is the product of its chances on each example. Multiply a thousand numbers like 0.9 and 0.8 together and you get something so tiny that a computer rounds it to zero. Logarithms fix this, because

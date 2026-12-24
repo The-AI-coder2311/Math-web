@@ -48,6 +48,8 @@ Lo contrario es que todas sean cara, con probabilidad $\frac{1}{2} \times \frac{
 
 </details>
 
+![Una barra dividida entre la probabilidad de no sacar ningún 6 y la de sacar al menos un 6.](/diagrams/intro-probability/at-least-one-six)
+
 ## Ejemplo 3: Con una bolsa
 
 Una bolsa tiene 3 canicas rojas y 4 azules. Sacas 2 canicas sin regresar la primera. ¿Qué probabilidad hay de que al menos una sea roja?

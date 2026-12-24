@@ -54,6 +54,8 @@ B's neighbors are A and C, so the sum is $1 + 6 = 7$.
 
 </details>
 
+![A graph of seven nodes, A to G, with the nodes whose information has reached A highlighted.](/diagrams/ml/graph-neural-networks)
+
 ## Graph-level predictions
 
 For a whole-graph task, the node vectors from the last layer are combined into one vector with a **readout**, such as their sum or mean, which again ignores order. A small network then predicts from that vector. To predict whether a molecule is toxic, a GNN passes messages between atoms for a few layers, sums the atoms' vectors, and classifies the result.

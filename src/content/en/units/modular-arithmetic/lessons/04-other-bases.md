@@ -48,6 +48,8 @@ So $23 = 212_3$. **Check:** $2 \times 9 + 1 \times 3 + 2 = 23$.
 
 **Another way:** Divide by the base, again and again, and read the remainders from the bottom up. $23 = 3 \times 7 + 2$. Then $7 = 3 \times 2 + 1$. Then $2 = 3 \times 0 + 2$. The remainders are 2, 1, 2, and reading from the bottom gives 212. Why does this work? The first remainder is the number mod 3, which is exactly the ones digit.
 
+![A number written in the chosen base, with the value of each place above its digit.](/diagrams/modular-arithmetic/base-places)
+
 ## Example 3: Arithmetic in other bases
 
 What is $13_5 + 24_5$?

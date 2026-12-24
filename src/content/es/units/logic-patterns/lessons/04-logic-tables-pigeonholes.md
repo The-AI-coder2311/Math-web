@@ -66,6 +66,8 @@ Si 5 palomas entran en 4 agujeros, por lo menos un agujero tiene que tener 2 pal
 
 **De vuelta a los calcetines:** Los "agujeros" son los 3 colores, y las "palomas" son los calcetines. Con 4 calcetines y 3 colores, dos tienen que coincidir.
 
+![Cuatro agujeros con las palomas repartidas lo más parejo posible.](/diagrams/logic-patterns/pigeonholes)
+
 ## Ejemplo 4: Pares e impares
 
 Aquí hay otro tipo de lógica: fijarse si los números son pares o impares. A esto se le llama **paridad**.

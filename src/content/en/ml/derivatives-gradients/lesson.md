@@ -28,6 +28,8 @@ A few rules cover most of what you'll need:
 - **Sums split up:** the derivative of $x^2 + 4x$ is $2x + 4$.
 - **A constant on its own** has derivative 0, because it never changes.
 
+![The curve w squared with a tangent line touching it at one point.](/diagrams/ml/derivatives-gradients)
+
 ## Partial derivatives and the gradient
 
 A model's error depends on many weights at once. A **partial derivative** asks how the error changes when you nudge one weight and freeze the others.

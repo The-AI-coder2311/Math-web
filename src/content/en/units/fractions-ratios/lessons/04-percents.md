@@ -37,6 +37,8 @@ Swap them: 25% of 16 is a quarter of 16, which is 4.
 
 </details>
 
+![A 10 by 10 grid of squares with the chosen percent of them shaded.](/diagrams/fractions-ratios/percent-grid)
+
 ## Example 2: What percent is it?
 
 A class has 40 students, and 14 of them walk to school. What percent walk?

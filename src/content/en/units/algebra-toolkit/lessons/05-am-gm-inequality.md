@@ -48,6 +48,8 @@ The product is largest when the numbers are equal, so both are 7. The product is
 
 </details>
 
+![A rectangle with perimeter 40, compared with the outline of a 10 by 10 square.](/diagrams/algebra-toolkit/fence-of-forty)
+
 ## Example 2: A fixed product
 
 A rectangle has an area of 36. What's its smallest possible perimeter?

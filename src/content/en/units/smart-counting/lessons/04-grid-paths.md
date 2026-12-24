@@ -61,6 +61,8 @@ Start with 1 along the bottom and left edges, since there's only one way to go s
 
 The top right corner here is 3 blocks east and 2 blocks north, and it shows 10. It matches $\binom{5}{2}$, the answer you found earlier. If a corner is blocked, you write 0 there, and the adding still works.
 
+![A street grid with the number of routes written at each corner.](/diagrams/smart-counting/routes-to-each-corner)
+
 ## Example 4: Teams with conditions
 
 Now we'll use "choose" with rules. A team of 4 is picked from 5 seniors and 4 juniors. There must be at least 3 seniors. How many teams are possible?

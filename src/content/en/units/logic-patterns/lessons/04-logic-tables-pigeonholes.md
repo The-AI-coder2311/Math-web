@@ -66,6 +66,8 @@ If 5 pigeons fly into 4 holes, at least one hole must hold 2 or more pigeons. Wh
 
 **Back to the socks:** The "holes" are the 3 colors, and the "pigeons" are the socks. With 4 socks and 3 colors, two must match.
 
+![Four pigeonholes with the pigeons spread among them as evenly as possible.](/diagrams/logic-patterns/pigeonholes)
+
 ## Example 4: Even and odd
 
 Here's another kind of logic: looking at whether numbers are even or odd. This is called **parity**.

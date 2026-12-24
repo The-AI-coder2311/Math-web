@@ -18,6 +18,8 @@ This is called **expanded form**. Letters let us talk about every 2-digit number
 
 Now we can solve the opening mystery. The number with digits $a$ and $b$ is $10a + b$, and the swapped number is $10b + a$. Subtract them, and you get $9a - 9b$, which is 9 times the difference of the digits. So the answer is always a multiple of 9. Check it with 73 and 37: the digits differ by 4, and $9 \times 4 = 36$.
 
+![Large squares for hundreds, bars for tens and small squares for ones.](/diagrams/number-sense/place-value-blocks)
+
 ## Example 1: Biggest and smallest
 
 Using each of the digits 4, 0, 7, and 2 exactly once, what's the difference between the largest and smallest 4-digit numbers you can make?

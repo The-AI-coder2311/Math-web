@@ -70,6 +70,8 @@ Ari, Bo, Cy, and Dee sit in seats 1, 2, 3, and 4, in a row. Ari is in seat 2. Bo
 
 **Check every clue:** Ari is in seat 2, Bo is next to Cy, and Cy isn't in seat 4. It all works.
 
+![Three rows of four seats, filling in Ari, then Bo and Cy, then Dee.](/diagrams/logic-puzzles/numbered-seats)
+
 ## Example 4: Two things to match
 
 Three houses stand in a row. They're red, blue, and green, in some order, and Kai, Lia, and Moe own them. The red house is directly to the left of the blue house. Kai's house isn't in the middle. Moe's house is green. Kai's house is blue. Who lives in the middle, and what color is that house?

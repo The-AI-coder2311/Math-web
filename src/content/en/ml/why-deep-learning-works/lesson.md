@@ -42,6 +42,8 @@ Degree 7, which has 8 coefficients, one per data point.
 
 </details>
 
+![A curve of test error that falls, rises to a peak at one parameter per example, and then falls again.](/diagrams/ml/why-deep-learning-works)
+
 ## Do we need all those parameters?
 
 After training, many networks can lose most of their weights with little loss in accuracy. **Pruning** the 90% of weights with the smallest values from a 10-million-weight network leaves 1 million, and the accuracy often barely changes. **Distillation** trains a small network to imitate a large one, often matching most of its accuracy.

@@ -30,6 +30,8 @@ Color the board so that the corners are black. There are 5 black squares, includ
 
 That check shows something important: when the invariant agrees, it hasn't proved that a goal is possible. You still need to show how.
 
+![A chessboard with two opposite dark corners removed and one domino covering a dark square and a light square.](/diagrams/pigeonholes-invariants/cut-corners)
+
 ## Example 2: Flipping coins
 
 Seven coins are all showing heads. In each move, you flip exactly 2 coins. Can you get all 7 to show tails?

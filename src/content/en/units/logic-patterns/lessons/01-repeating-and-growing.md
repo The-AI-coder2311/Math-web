@@ -70,6 +70,8 @@ $$3 + 24 \times 2 = 51$$
 
 Knowing **why** the pattern works means that you can trust it for 25 triangles, without building them.
 
+![A row of triangles made from toothpicks, where the first toothpick is a different color.](/diagrams/logic-patterns/toothpicks)
+
 ## Example 5: A contest-style question
 
 The digits 1, 4, 2, 8, 5, 7 repeat forever to make the decimal 0.142857142857... What's the sum of the first 100 digits after the decimal point?

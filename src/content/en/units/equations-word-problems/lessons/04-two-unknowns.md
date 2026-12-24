@@ -64,6 +64,8 @@ A farmer has chickens and cows. In total, there are 20 heads and 56 legs. How ma
 
 **With equations:** $c + d = 20$ and $2c + 4d = 56$, where $c$ is chickens and $d$ is cows. Multiply the first equation by 2 to get $2c + 2d = 40$. Subtract that from the second to get $2d = 16$, so $d = 8$. We multiplied first, to make the $c$ terms match, and then subtracted.
 
+![Twenty animals drawn as circles with legs, some with four legs and the rest with two.](/diagrams/equations-word-problems/heads-and-legs)
+
 ## Example 3: A contest-style question
 
 An apple and a banana together weigh 11 ounces. A banana and a cherry cup together weigh 15 ounces. An apple and a cherry cup together weigh 14 ounces. How much do all three weigh together?

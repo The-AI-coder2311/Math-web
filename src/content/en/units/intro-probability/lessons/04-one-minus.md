@@ -48,6 +48,8 @@ The opposite is all heads, with a chance of $\frac{1}{2} \times \frac{1}{2} \tim
 
 </details>
 
+![A bar split between the chance of rolling no 6s and the chance of rolling at least one 6.](/diagrams/intro-probability/at-least-one-six)
+
 ## Example 3: With a bag
 
 A bag holds 3 red and 4 blue marbles. You draw 2 marbles without putting the first one back. What's the chance that at least one is red?

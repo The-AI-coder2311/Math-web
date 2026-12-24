@@ -17,6 +17,8 @@ Slide the kernel $(1, 0, -1)$ along the input $(1, 2, 3, 4)$:
 
 This kernel measures how the input changes from left to right, a simple edge detector. In 2D, a $3 \times 3$ kernel slides across an image the same way. The output is a **feature map** that shows where the pattern appears.
 
+![A 5 by 5 image with a 3 by 3 filter sliding over it, beside the feature map it produces.](/diagrams/ml/convolutional-networks)
+
 ## Output size
 
 Three settings control the output size:

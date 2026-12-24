@@ -64,6 +64,8 @@ So the time is $210 \div 70 = 3$ hours.
 
 **Check:** The car goes $40 \times 3 = 120$ miles, and the truck goes $30 \times 3 = 90$ miles. Those add up to 210.
 
+![A car and a truck moving toward each other on a road 210 miles long.](/diagrams/equations-word-problems/closing-the-gap)
+
 ## Example 4: Catching up
 
 Jon starts walking at 3 miles per hour. Two hours later, Mei starts on the same path at 5 miles per hour. How long after Mei starts does she catch him?

@@ -79,6 +79,8 @@ Neighboring pieces share a flip, so they depend on each other. That would ruin a
 
 **Check with a small case:** With 3 flips, the outcomes HHH, HHT, and THH have 2, 1, and 1 pairs, and the other 5 outcomes have none. The average is $\frac{4}{8} = \frac{1}{2}$, and the method gives $2 \times \frac{1}{4} = \frac{1}{2}$.
 
+![A row of coins with an arc joining each pair of neighbors.](/diagrams/advanced-counting/neighbor-pairs)
+
 ## Example 5: A contest-style question
 
 Three boys and three girls line up in a row at random. How many times, on average, does a boy stand next to a girl?

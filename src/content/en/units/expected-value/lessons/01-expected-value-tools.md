@@ -50,6 +50,8 @@ Subtract $\frac{5}{6}E$ from both sides to get $\frac{1}{6}E = 1$, so $E = 6$.
 
 **The rule:** The same steps with a success chance of $p$ give $E = 1 + (1 - p)E$, so $E = \frac{1}{p}$. Waiting for heads takes 2 flips on average, and waiting for a sum of 7 on two dice takes 6 rolls, since that chance is $\frac{6}{36} = \frac{1}{6}$.
 
+![Bars that shrink from left to right, showing the chance that the first success comes on each roll.](/diagrams/expected-value/waiting-time)
+
 ## Example 3: Collecting all the prizes
 
 A cereal box holds one of 3 toys, each equally likely. How many boxes do you expect to buy to get all 3?

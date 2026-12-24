@@ -48,6 +48,8 @@ Undo the doubling first: $30 \div 2 = 15$. Then undo adding 7: $15 - 7 = 8$. Che
 
 </details>
 
+![Boxes and arrows for the steps times 3 and minus 4, and below them the steps undone from 20 back to 8.](/diagrams/logic-patterns/undo-the-steps)
+
 ## Example 2: A fraction of what's left
 
 A bakery sells $\frac{1}{3}$ of its muffins in the morning, and then $\frac{1}{2}$ of the remaining muffins in the afternoon. It has 10 muffins left. How many did it start with?

@@ -59,6 +59,8 @@ You don't need to memorize these, because you can always work them out in a few 
 
 So only the last digit of the base matters. The last digit of $23^{50}$ is the same as that of $3^{50}$, which is 9.
 
+![The last digits of the powers of a number, arranged in a loop.](/diagrams/primes-remainders/last-digit-loop)
+
 ## Example 3: Last digit of a sum of powers
 
 What's the last digit of $2^{100} + 3^{100}$?

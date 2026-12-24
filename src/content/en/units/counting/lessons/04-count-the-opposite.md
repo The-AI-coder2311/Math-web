@@ -55,6 +55,8 @@ There are 900 three-digit numbers. The opposite is "all odd digits," and each di
 
 </details>
 
+![A bar for all 64 codes, split into 27 with no A and 37 with at least one A.](/diagrams/counting/total-minus-opposite)
+
 ## Example 3: Keeping people apart
 
 Four friends line up, but Ana and Ben refuse to stand next to each other. How many lineups are there?

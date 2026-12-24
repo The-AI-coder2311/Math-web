@@ -42,6 +42,8 @@ In triangle $ABC$, $AB = 5$, $AC = 8$ and $BC = 7$. Point $D$ is on $BC$ with $B
 
 So $7d^2 = 300$, and $d^2 = \frac{300}{7}$. An ugly answer is a reason to check your work, so test it: $d$ is about 6.5, which is between the outer sides 5 and 8. That's reasonable for a point on $BC$ that's closer to $C$.
 
+![A triangle with sides 5, 8 and 7, and a segment from A to a point D that slides along the side of length 7.](/diagrams/triangle-power-tools/slide-along-the-base)
+
 ## Example 2: The median shortcut
 
 A **median** goes to the midpoint, so $m = n = \frac{a}{2}$. Stewart's Theorem then becomes

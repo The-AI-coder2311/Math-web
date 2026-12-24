@@ -55,6 +55,8 @@ The contrapositive says, "If a number isn't even, it's not divisible by 10." Sin
 
 </details>
 
+![Four cards showing a circle, a square, a blue back and a red back, with the circle and the red card marked to flip.](/diagrams/logic-puzzles/four-cards)
+
 ## Example 2: One example can sink a claim
 
 Is this claim true? "If a number is prime, adding 2 to it gives another prime."

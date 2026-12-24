@@ -32,6 +32,8 @@ The total is $3 \times 10 = 30$. The third number is $30 - 8 - 9 = 13$.
 
 </details>
 
+![Bars for five test scores, with a line across them at the mean.](/diagrams/data-chance/level-the-bars)
+
 ## Example 2: Removing a number
 
 The mean of 6 scores is 80. The lowest score, 70, is dropped. What's the new mean?

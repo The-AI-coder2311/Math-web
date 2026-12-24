@@ -28,6 +28,8 @@ For differences, replace $B$ with $-B$, using $\sin(-B) = -\sin B$ and $\cos(-B)
 
 The cosine formula has a similar proof, and you can also get it from the sine formula using $\cos\theta = \sin(90° - \theta)$. In practice, what matters most is remembering the signs: sine of a sum keeps a plus sign, while cosine of a sum switches to a minus.
 
+![A right triangle with hypotenuse 1, above a bar split into cosine squared and sine squared.](/diagrams/trigonometry/squares-add-to-one)
+
 ## Example 1: A product that's half of a double angle
 
 Find $\sin 15°\cos 15°$.

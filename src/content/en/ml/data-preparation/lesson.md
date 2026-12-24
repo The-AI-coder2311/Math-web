@@ -46,6 +46,8 @@ A model needs numbers, so "red, green, blue" has to change. **Label encoding** w
 
 A common split is 70% training, 15% validation, and 15% test. A **stratified split** keeps each class's share the same in every part. That matters when one class is rare.
 
+![A bar of 1,000 examples split into training, validation and test sets.](/diagrams/ml/data-preparation)
+
 ## Worked example: catching a leak
 
 A hospital has 1,000 chest X-rays from 200 patients, about 5 per patient. A team shuffles all the X-rays and splits them 80/20. Their model scores brilliantly on the test set, then fails at a new hospital.

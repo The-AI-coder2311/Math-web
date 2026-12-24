@@ -48,6 +48,8 @@ Deshaz primero el duplicar: $30 \div 2 = 15$. Luego deshaz sumar 7: $15 - 7 = 8$
 
 </details>
 
+![Casillas y flechas para los pasos por 3 y menos 4, y debajo los pasos deshechos desde 20 hasta 8.](/diagrams/logic-patterns/undo-the-steps)
+
 ## Ejemplo 2: Una fracción de lo que queda
 
 Una panadería vende $\frac{1}{3}$ de sus panquecitos en la mañana, y luego $\frac{1}{2}$ de los que quedan en la tarde. Le quedan 10 panquecitos. ¿Con cuántos empezó?

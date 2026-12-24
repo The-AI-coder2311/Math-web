@@ -36,6 +36,8 @@ Pretend the pool holds 12 buckets. The first hose fills 3 buckets per hour, and 
 
 </details>
 
+![A fence of six boards, painted from the left by Mia and from the right by Jo.](/diagrams/equations-word-problems/six-boards)
+
 ## Example 2: One helps, then the other
 
 A printer can finish a job in 10 hours, and a faster printer can do it in 5 hours. The slower printer runs alone for 4 hours, and then the faster one joins it. How much longer does the job take?

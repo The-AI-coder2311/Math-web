@@ -37,6 +37,8 @@ Count as if order did matter: 8 options for the first topping and 7 for the seco
 
 $$\frac{8 \times 7}{2} = 28$$
 
+![Lettered points around a circle, with a line joining every pair.](/diagrams/counting/handshakes)
+
 ## Example 2: Picking a group of 3
 
 A coach picks 3 players out of 7 for a team. How many teams are possible?

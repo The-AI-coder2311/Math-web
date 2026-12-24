@@ -24,6 +24,8 @@ where $a$ is the activation function. With weights $(2, -1)$, bias $-1$, and inp
 - **Softmax** turns a list of scores into probabilities that add to 1. It's used for **multi-class** outputs, where exactly one class is right. The raw scores before softmax or sigmoid are the **logits**.
 - **Leaky ReLU** and **GELU** are smoother cousins of ReLU. GELU is common in transformers.
 
+![The graph of one ReLU neuron, which is flat at 0 and then bends into a sloped line.](/diagrams/ml/neural-networks)
+
 ## Why the activation matters
 
 Stack two layers with no activation: $y = 2(3x + 1) + 4$. Multiply it out and you get $y = 6x + 6$, still a line. However many linear layers you stack, the result is one linear function. The activation is what lets a network bend.

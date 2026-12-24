@@ -60,6 +60,8 @@ The smallest total is $10 + 0 = 10$, at $x = 5$. The best meeting place is the *
 
 With four friends, there are two middle points, and anywhere between them works equally well.
 
+![A road with friends at miles 2, 5 and 12, and a line from each friend to the meeting spot.](/diagrams/functions-floors/meeting-spot)
+
 ## Example 4: A shape made of bars
 
 What is the area enclosed by the graph of $|x| + |y| = 4$?

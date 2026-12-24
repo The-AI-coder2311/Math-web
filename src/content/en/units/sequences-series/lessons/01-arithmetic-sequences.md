@@ -45,6 +45,8 @@ Each step subtracts 3, and there are 24 steps. So the term is $100 - 24 \times 3
 
 </details>
 
+![Bars for the terms of a sequence, each built from the first term and a number of equal steps.](/diagrams/sequences-series/equal-steps)
+
 ## Example 2: How many terms are there?
 
 How many numbers are in the list 12, 17, 22, ..., 97?

@@ -55,6 +55,8 @@ There are 90 healthy patients, and 86 were cleared, so it's $\frac{86}{90} = \fr
 
 Most classifiers output a probability, and you choose the **decision threshold** that counts as "yes." Raise it from 0.5 to 0.9 and the model flags fewer cases. The ones it flags are more likely real, so precision goes up, but it misses more, so recall goes down. Lowering the threshold does the reverse.
 
+![Twelve emails placed by score from 0 to 1, with a threshold line dividing flagged from not flagged.](/diagrams/ml/evaluation-metrics)
+
 ## ROC curves and AUC
 
 The **ROC curve** plots the true positive rate (recall) against the false positive rate ($1 -$ specificity) at every possible threshold. The **area under the curve (AUC)** sums it up in one number:

@@ -48,6 +48,8 @@ $4 \times 3 - 1 = 11$.
 
 </details>
 
+![Five data points and a line, with the gap between each point and the line drawn in red.](/diagrams/ml/what-is-ml)
+
 ## Always compare to a baseline
 
 Before celebrating a model, ask what a trivial model would score. If 90% of emails are not spam, a "model" that always answers "not spam" is right 90% of the time. A spam filter with 91% accuracy is barely better than doing nothing. This trivial model is called a **baseline**, and a useful model has to beat it.

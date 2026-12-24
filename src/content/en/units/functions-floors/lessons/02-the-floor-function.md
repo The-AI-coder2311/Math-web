@@ -24,6 +24,8 @@ The floor is $-6$. The fractional part is $-5.1 - (-6) = 0.9$.
 
 </details>
 
+![The graph of the floor function, a staircase whose steps include their left ends only.](/diagrams/functions-floors/staircase)
+
 ## Example 1: Counting multiples
 
 How many multiples of 8 are there from 1 to 150?

@@ -32,6 +32,8 @@ Let $f(x) = x^2 - 1$ and $g(x) = x + 4$. Find $f(g(2))$ and $g(f(2))$.
 
 The two answers are very different. Order matters, in the same way that putting on socks and then shoes isn't the same as shoes and then socks.
 
+![The same input sent through two function machines in both orders, with the result of each step shown.](/diagrams/functions-floors/two-machines)
+
 ## Example 2: Running a machine backward
 
 If $f(x) = \frac{x + 5}{3}$ and $f(a) = 6$, what is $a$?

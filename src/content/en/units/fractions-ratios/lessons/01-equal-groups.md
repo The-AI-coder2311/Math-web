@@ -32,6 +32,8 @@ Make 6 equal groups: $42 \div 6 = 7$. Then take 5 of them: $5 \times 7 = 35$.
 
 </details>
 
+![Forty-five marbles split into five equal groups of nine, with some of the groups highlighted.](/diagrams/fractions-ratios/equal-groups)
+
 ## Example 2: Comparing fractions
 
 Which is bigger, $\frac{3}{4}$ or $\frac{5}{7}$? When the pieces are different sizes, we can't compare them directly. So cut both fractions into pieces of the same size. We need a number that 4 and 7 both divide into, and 28 works.

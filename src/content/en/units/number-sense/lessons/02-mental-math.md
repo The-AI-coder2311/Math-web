@@ -65,6 +65,8 @@ Compute $1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 + 9 + 10$.
 
 The same pairing works for subtraction patterns. What is $100 - 98 + 96 - 94 + 92 - 90$? Group it as $(100 - 98) + (96 - 94) + (92 - 90)$. Each group is 2, and there are 3 groups, so the answer is $3 \times 2 = 6$.
 
+![The numbers 1 to 10 in a row, with arcs joining 1 to 10, 2 to 9, and so on to 5 and 6.](/diagrams/number-sense/pairs-to-eleven)
+
 ## Example 5: A contest-style question
 
 What is $\frac{2 \times 4 \times 6 \times 8}{1 \times 2 \times 3 \times 4}$?

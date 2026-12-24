@@ -40,6 +40,8 @@ With 21 stones, take 1, leaving 20, which is a multiple of 4. From then on, what
 
 So you'd go **first**. And if you ever start at a multiple of 4, you'd rather go second.
 
+![The numbers 0 to 21 marked W or L, with every multiple of 4 marked L.](/diagrams/pigeonholes-invariants/stones-game)
+
 ## Example 3: Different moves mean a new table
 
 Now you can remove 1, 2, or 4 stones. Who wins with 20 stones?

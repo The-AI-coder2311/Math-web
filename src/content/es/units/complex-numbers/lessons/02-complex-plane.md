@@ -60,6 +60,8 @@ $|1 + i| = \sqrt{2}$, así que $|1 + i|^6 = (\sqrt{2})^6 = 8$.
 
 Esto también explica el ciclo $i, -1, -i, 1$: cuatro cuartos de vuelta forman una vuelta completa.
 
+![El punto 3 + i en el plano complejo, que da un cuarto de vuelta con cada multiplicación por i.](/diagrams/complex-numbers/turn-by-i)
+
 ## Ejemplo 3: Una potencia grande
 
 Encuentra $(1 + i)^{10}$.

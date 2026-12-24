@@ -1,3 +1,4 @@
+import { withDiagrams } from './diagrams.mjs';
 import { getCollection } from 'astro:content';
 import { analytics, analyticsOn, site } from '../site.config';
 import { t } from '../i18n/config';
@@ -37,7 +38,7 @@ export async function getLessons(lang: Locale, unit: string) {
   const entries = (await getCollection('lessons')).filter((entry) => entry.id.startsWith(prefix));
   return entries
     .sort((a, b) => a.id.localeCompare(b.id))
-    .map((entry) => ({ ...entry.data, slug: lastPart(entry.id), html: entry.rendered?.html ?? '' }));
+    .map((entry) => ({ ...entry.data, slug: lastPart(entry.id), html: withDiagrams(entry.rendered?.html ?? '', lang) }));
 }
 
 /** Every level in order, with its units. A unit is available once it has lessons (or, for a review, problems). */

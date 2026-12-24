@@ -1,3 +1,4 @@
+import { withDiagrams } from './diagrams.mjs';
 import { getCollection } from 'astro:content';
 import { renderInline, renderMarkdown } from './markdown';
 import type { Locale } from '../i18n/config';
@@ -33,7 +34,7 @@ export async function getMlLevels(lang: Locale) {
         level: index + 1,
         levelTitle: level.title,
         available: Boolean(lesson),
-        lesson: lesson && { ...lesson.data, html: lesson.rendered?.html ?? '' },
+        lesson: lesson && { ...lesson.data, html: withDiagrams(lesson.rendered?.html ?? '', lang) },
         slugs,
       };
     }),

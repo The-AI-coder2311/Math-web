@@ -54,6 +54,8 @@ The reference angle is $60°$, and cosine is negative in the second quadrant, so
 
 </details>
 
+![A circle of radius 1 with a rotating radius, and the cosine and sine drawn as lengths.](/diagrams/trigonometry/unit-circle)
+
 ## Example 2: All four quadrants
 
 Find $\sin 225°$ and $\cos 300°$.

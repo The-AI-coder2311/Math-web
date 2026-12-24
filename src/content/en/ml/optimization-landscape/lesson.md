@@ -42,6 +42,8 @@ The curvatures are 2 along $x$ and 50 along $y$, so the condition number is $\fr
 
 </details>
 
+![Oval contour lines around a minimum, with a path of gradient descent steps.](/diagrams/ml/optimization-landscape)
+
 ## Saddle points and plateaus
 
 At a **saddle point**, the gradient is zero but the surface curves up in some directions and down in others. The classic example is $f(x, y) = x^2 - y^2$ at the origin: it curves up along $x$ and down along $y$. A tiny step along $y$ lowers the loss, since $f(0, 0.1) = -0.01$.

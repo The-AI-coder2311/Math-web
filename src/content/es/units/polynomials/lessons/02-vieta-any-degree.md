@@ -78,6 +78,8 @@ El largo, el ancho y la altura de una caja son las tres raíces de $x^3 - 9x^2 +
 
 Nada de esto necesitó las aristas, que resultan ser 2, 3 y 4. Un problema de concurso podría esconder el polinomio dentro de un problema verbal como este, así que fíjate en tres incógnitas que aparecen solo a través de su suma, sus productos por parejas y su producto.
 
+![Una caja rectangular con aristas de longitud 2, 3 y 4.](/diagrams/polynomials/root-box)
+
 <section data-box="deeper">
 
 ## Para ir más a fondo

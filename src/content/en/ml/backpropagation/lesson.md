@@ -38,6 +38,8 @@ $2^{10} = 1024$. That's an exploding gradient.
 
 </details>
 
+![Bars showing the size of the gradient after passing back through each of 8 layers.](/diagrams/ml/backpropagation)
+
 ## Fix 1: careful initialization
 
 If weights start too large, signals and gradients explode. If they start too small, they vanish. **He initialization**, designed for ReLU networks, draws each weight with variance $\frac{2}{n}$, where $n$ is the number of inputs to the neuron. That keeps the size of the signal roughly steady from layer to layer. **Xavier initialization** plays the same role for tanh and sigmoid.

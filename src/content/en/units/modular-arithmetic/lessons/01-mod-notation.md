@@ -30,6 +30,8 @@ Here's why it works for multiplication. Say $a = b + 5m$ and $c = d + 5n$. Multi
 
 **Test:** Mod 5, $17 \equiv 2$ and $13 \equiv 3$. Then $17 \times 13 = 221$, which has a remainder of 1. And $2 \times 3 = 6$, which also has a remainder of 1. It works.
 
+![A clock face numbered 0 to 11 with one hand.](/diagrams/modular-arithmetic/clock-of-twelve)
+
 ## Example 1: Shrinking a big product
 
 What's the remainder when $1003 \times 2006$ is divided by 10?

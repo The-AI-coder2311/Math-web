@@ -28,6 +28,8 @@ Para restas, cambia $B$ por $-B$, usando $\sin(-B) = -\sin B$ y $\cos(-B) = \cos
 
 La fórmula del coseno tiene una prueba parecida, y también se puede sacar de la del seno usando $\cos\theta = \sin(90° - \theta)$. En la práctica, lo más importante es recordar los signos: el seno de una suma conserva el signo más, mientras que el coseno de una suma cambia a menos.
 
+![Un triángulo rectángulo con hipotenusa 1, encima de una barra dividida en coseno al cuadrado y seno al cuadrado.](/diagrams/trigonometry/squares-add-to-one)
+
 ## Ejemplo 1: Un producto que es la mitad de un ángulo doble
 
 Encuentra $\sin 15°\cos 15°$.

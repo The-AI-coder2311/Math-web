@@ -39,6 +39,8 @@ $103 = 4 \times 25 + 3$, so $i^{103} = i^3 = -i$.
 
 </details>
 
+![The numbers 1, i, negative 1 and negative i on a circle, with arrows showing that each multiplication by i moves one place.](/diagrams/complex-numbers/powers-of-i)
+
 ## Example 2: Multiplying
 
 Find $(3 + 2i)(1 - 4i)$.

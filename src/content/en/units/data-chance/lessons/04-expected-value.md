@@ -46,6 +46,8 @@ You pay \$2 to roll a die. If you roll a 6, you win some prize, and otherwise yo
 
 A prize of \$12 makes the game fair.
 
+![The six faces of a die with the prize for each face written underneath.](/diagrams/data-chance/fair-game)
+
 ## Example 3: Expected value of a roll
 
 What's the expected value of a single die roll?

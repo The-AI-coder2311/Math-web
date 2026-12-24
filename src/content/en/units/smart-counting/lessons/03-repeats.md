@@ -45,6 +45,8 @@ BANANA has 6 letters, with 3 As and 2 Ns. So $\frac{6!}{3! \times 2!} = \frac{72
 
 </details>
 
+![The letters of LEVEL, with a line joining the two Ls and a line joining the two Es.](/diagrams/smart-counting/repeated-letters)
+
 ## Example 2: Mississippi
 
 MISSISSIPPI has 11 letters: 1 M, 4 Is, 4 Ss, and 2 Ps.

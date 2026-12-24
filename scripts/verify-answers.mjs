@@ -10,6 +10,7 @@
 // REQUIRE_FULL_STANDARD to false while drafting. Add --standards to list every gap.
 //
 // To check a different folder (such as a test copy): node scripts/verify-answers.mjs <folder>
+import { checkDiagrams } from './diagram-check.mjs';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { parse } from 'yaml';
@@ -703,12 +704,22 @@ if (existsSync(videoFile)) {
   }
 }
 
+// ---- Lesson diagrams: each one draws at every slider position, and each one a lesson asks for exists ----
+const diagrams = await checkDiagrams();
+errors.push(...diagrams.errors);
+for (const file of walk(root).filter((name) => name.endsWith('.md'))) {
+  for (const [, alt, id] of readFileSync(file, 'utf8').matchAll(/!\[([^\]]*)\]\(\/diagrams\/([^)\s]*)\)/g)) {
+    if (!diagrams.ids.has(id)) errors.push(`${relative('.', file)}: no diagram called ${id} in src/diagrams/`);
+    if (alt.length < 30) errors.push(`${relative('.', file)}: diagram ${id} needs a longer description between the brackets`);
+  }
+}
+
 warnings.forEach((warning) => console.warn(`WARNING  ${warning}`));
 if (listGaps) gaps.forEach((gap) => console.log(`GAP      ${gap}`));
 errors.forEach((error) => console.error(`ERROR    ${error}`));
 console.log(
   `\nAnswer check: ${counts.checked} answers confirmed by code, ${counts.unchecked} without verify code, ` +
-    `${counts.arithmetic} formulas checked, ${errors.length} errors, ` +
+    `${counts.arithmetic} formulas checked, ${diagrams.ids.size} diagrams drawn, ${errors.length} errors, ` +
     `${gaps.length} gaps in units still being upgraded.`,
 );
 if (errors.length) process.exit(1);

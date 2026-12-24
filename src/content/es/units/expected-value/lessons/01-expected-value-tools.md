@@ -50,6 +50,8 @@ Resta $\frac{5}{6}E$ de ambos lados para obtener $\frac{1}{6}E = 1$, así que $E
 
 **La regla:** Los mismos pasos con probabilidad de éxito $p$ dan $E = 1 + (1 - p)E$, así que $E = \frac{1}{p}$. Esperar una cara en una moneda toma 2 lanzamientos en promedio, y esperar una suma de 7 con dos dados toma 6 tiradas, porque esa probabilidad es $\frac{6}{36} = \frac{1}{6}$.
 
+![Barras que se encogen de izquierda a derecha y muestran la probabilidad de que el primer éxito llegue en cada tirada.](/diagrams/expected-value/waiting-time)
+
 ## Ejemplo 3: Juntar todos los premios
 
 Cada caja de cereal trae uno de 3 juguetes, todos igual de probables. ¿Cuántas cajas esperas comprar para tener los 3?

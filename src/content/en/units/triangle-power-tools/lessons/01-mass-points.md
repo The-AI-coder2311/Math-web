@@ -34,6 +34,8 @@ $BD : DC = 2 : 5$, so put 5 at $B$ and 2 at $C$. Check: $5 \times 4 = 20$ and $2
 
 </details>
 
+![A segment from B to C with a mass at each end, balanced at the point D.](/diagrams/triangle-power-tools/seesaw)
+
 ## Example 2: Two segments crossing
 
 In triangle $ABC$, $D$ is on $BC$ with $BD : DC = 2 : 3$, and $E$ is on $AC$ with $AE : EC = 1 : 2$. Segments $AD$ and $BE$ cross at $P$. Find $AP : PD$ and $BP : PE$.

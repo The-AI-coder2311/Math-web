@@ -57,6 +57,8 @@ How many zeros does $100!$ end with?
 
 **Total:** $20 + 4 = 24$. The answer of 20 misses the second 5s in 25, 50, 75, and 100.
 
+![Rows of dots counting the multiples of 5, 25 and 125 up to n.](/diagrams/primes-remainders/counting-fives)
+
 ## Example 3: Any prime works
 
 How many times does 3 divide $30!$? In other words, what's the largest power of 3 that divides it?

@@ -28,6 +28,8 @@ So making the margin wide means making $|w|$ small. Training an SVM is a search 
 
 Most training points sit far from the road and don't affect it at all. Delete them, retrain, and the boundary stays exactly where it was. Only the points on the edge of the road, the **support vectors**, hold it in place. That makes SVMs somewhat robust: moving a far-away point changes nothing.
 
+![Blue points on the left and red points on the right, with a boundary and a shaded road between them.](/diagrams/ml/svm-kernels)
+
 ## Soft margins and the hinge loss
 
 Real data overlaps, so a perfect road usually doesn't exist. A **soft-margin** SVM allows some points inside the road or even on the wrong side, and charges a penalty for each one using the **hinge loss**:

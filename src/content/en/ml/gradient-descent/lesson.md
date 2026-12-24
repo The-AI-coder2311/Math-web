@@ -26,6 +26,8 @@ Try $L(w) = w^2$, with gradient $2w$ and learning rate 1.5. Each update gives $w
 
 A **learning-rate schedule** changes the rate during training. A common pattern starts small (warmup), stays high, then decays so the final steps are careful.
 
+![A bowl-shaped loss curve with eight gradient descent steps marked on it.](/diagrams/ml/gradient-descent)
+
 ## Batches, iterations, and epochs
 
 Computing the gradient over a whole dataset of millions of examples for every step is slow. Instead:

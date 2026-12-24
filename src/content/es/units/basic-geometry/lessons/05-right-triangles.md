@@ -40,6 +40,8 @@ $5^2 + 12^2 = 25 + 144 = 169$, y $13 \times 13 = 169$. Así que la hipotenusa mi
 
 </details>
 
+![Un triángulo rectángulo con sus dos catetos y su hipotenusa marcados.](/diagrams/basic-geometry/right-triangle)
+
 ## Ejemplo 2: Encontrar un cateto
 
 Una escalera de 10 pies está recargada en una pared, con su base a 6 pies de la pared. ¿Hasta qué altura llega?

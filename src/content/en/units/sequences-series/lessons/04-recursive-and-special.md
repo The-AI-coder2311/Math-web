@@ -50,6 +50,8 @@ $$3, \ 5, \ 2, \ -3, \ -5, \ -2, \ 3, \ 5, \ \ldots$$
 
 **Bonus:** One full cycle adds up to $3 + 5 + 2 - 3 - 5 - 2 = 0$. So the sum of the first 100 terms is only the sum of 4 extra terms: $3 + 5 + 2 - 3 = 7$.
 
+![The numbers 3, 5, 2, negative 3, negative 5 and negative 2 arranged in a loop.](/diagrams/sequences-series/six-term-loop)
+
 ## Example 3: Differences that grow
 
 Look at the list 2, 5, 10, 17, 26, ... What's the 20th term?

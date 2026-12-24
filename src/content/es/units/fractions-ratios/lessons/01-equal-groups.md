@@ -32,6 +32,8 @@ Forma 6 grupos iguales: $42 \div 6 = 7$. Luego toma 5 de ellos: $5 \times 7 = 35
 
 </details>
 
+![Cuarenta y cinco canicas divididas en cinco grupos iguales de nueve, con algunos grupos resaltados.](/diagrams/fractions-ratios/equal-groups)
+
 ## Ejemplo 2: Comparar fracciones
 
 ¿Qué es mayor, $\frac{3}{4}$ o $\frac{5}{7}$? Cuando los pedazos son de tamaños diferentes, no podemos compararlos directamente. Así que cortamos las dos fracciones en pedazos del mismo tamaño. Necesitamos un número que se pueda dividir entre 4 y entre 7, y 28 funciona.

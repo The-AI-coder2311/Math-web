@@ -37,6 +37,8 @@ Cuenta como si el orden importara: 8 opciones para el primer ingrediente y 7 par
 
 $$\frac{8 \times 7}{2} = 28$$
 
+![Puntos con letras alrededor de un círculo, con una línea que une cada pareja.](/diagrams/counting/handshakes)
+
 ## Ejemplo 2: Elegir un grupo de 3
 
 Un entrenador elige 3 jugadores de entre 7 para un equipo. ¿Cuántos equipos son posibles?

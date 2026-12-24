@@ -38,6 +38,8 @@ $3^2 = 9 \equiv 1 \pmod{8}$. Since 100 is even, $3^{100} = (3^2)^{50} \equiv 1$.
 
 Notice how little work that was. We only ever handled the small numbers 2, 4, and 1, even though the original number has hundreds of digits.
 
+![The remainders 1, 2 and 4 in a triangle, with arrows showing that multiplying by 2 goes around it.](/diagrams/modular-arithmetic/powers-of-two-mod-seven)
+
 ## Example 2: Replacing the base
 
 What's the remainder when $13^{51}$ is divided by 7?

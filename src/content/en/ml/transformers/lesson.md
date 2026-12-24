@@ -28,6 +28,8 @@ All at once, in matrix form:
 
 $$\text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d}}\right) V$$
 
+![Five words in two rows, with lines whose thickness shows how much one word attends to each of the others.](/diagrams/ml/transformers)
+
 ## Worked example
 
 A token's query is $(1, 2)$. Two tokens have keys $(3, 1)$ and $(1, 0)$, and the key length is $d = 2$. Their scores are $3 + 2 = 5$ and $1 + 0 = 1$. To keep the numbers simple, suppose that after scaling and softmax the weights come out as $\frac{3}{4}$ and $\frac{1}{4}$. If the values are 8 and 4, the output is

@@ -43,6 +43,8 @@ Los múltiplos de 4 del 1 al 10 son 4 y 8. Son 2 resultados de 10, así que la p
 
 </details>
 
+![Las seis caras de un dado, con las caras que quieres resaltadas.](/diagrams/intro-probability/one-die)
+
 ## Ejemplo 2: Una bolsa con cantidades diferentes
 
 Un frasco tiene 5 dulces rojos, 3 verdes y 2 amarillos. Sacas uno sin ver. ¿Cuál es la probabilidad de que sea verde?

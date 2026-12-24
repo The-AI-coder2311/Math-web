@@ -26,6 +26,8 @@ The height isn't always a side of the triangle. It's the straight-up distance fr
 
 The area of this triangle is still $\frac{1}{2} \times 6 \times 4 = 12$. Any side can act as the base, as long as you use the height that goes with it. This leads to a neat fact: triangles with the same base and the same height have the **same area**, no matter how much they lean.
 
+![A triangle in a 12 by 6 rectangle, with a top corner that slides along the upper side.](/diagrams/basic-geometry/slide-the-top)
+
 ## Example 1: Using the right numbers
 
 A triangle has sides of 5 and 8, and a height of 3 drawn to the side of length 8. What's its area?

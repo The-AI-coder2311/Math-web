@@ -45,6 +45,8 @@ Here's a neat fact: **GCF × LCM = the product of the two numbers.** For 24 and 
 
 **How to use it:** Two numbers have a product of 180 and a GCF of 6. What's their LCM? It's $180 \div 6 = 30$.
 
+![Hops of two sizes along a number line, one above and one below, meeting at the least common multiple.](/diagrams/primes-remainders/two-hoppers)
+
 ## Example 3: Using remainders
 
 What's the smallest whole number greater than 1 that leaves a remainder of 1 when divided by 2, 3, 4, or 5?

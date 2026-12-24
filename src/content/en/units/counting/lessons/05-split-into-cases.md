@@ -78,6 +78,8 @@ $$1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 + 9 = 45$$
 
 **Is there a check?** Yes. Numbers that end in 0, like 30 or 70, always have a larger tens digit, and there are 9 of them. Now take the numbers with no zeros and two different digits. They come in swapped pairs, like 34 and 43, and there are $9 \times 8 = 72$ of them. Exactly one number in each pair has the larger tens digit, so that's half of 72, or 36. And $9 + 36 = 45$. It matches.
 
+![All the two-digit numbers in a grid, with the ones whose tens digit is greater than their ones digit forming a staircase.](/diagrams/counting/tens-beat-ones)
+
 <section data-box="deeper">
 
 ## Going deeper

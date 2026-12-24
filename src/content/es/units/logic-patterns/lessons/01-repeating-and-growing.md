@@ -70,6 +70,8 @@ $$3 + 24 \times 2 = 51$$
 
 Saber **por qué** funciona el patrón significa que puedes confiar en él para 25 triángulos, sin construirlos.
 
+![Una fila de triángulos hechos con palillos, donde el primer palillo tiene otro color.](/diagrams/logic-patterns/toothpicks)
+
 ## Ejemplo 5: Una pregunta estilo concurso
 
 Los dígitos 1, 4, 2, 8, 5, 7 se repiten para siempre y forman el decimal 0.142857142857... ¿Cuál es la suma de los primeros 100 dígitos después del punto decimal?

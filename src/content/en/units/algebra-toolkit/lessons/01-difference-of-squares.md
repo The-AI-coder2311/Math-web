@@ -28,6 +28,8 @@ Test it with small numbers: $5^2 - 3^2 = 25 - 9 = 16$, and $(5 + 3)(5 - 3) = 8 \
 
 Don't worry if the algebra feels new, since it gets a lot easier with practice. This pattern works for any numbers at all, including fractions and letters, since the reasoning never used specific values.
 
+![A square with a small corner cut out, rearranged into a rectangle that is a + b wide and a minus b tall.](/diagrams/algebra-toolkit/cut-and-slide)
+
 ## Example 1: A quick calculation
 
 Back to the opening problem. We have the shape $a^2 - b^2$, with $a = 63$ and $b = 37$.

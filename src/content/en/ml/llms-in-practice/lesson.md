@@ -28,6 +28,8 @@ The model reads an enormous amount of text and learns to predict each next token
 
 **Worked example.** Two tokens have weights $e^{z} = 4$ and $1$, so at $T = 1$ the first has probability $\frac{4}{5}$. At $T = 2$, each weight becomes its square root, which gives 2 and 1. The first token's probability drops to $\frac{2}{3}$.
 
+![Bars for the probability of four possible next words.](/diagrams/ml/llms-in-practice)
+
 ## Hallucination and retrieval
 
 LLMs sometimes state false things confidently. This is called **hallucination**. **Retrieval-augmented generation (RAG)** reduces it: search a collection of trusted documents for passages related to the question, often with a **vector database** that compares embeddings, and put those passages into the prompt so the model can answer from them.

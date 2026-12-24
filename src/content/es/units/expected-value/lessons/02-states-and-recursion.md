@@ -28,6 +28,8 @@ $$b = 1 + \frac{1}{2} \times 0 + \frac{1}{2}a$$
 
 Dos caras seguidas toman 6 lanzamientos en promedio, no 4.
 
+![Tres casillas, inicio, una cara y dos caras, unidas por flechas para las caras, con flechas de regreso al inicio para las cruces.](/diagrams/expected-value/two-heads-states)
+
 ## Ejemplo 2: Por turnos
 
 Ana y Ben se turnan para lanzar una moneda, empezando Ana. Gana quien saque cara primero. ¿Cuál es la probabilidad de que gane Ana?

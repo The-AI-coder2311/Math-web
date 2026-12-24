@@ -62,6 +62,8 @@ $$\frac{h}{12} + \frac{h}{4} = 1$$
 
 That means $\frac{4h}{12} = 1$, so $h = 3$. The $d$ canceled out, which is why the distance doesn't matter! For poles of height $a$ and $b$, the height is $\frac{ab}{a + b}$.
 
+![Two poles with a wire from the top of each to the bottom of the other, and the height where the wires cross.](/diagrams/similar-shapes-circles/crossing-wires)
+
 ## Example 4: Using area
 
 Two similar triangles have areas of 16 and 49. The smaller one has a perimeter of 20. What's the perimeter of the larger one?

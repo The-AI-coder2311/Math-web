@@ -56,6 +56,8 @@ That's the Pythagorean Theorem again, with the radius as the hypotenuse.
 
 **Is a point on it?** Test $(6, 3)$: $3^2 + 4^2 = 25$. Yes, it's on the circle.
 
+![A point joined to the center of a circle of radius 5, with the right triangle that gives its distance.](/diagrams/coordinate-geometry/distance-from-the-center)
+
 ## Example 4: Finding a missing coordinate
 
 The point $(7, k)$ lies on a circle with center $(1, 2)$ and a radius of 10, and $k$ is greater than 2. What's $k$?

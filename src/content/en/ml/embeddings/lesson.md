@@ -28,6 +28,8 @@ and if "queen" sits near $(3, 7)$, the analogy works. Real embeddings show this 
 
 Embeddings are compared with **cosine similarity**, the dot product divided by both lengths, which looks only at direction. $(1, 2)$ and $(2, 4)$ have cosine similarity 1, since they point the same way, even though one is twice as long. **Vector search** finds the stored embeddings most similar to a query. With millions of items, exact search is slow, so systems use **approximate nearest-neighbor** methods that are nearly as accurate and far faster.
 
+![Two arrows from the same point with an angle between them, above a scale from negative 1 to 1.](/diagrams/ml/embeddings)
+
 ## Contrastive learning
 
 Modern representation learning often uses a **contrastive** objective: pull matching pairs together and push non-matching pairs apart.

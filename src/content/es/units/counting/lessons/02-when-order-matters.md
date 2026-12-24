@@ -40,6 +40,8 @@ Así que $n!$ cuenta las formas de poner en orden $n$ cosas diferentes.
 
 Volvamos a los 5 amigos. Hay $5! = 120$ filas. A 10 segundos por foto, son $120 \times 10 = 1200$ segundos, que son 20 minutos. ¿Adivinaste tanto? Los factoriales crecen muy rápido. Con 10 amigos habría 3,628,800 filas, y tomar las fotos tardaría más de un año.
 
+![Una fila de casillas que muestra cuántas personas quedan para elegir en cada lugar de la fila.](/diagrams/counting/shrinking-options)
+
 ## Ejemplo 2: Llenar solo algunos lugares
 
 Un club tiene 8 miembros. Necesita un presidente, un vicepresidente y un tesorero, y nadie puede tener dos puestos. ¿De cuántas formas puede llenar los puestos?

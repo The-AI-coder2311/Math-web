@@ -43,6 +43,8 @@ The multiples of 4 from 1 to 10 are 4 and 8. That's 2 outcomes out of 10, so the
 
 </details>
 
+![The six faces of a die, with the faces you want highlighted.](/diagrams/intro-probability/one-die)
+
 ## Example 2: A bag with different amounts
 
 A jar has 5 red, 3 green, and 2 yellow candies. You pick one without looking. What's the probability that it's green?

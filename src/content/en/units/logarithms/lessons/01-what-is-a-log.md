@@ -58,6 +58,8 @@ Between which two whole numbers is $\log_2 100$?
 
 This kind of estimate is often all a contest needs, especially when the answer choices are far apart. Since 100 is closer to 128 than to 64, you can even guess the log is closer to 7, and it is: about 6.64.
 
+![A ruler marked 1, 2, 4, 8 and so on up to 128, equally spaced, with the exponents 0 to 7 underneath.](/diagrams/logarithms/doubling-ruler)
+
 ## Example 4: How many digits?
 
 The number $2^{100}$ is huge. How many digits does it have? Use $\log 2 \approx 0.30103$.

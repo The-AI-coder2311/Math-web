@@ -40,6 +40,8 @@ There are 40 terms, so the sum is $\frac{40 \times 41}{2} = 820$.
 
 </details>
 
+![Two matching staircases of squares that fit together into a rectangle.](/diagrams/sequences-series/two-staircases)
+
 ## Example 2: A list that doesn't start at 1
 
 What is $4 + 7 + 10 + \cdots + 61$?

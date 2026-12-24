@@ -42,6 +42,8 @@ We found 11 above. What's the next number that works?
 
 And no number between them works. So the answers are spaced by exactly the LCM, as long as the moduli share no factors. This is the core of a famous result called the **Chinese Remainder Theorem**, first described in a Chinese math book many centuries ago. It says that when the moduli share no factors, there's exactly one answer in each stretch of length equal to their product.
 
+![The numbers 1 to 36 in rows of 12, with the numbers that meet both conditions lined up in one column.](/diagrams/modular-arithmetic/columns-of-twelve)
+
 ## Example 3: The students in rows
 
 Now for the opening problem. Remainders of 1 when divided by 3, 2 when divided by 5, and 3 when divided by 7, with fewer than 100 students.

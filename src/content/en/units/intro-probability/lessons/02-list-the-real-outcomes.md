@@ -50,6 +50,8 @@ The table has three 4s, so the probability is $\frac{3}{36}$, or $\frac{1}{12}$.
 
 </details>
 
+![A 6 by 6 table of the totals of two dice, with one total highlighted along a diagonal.](/diagrams/intro-probability/two-dice)
+
 ## Example 2: Doubles and differences
 
 What's the probability that two dice show the same number?

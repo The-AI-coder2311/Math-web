@@ -55,6 +55,8 @@ Hay 900 números de tres dígitos. Lo contrario es "todos los dígitos impares",
 
 </details>
 
+![Una barra para los 64 códigos, dividida en 27 sin A y 37 con al menos una A.](/diagrams/counting/total-minus-opposite)
+
 ## Ejemplo 3: Mantener separadas a dos personas
 
 Cuatro amigos se forman en fila, pero Ana y Ben no quieren estar uno al lado del otro. ¿Cuántas filas hay?

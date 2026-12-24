@@ -26,6 +26,8 @@ Multiplica por 4 para quitar fracciones: $x^2 - 10x + 12$.
 
 **El atajo:** multiplicar las raíces por $k$ multiplica los coeficientes por $1, k, k^2, k^3, \dots$ desde el término principal hacia abajo.
 
+![Dos rectas numéricas que muestran las raíces r y s, y adónde se mueven cuando se multiplican.](/diagrams/polynomials/stretch-the-roots)
+
 ## Ejemplo 2: Voltear las raíces
 
 Encuentra un polinomio cuyas raíces sean los recíprocos de las raíces de $2x^3 - 3x^2 + 5x - 7$.

@@ -41,6 +41,8 @@ Add 1 to get $(x + 1)(y + 1) = 15$. Both factors must be at least 2, so the only
 
 </details>
 
+![An x by y rectangle with a strip added on two sides and one unit square completing the corner.](/diagrams/algebra-toolkit/add-one-rectangle)
+
 ## Example 2: A version with other numbers
 
 Find positive whole numbers with $xy + 2x + 3y = 14$.

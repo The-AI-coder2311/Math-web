@@ -27,6 +27,8 @@ So there are $3 \times 2 = 6$ factors. Here's a table of all of them:
 
 Those are exactly the 6 factors of 12. Why is it 1 more than the exponent? Because using **zero** copies is also an option.
 
+![A table of factors, with powers of 2 across the top and powers of 3 down the side.](/diagrams/primes-remainders/divisor-grid)
+
 ## Example 1: The opening question
 
 How many factors does 720 have?

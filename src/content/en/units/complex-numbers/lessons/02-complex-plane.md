@@ -60,6 +60,8 @@ What happens to a point when you multiply it by $i$?
 
 This also explains the cycle $i, -1, -i, 1$: four quarter turns make a full turn.
 
+![The point 3 + i on the complex plane, turning a quarter turn for each multiplication by i.](/diagrams/complex-numbers/turn-by-i)
+
 ## Example 3: A big power
 
 Find $(1 + i)^{10}$.

@@ -18,6 +18,8 @@ $$1^2 + 1^2 + 1^2 + 1^2 = 4$$
 
 K-means can get stuck in a poor arrangement depending on where the centers start. **K-means++** picks starting centers spread far apart, which helps a lot, and running k-means several times and keeping the lowest inertia helps more.
 
+![Fourteen points in three colors, each joined to the square center of its cluster.](/diagrams/ml/unsupervised-learning)
+
 ## Gaussian mixture models
 
 K-means makes **hard** assignments: each point belongs to exactly one cluster. A **Gaussian mixture model (GMM)** imagines the data as coming from several bell-shaped clouds, each with its own center, spread, and orientation, and makes **soft** assignments: a point might be 75% cluster A and 25% cluster B. It's trained with the **expectation-maximization (EM)** algorithm, which alternates between estimating each point's membership shares and updating each cloud from those shares, much like k-means with probabilities.

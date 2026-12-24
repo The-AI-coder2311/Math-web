@@ -16,6 +16,8 @@ The key is that **all radii are equal**. Draw a line from $C$ through the center
 
 The outside-angle fact from [Level 2](/pathway/triangles/01-angle-chasing/) says that the outside angle at $O$ equals the sum of the two far inside angles, which is $y + y = 2y$. So at the center, the angle is $2y$. At the edge, it's $y$. That's exactly half. The same thing happens in the right part, and the two parts add up.
 
+![A circle with a 100 degree angle at its center and a 50 degree angle at its edge, both opening toward the same arc.](/diagrams/similar-shapes-circles/move-the-corner)
+
 ## Example 1: Using the rule
 
 Points $A$, $B$, and $C$ are on a circle with center $O$, and angle $AOB$ is 80°. Point $C$ is on the longer arc. What's angle $ACB$?

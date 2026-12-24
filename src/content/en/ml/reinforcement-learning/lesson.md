@@ -29,6 +29,8 @@ $$G = r_1 + \gamma r_2 + \gamma^2 r_3 + \cdots$$
 
 With rewards 1, 1, 1 and $\gamma = 0.5$, the return is $1 + 0.5 + 0.25 = 1.75$. A $\gamma$ near 0 makes the agent short-sighted. A $\gamma$ near 1 makes it patient. If the reward is 1 on every step forever, the return is $\frac{1}{1 - \gamma}$, which is 10 for $\gamma = 0.9$.
 
+![Shrinking bars showing what a reward of 1 is worth when it arrives 0 to 9 steps later.](/diagrams/ml/reinforcement-learning)
+
 ## Value functions
 
 - The **value** of a state, $V(s)$, is the expected return from that state if you follow the policy.

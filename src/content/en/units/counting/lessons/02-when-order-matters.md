@@ -40,6 +40,8 @@ So $n!$ counts the ways to put $n$ different things in order.
 
 Back to the 5 friends. There are $5! = 120$ lineups. At 10 seconds per photo, that's $120 \times 10 = 1200$ seconds, which is 20 minutes. Did you guess that high? Factorials grow quickly. With 10 friends, there would be 3,628,800 lineups, and taking the photos would take over a year.
 
+![A row of boxes showing how many people are left to choose from for each spot in line.](/diagrams/counting/shrinking-options)
+
 ## Example 2: Filling only some of the spots
 
 A club has 8 members. It needs a president, a vice president, and a treasurer, and no one can hold two jobs. How many ways can it fill the jobs?

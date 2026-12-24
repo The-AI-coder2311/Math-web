@@ -68,6 +68,8 @@ Five points sit inside a square with sides of length 2. Show that two of them ar
 
 So the two points are at most $\sqrt{2}$ apart. The problem told you the distance, and that was the hint for how big the boxes should be.
 
+![A 2 by 2 square cut into four unit squares, with five points inside and two of them in the same small square.](/diagrams/pigeonholes-invariants/five-points-four-boxes)
+
 ## Example 5: A contest-style question
 
 You pick whole numbers from 1 to 20. How many must you pick to be sure that two of them are consecutive?

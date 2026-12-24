@@ -62,6 +62,8 @@ After launch, the data starts changing. Monitoring watches several layers:
 
 When performance degrades because the world changed, the model needs **retraining** on recent data, on a schedule or when monitoring triggers it.
 
+![A loop of four boxes: train, test, release and monitor, with an arrow from monitor back to train.](/diagrams/ml/mlops-deployment)
+
 <section data-box="deeper">
 
 ## Going deeper

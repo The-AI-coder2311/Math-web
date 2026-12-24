@@ -34,6 +34,8 @@ Sustituye $x = -1$: $-1 - 1 + 1 = -1$. El residuo es $-1$.
 
 </details>
 
+![La gráfica de x al cuadrado menos 3x más 4, con su altura marcada en el valor de x elegido.](/diagrams/polynomials/remainder-on-the-graph)
+
 ## Ejemplo 2: Un coeficiente que falta
 
 ¿Para qué valor de $k$ es $x - 3$ un factor de $x^3 - kx + 6$?

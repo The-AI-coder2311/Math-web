@@ -49,6 +49,8 @@ The table above shows 21 ways for step 7. If you built it yourself: 1, 2, 3, 5, 
 
 </details>
 
+![Boxes for steps 0 to 8, each holding the number of ways to reach it, with arcs from the three steps below the chosen one.](/diagrams/advanced-counting/last-move)
+
 ## Example 2: Tiling a strip
 
 How many ways can you cover a 2 by 8 strip using 1 by 2 dominoes? They can go sideways or upright.

@@ -58,6 +58,8 @@ Así que $3^{2y} = 3^3$, lo que significa $2y = 3$ y $y = \frac{3}{2}$.
 
 Este tipo de estimación muchas veces es todo lo que necesita un concurso, sobre todo cuando las opciones están lejos entre sí. Como 100 está más cerca de 128 que de 64, incluso puedes adivinar que el logaritmo está más cerca de 7, y así es: más o menos 6.64.
 
+![Una regla con las marcas 1, 2, 4, 8, etcétera, hasta 128, a la misma distancia, con los exponentes del 0 al 7 debajo.](/diagrams/logarithms/doubling-ruler)
+
 ## Ejemplo 4: ¿Cuántas cifras?
 
 El número $2^{100}$ es enorme. ¿Cuántas cifras tiene? Usa $\log 2 \approx 0.30103$.

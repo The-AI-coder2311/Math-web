@@ -78,6 +78,8 @@ The length, width and height of a box are the three roots of $x^3 - 9x^2 + 26x -
 
 None of these needed the edges themselves, which turn out to be 2, 3 and 4. A contest problem might hide the polynomial inside a word problem like this one, so watch for three unknowns that appear only through their sum, pairwise products and product.
 
+![A rectangular box with edges of length 2, 3 and 4.](/diagrams/polynomials/root-box)
+
 <section data-box="deeper">
 
 ## Going deeper

@@ -26,6 +26,8 @@ La altura no siempre es un lado del triángulo. Es la distancia en línea recta 
 
 El área de este triángulo sigue siendo $\frac{1}{2} \times 6 \times 4 = 12$. Cualquier lado puede funcionar como base, siempre que uses la altura que le corresponde. Esto lleva a un dato interesante: los triángulos con la misma base y la misma altura tienen la **misma área**, sin importar cuánto se inclinen.
 
+![Un triángulo dentro de un rectángulo de 12 por 6, con un vértice superior que se desliza por el lado de arriba.](/diagrams/basic-geometry/slide-the-top)
+
 ## Ejemplo 1: Usar los números correctos
 
 Un triángulo tiene lados de 5 y 8, y una altura de 3 trazada hacia el lado de longitud 8. ¿Cuál es su área?

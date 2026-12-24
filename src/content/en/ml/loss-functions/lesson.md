@@ -33,6 +33,8 @@ Cross-entropy looks only at the probability $p$ the model gave the **correct** c
 - If $p = 0.5$, the loss is $\log 2$. Unsure.
 - As $p$ gets close to 0, the loss grows without limit. Confident and wrong is punished most.
 
+![A curve showing the cross-entropy loss falling from high to 0 as the probability of the right answer goes to 1.](/diagrams/ml/loss-functions)
+
 ## Worked example: two kinds of wrong
 
 Using base-2 logarithms makes the numbers clean. The correct class is "cat."

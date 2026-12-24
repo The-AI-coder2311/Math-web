@@ -16,6 +16,8 @@ $$\sqrt{(4 - 1)^2 + (6 - 2)^2} = \sqrt{25} = 5$$
 
 KNN has no real training step, but predicting is slow on big datasets, since it measures the distance to every example. Features must be scaled, or the one with the biggest numbers decides everything.
 
+![Red and blue points, with lines from a new point to its nearest neighbors.](/diagrams/ml/classical-algorithms)
+
 ## Decision trees
 
 A decision tree is a flowchart: "Is the age over 30? Is the income over 50,000?" Each split is chosen to make the groups below it as **pure** as possible, ideally all one class. One measure of impurity is the **Gini impurity**:

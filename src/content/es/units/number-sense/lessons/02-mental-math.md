@@ -65,6 +65,8 @@ Calcula $1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 + 9 + 10$.
 
 Emparejar también funciona con patrones de restas. ¿Cuánto es $100 - 98 + 96 - 94 + 92 - 90$? Agrúpalo como $(100 - 98) + (96 - 94) + (92 - 90)$. Cada grupo es 2, y hay 3 grupos, así que la respuesta es $3 \times 2 = 6$.
 
+![Los números del 1 al 10 en una fila, con arcos que unen el 1 con el 10, el 2 con el 9, y así hasta el 5 con el 6.](/diagrams/number-sense/pairs-to-eleven)
+
 ## Ejemplo 5: Una pregunta estilo concurso
 
 ¿Cuánto es $\frac{2 \times 4 \times 6 \times 8}{1 \times 2 \times 3 \times 4}$?

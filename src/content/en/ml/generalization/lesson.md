@@ -18,6 +18,8 @@ Two students prepare for a test. One memorizes the answers to last year's practi
 
 The **loss curve** shows this over time. If the training loss keeps falling while the validation loss turns and rises, the model has started memorizing.
 
+![Two curves against model flexibility: training error keeps falling, while validation error falls and then rises.](/diagrams/ml/generalization)
+
 ## Bias and variance
 
 *Understanding Deep Learning* splits test error into three sources:

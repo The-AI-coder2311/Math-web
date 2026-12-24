@@ -62,6 +62,8 @@ The number $47\square2$ is divisible by 9. What digit goes in the box?
 
 **What's the question really asking?** What single digit brings 13 up to a multiple of 9? The next multiple of 9 is 18, so the box is 5. The one after that is 27, which would need a 14, and that isn't a digit. So the only answer is 5.
 
+![The digits 4, 7, a box, and 2, with their sum drawn as dots in rows of nine.](/diagrams/number-sense/digit-sum-test)
+
 ## Example 3: Using two rules together
 
 The 3-digit number $5\square6$ is divisible by 4 **and** by 3. How many digits could go in the box?

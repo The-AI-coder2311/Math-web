@@ -45,6 +45,8 @@ The quotient rule gives $\log_3 \frac{54}{2} = \log_3 27 = 3$.
 
 </details>
 
+![Two bars whose lengths are the logs of two numbers, placed end to end above one bar for the log of their product.](/diagrams/logarithms/slide-rule)
+
 ## Example 2: Bring the power down
 
 Find $\log_2 \left(8^5\right)$.

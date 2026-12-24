@@ -42,6 +42,8 @@ $$x = \log_3 20$$
 
 Esa es una respuesta final correcta. Para estimarla, fíjate que $3^2 = 9$ y $3^3 = 27$, así que $x$ está entre 2 y 3, más cerca de 3.
 
+![Una curva exponencial que cruza la recta horizontal y = 20, con el punto de cruce marcado.](/diagrams/logarithms/when-does-it-reach)
+
 ## Ejemplo 3: Cambia a forma exponencial
 
 Resuelve $\log_5(2x + 1) = 2$.

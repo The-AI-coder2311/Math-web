@@ -39,6 +39,8 @@ Heads and then a 6: $\frac{1}{2} \times \frac{1}{6} = \frac{1}{12}$. Tails: $\fr
 
 </details>
 
+![A tree with branches for rain or dry and then for walking or not, with the two walking paths highlighted.](/diagrams/data-chance/rain-paths)
+
 ## Example 2: A series that can stop early
 
 Team A plays Team B in a best-of-three series, so the first team to win 2 games wins. Team A wins each game with a probability of $\frac{2}{3}$. What's the probability that Team A wins the series?

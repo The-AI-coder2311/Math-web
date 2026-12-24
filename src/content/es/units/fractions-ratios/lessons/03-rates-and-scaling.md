@@ -34,6 +34,8 @@ Una bolsa cuesta $6 \div 4 = 1.50$ dólares, así que 10 bolsas cuestan $10 \tim
 
 </details>
 
+![Dos rectas numéricas alineadas, una para la cantidad de cuadernos y otra para el precio.](/diagrams/fractions-ratios/price-of-one)
+
 ## Ejemplo 2: Una receta
 
 Una receta para 6 personas usa 4 tazas de harina. ¿Cuánta harina necesitas para 15 personas?

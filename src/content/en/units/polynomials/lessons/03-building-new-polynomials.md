@@ -26,6 +26,8 @@ Multiply by 4 to clear fractions: $x^2 - 10x + 12$.
 
 **The shortcut:** multiplying the roots by $k$ multiplies the coefficients by $1, k, k^2, k^3, \dots$ from the leading term down.
 
+![Two number lines showing the roots r and s, and where they move when they are multiplied.](/diagrams/polynomials/stretch-the-roots)
+
 ## Example 2: Flipping the roots
 
 Find a polynomial whose roots are the reciprocals of the roots of $2x^3 - 3x^2 + 5x - 7$.

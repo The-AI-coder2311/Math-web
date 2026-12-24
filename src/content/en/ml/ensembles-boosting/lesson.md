@@ -22,6 +22,8 @@ $$3 \times 0.8^2 \times 0.2 + 0.8^3 = 0.384 + 0.512 = 0.896$$
 
 So the vote is right about 90% of the time, better than any single member.
 
+![A curve showing the accuracy of a majority vote as the number of models grows.](/diagrams/ml/ensembles-boosting)
+
 ## The catch: correlation
 
 Models trained on the same data tend to make the same mistakes. If the errors have correlation $\rho$, the variance of the average becomes

@@ -71,6 +71,8 @@ $$16 - 9 = 7$$
 
 The probability is $\frac{7}{36}$. **Check by listing:** (4,1), (4,2), (4,3), (4,4), (3,4), (2,4), and (1,4). That's 7.
 
+![A 6 by 6 grid of two dice, where each square shows the larger number and the squares for one value form an L.](/diagrams/advanced-counting/larger-of-two-dice)
+
 ## Example 5: A contest-style question
 
 You roll 3 dice. What's the probability that at least two of them show the same number?

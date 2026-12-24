@@ -22,6 +22,8 @@ $$(x - y)^2 = x^2 - 2xy + y^2$$
 
 Why learn this, when you could multiply it out every time? Because contest problems are written so that the pattern shows up **backwards**. You won't be asked to expand $(x + y)^2$. You'll be handed a sum and a product and asked about squares, and you'll need to recognize which piece is missing. So spend a moment with the picture until the three parts of the pattern feel familiar: two squares, and two matching rectangles.
 
+![A square of side x + y split into x squared, y squared, and two xy rectangles.](/diagrams/algebra-toolkit/square-of-a-sum)
+
 ## Example 1: The opening problem
 
 **What do we know?** $x + y = 6$ and $xy = 5$.

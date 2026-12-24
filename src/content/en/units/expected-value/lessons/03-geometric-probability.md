@@ -46,6 +46,8 @@ Back to the library. Measure time in hours after 3:00, so each arrival time is a
 
 **The pattern:** if each waits $w$ hours, the missed area is two triangles with legs $1 - w$, so the chance of meeting is $1 - (1 - w)^2$.
 
+![A square for the two arrival times, with a band along its diagonal where the two people meet.](/diagrams/expected-value/meeting-square)
+
 ## Example 4: Darts at a square
 
 A dart lands at a random point inside a square of side 2. A circle of radius 1 is drawn inside it, touching all four sides. What's the chance the dart lands inside the circle?

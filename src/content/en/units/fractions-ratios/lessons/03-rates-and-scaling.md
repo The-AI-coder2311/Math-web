@@ -34,6 +34,8 @@ One bag costs $6 \div 4 = 1.50$ dollars, so 10 bags cost $10 \times 1.50 = 15$ d
 
 </details>
 
+![Two matching number lines, one for the number of notebooks and one for the price.](/diagrams/fractions-ratios/price-of-one)
+
 ## Example 2: A recipe
 
 A recipe that serves 6 people uses 4 cups of flour. How much flour do you need for 15 people?

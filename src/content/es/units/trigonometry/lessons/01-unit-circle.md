@@ -54,6 +54,8 @@ El ángulo de referencia es $60°$, y el coseno es negativo en el segundo cuadra
 
 </details>
 
+![Un círculo de radio 1 con un radio que gira, y el coseno y el seno dibujados como longitudes.](/diagrams/trigonometry/unit-circle)
+
 ## Ejemplo 2: Los cuatro cuadrantes
 
 Encuentra $\sin 225°$ y $\cos 300°$.

@@ -32,6 +32,8 @@ Glue the set into one block, giving 4 things to arrange: $4! = 24$. Inside the b
 
 </details>
 
+![Ari and Bo inside one block, beside three single blocks for Cy, Dee and Eli.](/diagrams/smart-counting/glue-two-together)
+
 ## Example 2: Apart, using the opposite
 
 Five friends line up, and Ari and Bo refuse to stand next to each other. How many lineups are there?

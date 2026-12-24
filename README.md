@@ -157,6 +157,23 @@ Problems can be marked `easy`, `medium`, or `hard`. Use `hard` for problems that
 
 The topic order for Levels 3 and 4 follows the chapters of *Mastering AMC 10/12* from OmegaLearn. Use a book like that as a guide to **what to cover**, but don't copy its text, examples, or problems. Many of its problems are real AMC problems.
 
+## Add a diagram
+
+Every lesson has at least one picture, and most of the drawn ones have sliders. The drawings live in `src/diagrams/`, one file per unit, plus `ml.mjs` for the Machine Learning path. To put one in a lesson, give it a line of its own, with a description for people who can't see it:
+
+```markdown
+![Lettered points around a circle, with a line joining every pair.](/diagrams/counting/handshakes)
+```
+
+A drawing is a few lines of JavaScript, built from the helpers in `src/lib/draw.mjs`:
+
+- `draw(state, t)` returns the height, then the shapes. Every picture is 360 units wide, and the theme sets the colors, so dark mode and printing work.
+- `say(state, t)` (optional) is the sentence under the picture. It changes along with the sliders, and screen readers announce it.
+- `controls` (optional) lists the sliders. Without it, the picture is static and loads no JavaScript.
+- `t('English', 'Spanish')` picks the language. Only units with a Spanish version need it.
+
+`npm run verify` draws every diagram at every slider position, and checks that each one a lesson asks for exists. It can't tell whether a label covers something, so look at the page too. Without JavaScript, the picture shows its starting position and the sliders stay hidden.
+
 ## Add a review set or a practice contest
 
 **A level review** is a unit marked `review: true` in `pathway.yaml`. It has problems but no lessons. Each problem uses `from: unit/lesson-file` in place of `lesson:`, which adds a link back to that lesson.

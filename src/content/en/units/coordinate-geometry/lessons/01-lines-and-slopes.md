@@ -20,6 +20,8 @@ $$\text{slope} = \frac{\text{rise}}{\text{run}} = \frac{\text{change in } y}{\te
 
 A slope that's positive goes up as you move to the right. A negative slope goes down. A level line has a slope of 0.
 
+![A line on a coordinate grid, with a small step showing its rise for a run of 1.](/diagrams/coordinate-geometry/slope-and-start)
+
 ## Example 1: Finding a slope
 
 What's the slope of the line through $(1, 2)$ and $(4, 11)$?

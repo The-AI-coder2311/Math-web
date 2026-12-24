@@ -57,6 +57,8 @@ $$36 \div 9 = 4$$
 
 The large pizza has **4 times** as much pizza, for only 2 times the price. That's a much better deal! Doubling a circle's radius multiplies its area by 4. You saw this with [similar triangles](/pathway/triangles/04-similar-triangles/): area scales by the scale factor squared. The circumference is a length, so it only doubles.
 
+![A circle of radius 1 beside a larger circle that contains a copy of the small one.](/diagrams/circles-solids/scale-a-circle)
+
 ## Example 4: How far does a wheel roll?
 
 A bicycle wheel has a diameter of 26 inches. It rolls forward, turning exactly 10 times. How far does the bike travel?

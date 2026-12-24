@@ -41,6 +41,8 @@ $84 = 4 \times 21 = 2 \times 2 \times 3 \times 7$, so $84 = 2^2 \times 3 \times 
 
 </details>
 
+![A factor tree for 360 that ends in the primes 2, 3, 2, 3, 2 and 5.](/diagrams/primes-remainders/factor-tree)
+
 ## Example 2: How to spot a perfect square
 
 Back to the opening puzzle. What do perfect squares look like inside?

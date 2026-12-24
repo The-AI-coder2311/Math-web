@@ -21,6 +21,8 @@ Why is the median useful? It doesn't care how extreme the largest value is. Chan
 
 With an **even** count of numbers, there are two in the middle, so the median is their average. For 3, 5, 8, and 12, it's $(5 + 8) \div 2 = 6.5$.
 
+![Five numbers as dots on a number line, with the median and the mean marked.](/diagrams/data-chance/median-stays-put)
+
 ## Example 1: Using positions
 
 The median of 5 different whole numbers is 10, and the smallest is 3. What's the largest number that the second-smallest number could be?

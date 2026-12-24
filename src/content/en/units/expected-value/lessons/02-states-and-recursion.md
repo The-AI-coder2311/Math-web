@@ -28,6 +28,8 @@ $$b = 1 + \frac{1}{2} \times 0 + \frac{1}{2}a$$
 
 Two heads in a row takes 6 flips on average, not 4.
 
+![Three boxes, start, one head and two heads, joined by arrows for heads, with arrows for tails returning to the start.](/diagrams/expected-value/two-heads-states)
+
 ## Example 2: Taking turns
 
 Ana and Ben take turns flipping a coin, Ana first. The first person to flip heads wins. What's the chance Ana wins?

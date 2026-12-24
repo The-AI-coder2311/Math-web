@@ -33,6 +33,8 @@ You roll one die. A friend looks and says, "It's an even number." What's the pro
 
 The probability is $\frac{2}{3}$. Without the clue, it would have been $\frac{3}{6} = \frac{1}{2}$. The clue made it more likely.
 
+![The faces of a die with 1, 3 and 5 crossed out, and 4 and 6 highlighted.](/diagrams/data-chance/cross-out-the-odds)
+
 ## Example 2: Reading a table
 
 A club has 30 students. The table shows who plays a sport and who is in the band.

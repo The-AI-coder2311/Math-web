@@ -42,6 +42,8 @@ Subtract $2x$ from both sides to get $2x + 7 = 19$. Subtract 7 to get $2x = 12$,
 
 </details>
 
+![A balance scale with one side of the equation on each end.](/diagrams/equations-word-problems/balance)
+
 ## Example 2: Multiplying out parentheses
 
 Solve $3(x + 4) = 27$.

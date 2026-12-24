@@ -66,6 +66,8 @@ $$r^2 + s^2 = (r + s)^2 - 2rs = 16 - 2 = 14$$
 
 You never needed $r$ and $s$ themselves.
 
+![A graph of a quadratic that crosses the x-axis at its two roots.](/diagrams/algebra-toolkit/roots-and-coefficients)
+
 ## Example 3: Sum of reciprocals
 
 Let $r$ and $s$ be the solutions of $x^2 - 6x + 3 = 0$. What's $\frac{1}{r} + \frac{1}{s}$?
